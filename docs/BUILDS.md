@@ -13,7 +13,10 @@ this workflow makes have not been opened on any computer. Read "What is proven" 
 * **By hand**: Actions → Builds → Run workflow. The `platforms` field takes `all` (the default) or a comma-separated
   list of `linux`, `windows` and `macos`; `none` builds only the firmware. The files are attached to the run as
   artifacts.
-* **On a tag `v*`**: all three platforms, then a **draft** release with every file (see "Cutting a release").
+* **On a tag `app-X.Y.Z`** (the desktop app's version): all three platforms, then a **draft** release with every
+  file.
+* **On a tag `fw-X.Y.Z`** (the firmware's version): the firmware job only, then a **draft** release with the firmware
+  files. See "Versions and tags" and "Cutting a release".
 
 It does not run on ordinary pushes or pull requests: a full run takes about 40 minutes of runner time (firmware about
 6, Linux about 10, Windows about 15, macOS about 5, without a warm Rust cache), and macOS and Windows minutes cost
@@ -66,27 +69,48 @@ ESP-IDF container above. The Rust build output is cached between runs (`Swatinem
 
 ### 3. Release (tags only)
 
-On a `v*` tag the last job creates a **draft** GitHub release with the app files, `m80fw.bin`, `m80fw.bin.json` and
-one `SHA256SUMS` over all of them. Its notes name the firmware version, build, SHA-256 and where the image came from.
-Only this job may write to the repository (`contents: write`); the others only read.
+On an `app-X.Y.Z` tag the last job creates a **draft** GitHub release "MASS80 Manager X.Y.Z" with the app files,
+`m80fw.bin`, `m80fw.bin.json` and one `SHA256SUMS` over all of them. On an `fw-X.Y.Z` tag it creates a draft release
+"m80fw X.Y.Z" with `m80fw.bin`, `m80fw.bin.json` and `SHA256SUMS`. The notes name the firmware version, build, SHA-256
+and where the image came from. Only this job may write to the repository (`contents: write`); the others only read.
+
+The run fails at its start when the tag is not the version in the tree, and an `fw-` tag also needs
+`releases/firmware/X.Y.Z/` committed: a firmware release is always the store's image, never the run's own build.
+
+## Versions and tags
+
+The app and the firmware have their own versions, and each version is a tag:
+
+| tag | what | the version is |
+|---|---|---|
+| `app-X.Y.Z` | the desktop app, MASS80 Manager (with `m80d` and `m80ctl`) | `version` in `host/ui/src-tauri/tauri.conf.json` (`host/ui/package.json` and `host/ui/src-tauri/Cargo.toml` say the same) |
+| `fw-X.Y.Z` | the keyboard firmware, m80fw | `PROJECT_VER` in `firmware/CMakeLists.txt`; its image is `releases/firmware/X.Y.Z/` |
+
+An app release carries the firmware release of the `PROJECT_VER` at its commit, and its notes say which. A released
+version keeps its tag: to change anything, raise the version.
 
 ## Cutting a release
 
-1. Pick the app version and set it in `host/ui/src-tauri/tauri.conf.json` (keep `host/ui/package.json` and
-   `host/ui/src-tauri/Cargo.toml` the same).
-2. If the firmware changed: raise `PROJECT_VER`, build, test on a keyboard, add the release with
-   `scripts/release-firmware.sh` and commit it (`releases/README.md`). Otherwise the app carries the committed release
-   of the current `PROJECT_VER`.
-3. Tag the commit and push the tag:
+`scripts/release.sh` makes the tag and pushes it; the workflow does the rest. The script builds nothing. It refuses a
+checkout with changes, a commit that is not on the remote's `main`, a tag that already exists there, and versions that
+do not agree. `--dry-run` runs the checks and prints what it would push.
 
-   ```sh
-   git tag v0.1.0
-   git push origin v0.1.0
-   ```
+**The firmware** (when it changed):
 
-4. When the run is green, open the draft on the Releases page. Check the notes, above all the firmware line: "the
-   release store" means the image that is in `releases/firmware/`; "built by this workflow" means an image no keyboard
-   has run yet. Then publish it.
+1. Raise `PROJECT_VER`, build (`firmware/build.sh hw`), test on a keyboard.
+2. `scripts/release-firmware.sh` puts the image into `releases/firmware/<version>/`; commit it and push `main`
+   (`releases/README.md`).
+3. `scripts/release.sh fw` pushes the tag `fw-<version>`.
+
+**The app**:
+
+1. Set the version in `host/ui/src-tauri/tauri.conf.json`, `host/ui/package.json` and `host/ui/src-tauri/Cargo.toml`;
+   commit and push `main`.
+2. `scripts/release.sh app` pushes the tag `app-<version>`.
+
+Then, for either: when the run is green, open the draft on the Releases page. Check the notes, above all the firmware
+line: "the release store" means the image that is in `releases/firmware/`; "built by this workflow" means an image no
+keyboard has run yet. Then publish it.
 
 ## Opening the downloaded app
 

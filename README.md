@@ -195,8 +195,8 @@ architecture: [`host/README.md`](host/README.md) and [`host/ui/README.md`](host/
 
 ## Prebuilt builds
 
-For a tagged version, builds of the desktop app for Apple Silicon Macs, Windows and Linux, each carrying the keyboard
-firmware, go on the repository's [Releases](../../releases) page, with `m80fw.bin` and its manifest. They are made by
+Versions are tags: `app-X.Y.Z` for the desktop app and `fw-X.Y.Z` for the firmware. For a tagged app version, builds
+of the desktop app for Apple Silicon Macs, Windows and Linux, each carrying the keyboard firmware, go on the repository's [Releases](../../releases) page, with `m80fw.bin` and its manifest. They are made by
 a GitHub Actions workflow, are not signed with a developer certificate or notarised, and have not been opened on any
 computer; the Windows and Linux builds have never been run at all. How they are made, how to open them and what is
 proven: [`docs/BUILDS.md`](docs/BUILDS.md).

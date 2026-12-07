@@ -1,5 +1,8 @@
 # Builds the keyboard firmware and the desktop app for Linux, Windows and Apple Silicon macOS; each app carries that
-# firmware for its firmware update. A `v*` tag also makes a draft GitHub release. Not run on ordinary pushes.
+# firmware for its firmware update. Not run on ordinary pushes. Two tags make a draft GitHub release each:
+#   app-X.Y.Z   the desktop app X.Y.Z (host/ui/src-tauri/tauri.conf.json) for the three platforms, with the firmware
+#   fw-X.Y.Z    the firmware X.Y.Z alone (firmware/CMakeLists.txt PROJECT_VER), as committed in releases/firmware/
+# scripts/release.sh makes and pushes them.
 # How it works, what the files are and what is not proven: docs/BUILDS.md.
 name: Builds
 
@@ -11,7 +14,7 @@ on:
         type: string
         default: all
   push:
-    tags: ["v*"]
+    tags: ["app-*", "fw-*"]
 
 permissions:
   contents: read
@@ -35,8 +38,9 @@ jobs:
       - name: App platforms
         id: platforms
         env:
-          PLATFORMS: ${{ inputs.platforms }} # empty on a tag push: all
+          PLATFORMS: ${{ inputs.platforms }} # empty on a tag push: all for an app tag, none for a firmware tag
         run: |
+          case "$GITHUB_REF_TYPE/$GITHUB_REF_NAME" in tag/fw-*) PLATFORMS=none ;; esac
           want=$(printf '%s' "${PLATFORMS:-all}" | tr '[:upper:]' '[:lower:]' | tr -d ' ')
           [ "$want" = all ] && want=linux,windows,macos
           matrix=''
@@ -59,6 +63,22 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
+
+      # A tag names one version: app-X.Y.Z the app's, fw-X.Y.Z the firmware's. A firmware release is always the store
+      # image (built, checked and committed with scripts/release-firmware.sh), never this run's own build.
+      - name: The tag is the version it names
+        if: github.ref_type == 'tag'
+        run: |
+          app=$(jq -r .version host/ui/src-tauri/tauri.conf.json)
+          fw=$(sed -n 's/^set(PROJECT_VER "\([^"]*\)")$/\1/p' firmware/CMakeLists.txt)
+          case $GITHUB_REF_NAME in
+            app-*) [ "$GITHUB_REF_NAME" = "app-$app" ] ||
+                     { echo "::error::the tag is $GITHUB_REF_NAME, the app's version is $app (tauri.conf.json)"; exit 1; } ;;
+            fw-*)  [ "$GITHUB_REF_NAME" = "fw-$fw" ] ||
+                     { echo "::error::the tag is $GITHUB_REF_NAME, the firmware's version is $fw (PROJECT_VER)"; exit 1; }
+                   [ -f "releases/firmware/$fw/m80fw.bin" ] ||
+                     { echo "::error::releases/firmware/$fw is not committed: scripts/release-firmware.sh first"; exit 1; } ;;
+          esac
 
       - name: Build m80fw, hw profile (espressif/idf:v5.5.1)
         run: firmware/build.sh hw
@@ -252,7 +272,10 @@ jobs:
 
   release:
     name: Draft release
-    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    # a tag only; after a firmware tag the app job is skipped, which must not skip this one
+    if: >-
+      always() && github.ref_type == 'tag' && needs.firmware.result == 'success' &&
+      (needs.app.result == 'success' || (needs.app.result == 'skipped' && startsWith(github.ref_name, 'fw-')))
     needs: [firmware, app]
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -260,6 +283,7 @@ jobs:
       contents: write
     steps:
       - uses: actions/download-artifact@v8
+        if: startsWith(github.ref_name, 'app-')
         with:
           pattern: MASS80-Manager-*
           path: dist
@@ -271,6 +295,7 @@ jobs:
           path: fw
 
       - name: Release files and notes
+        id: notes
         env:
           TAG: ${{ github.ref_name }}
           FW_VERSION: ${{ needs.firmware.outputs.version }}
@@ -280,14 +305,19 @@ jobs:
           REPO: ${{ github.repository }}
           SHA: ${{ github.sha }}
         run: |
+          mkdir -p dist
           cp fw/m80fw.bin fw/m80fw.bin.json dist/
           (cd dist && sha256sum -- * > ../SHA256SUMS) && mv SHA256SUMS dist/
-          cat > notes.md <<EOF
+          docs="https://github.com/$REPO/blob/$TAG/docs"
+          case $TAG in
+            app-*)
+              echo "name=MASS80 Manager ${TAG#app-}" >> "$GITHUB_OUTPUT"
+              cat > notes.md <<EOF
           Built by the Builds workflow from $SHA. Draft: check it before publishing.
 
           **Nothing here is signed by a developer certificate or notarised.** macOS: the app is signed ad hoc only;
           Windows: never run, and SmartScreen warns about an unknown publisher; Linux: never run. How to open each
-          one, and what has and has not been tested: [docs/BUILDS.md](https://github.com/$REPO/blob/$TAG/docs/BUILDS.md).
+          one, and what has and has not been tested: [docs/BUILDS.md]($docs/BUILDS.md).
 
           | file | what |
           |---|---|
@@ -299,12 +329,35 @@ jobs:
 
           Firmware: m80fw $FW_VERSION, build \`$FW_BUILD\`, SHA-256 \`$FW_SHA256\`, from $FW_ORIGIN.
           EOF
+              ;;
+            fw-*)
+              echo "name=m80fw $FW_VERSION" >> "$GITHUB_OUTPUT"
+              cat > notes.md <<EOF
+          The keyboard firmware m80fw $FW_VERSION: build \`$FW_BUILD\`, SHA-256 \`$FW_SHA256\`, from $FW_ORIGIN.
+          Draft: check it before publishing.
+
+          **At your own risk.** Read the README's warnings first. This image is for a keyboard that already runs
+          m80fw; the first install over the stock firmware is [docs/FIRST-FLASH.md]($docs/FIRST-FLASH.md).
+
+          | file | what |
+          |---|---|
+          | \`m80fw.bin\` | the firmware image (hardware profile), written to the app slot |
+          | \`m80fw.bin.json\` | its manifest; keep it next to the image, under this name |
+          | \`SHA256SUMS\` | SHA-256 of both |
+
+          To install it: MASS80 Manager, Device → the Keyboard panel's "More" → "Install from a file…"
+          ([docs/BUILDS.md]($docs/BUILDS.md)), or \`scripts/update.sh\` from a checkout
+          ([docs/FIRMWARE.md]($docs/FIRMWARE.md)). What is known about each version:
+          [releases/README.md](https://github.com/$REPO/blob/$TAG/releases/README.md).
+          EOF
+              ;;
+          esac
           ls -l dist
 
       - uses: softprops/action-gh-release@v3
         with:
           draft: true
-          name: MASS80 Manager ${{ github.ref_name }}
+          name: ${{ steps.notes.outputs.name }}
           body_path: notes.md
           files: dist/*
           fail_on_unmatched_files: true
