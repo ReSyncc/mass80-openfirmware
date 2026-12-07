@@ -60,6 +60,13 @@ plain `npm run tauri build` makes a bundle without the service. Signing and nota
 decided); nothing here signs anything. `m80ctl` in the bundle is for people and scripts
 (`/Applications/MASS80 Manager.app/Contents/MacOS/m80ctl status`); the app does not use it.
 
+The Builds workflow runs the same script on macOS, Windows and Linux, with the firmware
+([`../../docs/BUILDS.md`](../../docs/BUILDS.md)). For its macOS bundle it adds `-- --config
+src-tauri/tauri.adhoc.conf.json`, which signs the whole bundle ad hoc (`signingIdentity` `"-"`: no identity, no
+hardened runtime, nothing notarised) so that a downloaded copy can be opened once its quarantine is cleared. The same
+works locally; `tauri build` then runs `xattr -cr` and `codesign` from `PATH`, and an `xattr` without `-r` ahead of
+`/usr/bin/xattr` (some Python packages install one) makes it fail.
+
 ## Tests
 
 ```sh
@@ -172,10 +179,14 @@ bridge only relays (`docs/contracts/fw-update/ipc.md` §3): it holds no flashing
   `releases/README.md`) or an image with `<image>.json` beside it (`tools/hw/preflight.sh --manifest`). It refuses a
   manifest that does not describe the image (SHA-256, size, project, an `hw` build), stages both in
   `src-tauri/firmware/` (git-ignored) and merges `src-tauri/tauri.firmware.conf.json`: the bundle carries them as
-  `MASS80 Manager.app/Contents/Resources/firmware/m80fw.bin` and `.json` (Windows: `<install dir>\firmware\`), where
-  the service looks (`FwEnv::real()`: `<exe>/../Resources/firmware`, `<exe dir>/firmware`). Without `--firmware`
-  the app carries none and the Device page says "This copy of the app carries no firmware." The real bundle, the
-  Windows layout and signing are not checked by any test (dry runs only).
+  `MASS80 Manager.app/Contents/Resources/firmware/m80fw.bin` and `.json` (Windows: `<install dir>\firmware\`; Linux:
+  `/usr/lib/MASS80 Manager/firmware/`, in the AppImage under its `usr/`), where the service looks (`FwEnv::real()`,
+  `bundled_dirs`: `<exe>/../Resources/firmware`, `<exe dir>/firmware`, on Linux also
+  `<exe dir>/../lib/MASS80 Manager/firmware`). Without `--firmware`
+  the app carries none and the Device page says "This copy of the app carries no firmware." No test checks the real
+  bundle (dry runs only); the Builds workflow builds it on each platform and checks that the bundled image is the
+  firmware it was given and that the macOS signature verifies (`docs/BUILDS.md`). Nothing checks that the service
+  finds the image in an installed Windows or Linux build.
 
 | path | what |
 |---|---|

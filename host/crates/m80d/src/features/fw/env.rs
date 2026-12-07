@@ -12,7 +12,7 @@
 //! `clock` is the guard's clock (`m80_flash::Session::start`'s 5 s from the reset to the watchdogs off, A5). The job's
 //! own waits (the console's 6 s, the catch's polls, the link) run on the service's timers, which tests pause.
 
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::sync::{Arc, OnceLock};
 
 use m80_flash::ports::{ConsolePort, PortEntry, PortWorld};
@@ -22,7 +22,8 @@ use m80_flash::{Clock, Connector, FlashError, Flasher};
 pub struct FwEnv {
     /// `<data dir>/fw/` (journal, keyboards, images).
     pub data_dir: PathBuf,
-    /// macOS `<exe>/../Resources/firmware`, Windows `<exe dir>/firmware`.
+    /// macOS `<exe>/../Resources/firmware`, Windows `<exe dir>/firmware`, Linux also `<exe dir>/../lib/MASS80
+    /// Manager/firmware` (`bundled_dirs`).
     pub bundled_dir: Option<PathBuf>,
     pub ports: Arc<dyn PortWorld>,
     pub connector: Arc<dyn Connector>,
@@ -109,17 +110,36 @@ impl FwEnv {
     }
 }
 
-/// `<exe>/../Resources/firmware` (macOS: the app bundle's `Contents/Resources/firmware`), `<exe dir>/firmware`
-/// elsewhere; None when it is not a directory.
+/// The app's `productName` (`host/ui/src-tauri/tauri.conf.json`; its `tests/fw_packaging.rs` checks the two agree).
+/// Tauri's Linux packages put the app's resources in `<prefix>/lib/<productName>/` and the sidecars in `<prefix>/bin/`
+/// (the .deb's `/usr`, the AppImage's `$APPDIR/usr`).
+pub const LINUX_APP_PRODUCT_NAME: &str = "MASS80 Manager";
+
+/// The first directory of [`bundled_dirs`] that exists.
 fn bundled_dir() -> Option<PathBuf> {
     let exe = std::env::current_exe().ok()?;
-    let dir = exe.parent()?;
-    let d = if cfg!(target_os = "macos") {
-        dir.parent()?.join("Resources").join("firmware")
-    } else {
-        dir.join("firmware")
+    bundled_dirs(&exe, std::env::consts::OS)
+        .into_iter()
+        .find(|d| d.is_dir())
+}
+
+/// Where an app bundle puts its firmware, for a service executable at `exe` on `os` (`std::env::consts::OS`), in the
+/// order tried: macOS `<exe>/../Resources/firmware` (the app bundle's `Contents/Resources/firmware`); elsewhere
+/// `<exe dir>/firmware` (Windows: `<install dir>\firmware`), and on Linux then
+/// `<exe dir>/../lib/<LINUX_APP_PRODUCT_NAME>/firmware` (the app's .deb and AppImage). Public for the app's packaging
+/// test (`host/ui/src-tauri/tests/fw_packaging.rs`).
+pub fn bundled_dirs(exe: &Path, os: &str) -> Vec<PathBuf> {
+    let Some(dir) = exe.parent() else {
+        return Vec::new();
     };
-    d.is_dir().then_some(d)
+    let up = dir.parent();
+    match os {
+        "macos" => up.map(|c| c.join("Resources").join("firmware")).into_iter().collect(),
+        "linux" => std::iter::once(dir.join("firmware"))
+            .chain(up.map(|p| p.join("lib").join(LINUX_APP_PRODUCT_NAME).join("firmware")))
+            .collect(),
+        _ => vec![dir.join("firmware")],
+    }
 }
 
 /// README "Who may start an update": the session is locked or not on the console (macOS: the probe the power
@@ -191,5 +211,36 @@ struct NoSleep;
 impl SleepGuard for NoSleep {
     fn hold(&self, _why: &str) -> Box<dyn Send> {
         Box::new(())
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn the_bundled_image_is_looked_for_where_each_bundle_puts_it() {
+        let app = Path::new("/Applications/MASS80 Manager.app/Contents");
+        assert_eq!(
+            bundled_dirs(&app.join("MacOS").join("m80d"), "macos"),
+            [app.join("Resources").join("firmware")]
+        );
+        let install = Path::new("C:/Program Files/MASS80 Manager");
+        assert_eq!(
+            bundled_dirs(&install.join("m80d.exe"), "windows"),
+            [install.join("firmware")]
+        );
+        // The .deb (/usr) and the AppImage ($APPDIR/usr): the sidecars in bin/, the resources in lib/<productName>/.
+        for prefix in [Path::new("/usr"), Path::new("/tmp/.mount_MASS80abc/usr")] {
+            assert_eq!(
+                bundled_dirs(&prefix.join("bin").join("m80d"), "linux"),
+                [
+                    prefix.join("bin").join("firmware"),
+                    prefix.join("lib").join("MASS80 Manager").join("firmware"),
+                ]
+            );
+        }
+        assert!(bundled_dirs(Path::new("m80d"), "linux").len() <= 1);
+        assert!(bundled_dirs(Path::new("/"), "macos").is_empty());
     }
 }

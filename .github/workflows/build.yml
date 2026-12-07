@@ -1,0 +1,310 @@
+# Builds the keyboard firmware and the desktop app for Linux, Windows and Apple Silicon macOS; each app carries that
+# firmware for its firmware update. A `v*` tag also makes a draft GitHub release. Not run on ordinary pushes.
+# How it works, what the files are and what is not proven: docs/BUILDS.md.
+name: Builds
+
+on:
+  workflow_dispatch:
+    inputs:
+      platforms:
+        description: "App platforms: all, or a comma-separated list of linux, windows, macos (none: firmware only)"
+        type: string
+        default: all
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  firmware:
+    name: Firmware
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    outputs:
+      matrix: ${{ steps.platforms.outputs.matrix }}
+      version: ${{ steps.release.outputs.version }}
+      build: ${{ steps.release.outputs.build }}
+      sha256: ${{ steps.release.outputs.sha256 }}
+      origin: ${{ steps.release.outputs.origin }}
+    steps:
+      - name: App platforms
+        id: platforms
+        env:
+          PLATFORMS: ${{ inputs.platforms }} # empty on a tag push: all
+        run: |
+          want=$(printf '%s' "${PLATFORMS:-all}" | tr '[:upper:]' '[:lower:]' | tr -d ' ')
+          [ "$want" = all ] && want=linux,windows,macos
+          matrix=''
+          seen=,
+          for p in ${want//,/ }; do
+            case $seen in *",$p,"*) continue ;; esac
+            seen="$seen$p,"
+            case $p in
+              linux)   e='{"platform":"linux","runner":"ubuntu-22.04","tauri":"--bundles deb,appimage"}' ;;
+              windows) e='{"platform":"windows","runner":"windows-2025","tauri":"--bundles nsis"}' ;;
+              # the whole bundle signed ad hoc (no identity): src-tauri/tauri.adhoc.conf.json, docs/BUILDS.md
+              macos)   e='{"platform":"macos","runner":"macos-15","tauri":"--bundles app,dmg --config src-tauri/tauri.adhoc.conf.json"}' ;;
+              none)    continue ;;
+              *) echo "::error::unknown platform '$p': give all, none, or some of linux, windows, macos"; exit 1 ;;
+            esac
+            matrix=${matrix:+$matrix,}$e
+          done
+          echo "matrix=[$matrix]" | tee -a "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Build m80fw, hw profile (espressif/idf:v5.5.1)
+        run: firmware/build.sh hw
+
+      # The release folder is the one releases/README.md describes, made the same way. A version keeps its bytes once it
+      # is in the store: if releases/firmware/<PROJECT_VER>/ is committed, that image ships and this build is only
+      # checked (preflight), because a rebuild differs in bytes (the build time is in the image). Otherwise
+      # scripts/release-firmware.sh puts this build into the store of this checkout, with every check it makes.
+      - name: Check the build, make the release folder
+        id: release
+        run: |
+          ver=$(sed -n 's/^set(PROJECT_VER "\([^"]*\)")$/\1/p' firmware/CMakeLists.txt)
+          [ -n "$ver" ] || { echo "::error::no PROJECT_VER in firmware/CMakeLists.txt"; exit 1; }
+          rel=releases/firmware/$ver
+          if [ -e "$rel" ]; then
+            tools/hw/preflight.sh firmware/build-hw | tee "$RUNNER_TEMP/preflight.txt"
+            ci_build=$(sed -n 's/^build id: *//p' "$RUNNER_TEMP/preflight.txt")
+            origin="the release store (releases/firmware/$ver as committed); this run's own build of $ver ($ci_build) passed preflight and was not shipped"
+          else
+            scripts/release-firmware.sh firmware/build-hw
+            origin="built by this workflow from $GITHUB_SHA; never flashed by this workflow"
+          fi
+          # the store's own acceptance, as scripts/update.sh runs it before it installs a release
+          python3 - "$ver" <<'EOF'
+          import sys
+          sys.path.insert(0, "tools/hw")
+          import hw_store as S
+          try:
+              r = S.accept_release(S.Release(S.STORE, sys.argv[1]), S.host_proto("."))
+          except S.Refused as e:
+              sys.exit("::error::the release folder is not accepted: %s" % e.what)
+          print("accepted: m80fw %s, build %s, sha256 %s" % (r["version"], r["build"], r["sha"]))
+          EOF
+          out="$RUNNER_TEMP/m80fw"
+          mkdir -p "$out"
+          cp "$rel/m80fw.bin" "$rel/m80fw.bin.json" "$out/"
+          (cd "$out" && sha256sum m80fw.bin m80fw.bin.json > SHA256SUMS && cat SHA256SUMS)
+          build=$(jq -r .build "$out/m80fw.bin.json")
+          sha=$(jq -r .sha256 "$out/m80fw.bin.json")
+          {
+            echo "version=$ver"
+            echo "build=$build"
+            echo "sha256=$sha"
+            echo "origin=$origin"
+          } >> "$GITHUB_OUTPUT"
+          {
+            echo "### Firmware m80fw $ver"
+            echo "* build \`$build\`, SHA-256 \`$sha\`"
+            echo "* from $origin"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: m80fw-${{ steps.release.outputs.version }}
+          path: ${{ runner.temp }}/m80fw/
+          if-no-files-found: error
+
+  app:
+    name: App (${{ matrix.platform }})
+    needs: firmware
+    if: needs.firmware.outputs.matrix != '[]'
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.firmware.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: m80fw-${{ needs.firmware.outputs.version }}
+          path: ${{ runner.temp }}/m80fw
+
+      - name: Linux packages (Tauri, libudev)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libwebkit2gtk-4.1-dev libayatana-appindicator3-dev \
+            librsvg2-dev libxdo-dev libssl-dev libudev-dev pkg-config patchelf file libfuse2 squashfs-tools
+
+      # stable is at least the workspace's rust-version (1.95); cargo refuses an older compiler.
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: |
+            host -> target
+            host/ui/src-tauri -> target
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: host/ui/package-lock.json
+
+      - name: npm ci
+        working-directory: host/ui
+        run: npm ci
+
+      - name: Bundle (scripts/bundle.mjs --firmware)
+        working-directory: host/ui
+        env:
+          FIRMWARE: ${{ runner.temp }}/m80fw
+          TAURI_ARGS: ${{ matrix.tauri }}
+        run: |
+          read -ra tauri <<< "$TAURI_ARGS"
+          node scripts/bundle.mjs --firmware "$FIRMWARE" -- "${tauri[@]}"
+
+      - name: Check the bundle
+        env:
+          PLATFORM: ${{ matrix.platform }}
+          FW_SHA256: ${{ needs.firmware.outputs.sha256 }}
+        # The image must sit where the service looks for it (m80d features/fw/env.rs, bundled_dirs). Hashes are taken
+        # from stdin: sha256sum escapes a file name with backslashes (Windows paths) by prefixing a "\" to the hash.
+        run: |
+          b=host/ui/src-tauri/target/release/bundle
+          case $PLATFORM in
+            macos)
+              app="$b/macos/MASS80 Manager.app"
+              codesign --verify --deep --strict --verbose=2 "$app"
+              for f in "$app" "$app/Contents/MacOS/m80d" "$app/Contents/MacOS/m80ctl"; do
+                codesign -dv "$f" 2>&1 | grep -E '^(Identifier|Signature|CodeDirectory)'
+              done
+              codesign -dv "$app" 2>&1 | grep -qx 'Signature=adhoc'
+              test -f "$app/Contents/Resources/firmware/m80fw.bin.json"
+              got=$(shasum -a 256 < "$app/Contents/Resources/firmware/m80fw.bin" | cut -d' ' -f1)
+              ;;
+            linux)
+              # the .deb: /usr/bin/m80d, /usr/lib/<productName>/firmware/
+              deb=$(ls "$b"/deb/*.deb)
+              dpkg-deb -c "$deb" | grep -E 'usr/bin/|firmware'
+              fw=$(dpkg-deb -c "$deb" | grep -oE '(\./)?usr/lib/MASS80 Manager/firmware/m80fw\.bin$')
+              dpkg-deb -c "$deb" | grep -qF "$fw.json"
+              got=$(dpkg-deb --fsys-tarfile "$deb" | tar -xO "$fw" | sha256sum | cut -d' ' -f1)
+              # the AppImage, the same under its usr/: its squashfs starts where the runtime (an ELF) ends, after
+              # the section headers. Read, never run.
+              img=$(ls "$b"/appimage/*.AppImage)
+              off=$(python3 -c 'import struct, sys; h = open(sys.argv[1], "rb").read(64); o, = struct.unpack_from("<Q", h, 0x28); s, n = struct.unpack_from("<HH", h, 0x3A); print(o + s * n)' "$img")
+              x="$RUNNER_TEMP/appimage"
+              unsquashfs -q -o "$off" -d "$x" "$img" usr/bin/m80d 'usr/lib/MASS80 Manager/firmware' > /dev/null
+              test -f "$x/usr/bin/m80d"
+              test -f "$x/usr/lib/MASS80 Manager/firmware/m80fw.bin.json"
+              [ "$(sha256sum < "$x/usr/lib/MASS80 Manager/firmware/m80fw.bin" | cut -d' ' -f1)" = "$got" ] ||
+                { echo "::error::the AppImage's m80fw.bin is not the .deb's"; exit 1; }
+              ;;
+            windows)
+              # the installer's files, as installed: <install dir>\m80d.exe, <install dir>\firmware\
+              exe=$(ls "$b"/nsis/*-setup.exe)
+              7z l "$exe" | grep -iE 'm80|firmware'
+              tmp="$RUNNER_TEMP/nsis"
+              7z x -y -o"$tmp" "$exe" > /dev/null
+              test -f "$tmp/m80d.exe"
+              test -f "$tmp/firmware/m80fw.bin.json"
+              got=$(sha256sum < "$tmp/firmware/m80fw.bin" | cut -d' ' -f1)
+              ;;
+          esac
+          echo "bundled m80fw.bin: $got"
+          [ "$got" = "$FW_SHA256" ] || { echo "::error::the bundled m80fw.bin is not the firmware artifact's"; exit 1; }
+
+      - name: Collect the bundles
+        id: collect
+        env:
+          PLATFORM: ${{ matrix.platform }}
+        run: |
+          ver=$(node -p "require('./host/ui/src-tauri/tauri.conf.json').version")
+          b=host/ui/src-tauri/target/release/bundle
+          case $PLATFORM in
+            linux)   files=("$b"/deb/*.deb "$b"/appimage/*.AppImage) ;;
+            windows) files=("$b"/nsis/*-setup.exe) ;;
+            macos)   files=("$b"/dmg/*.dmg) ;;
+          esac
+          out="$RUNNER_TEMP/dist"
+          mkdir -p "$out"
+          for f in "${files[@]}"; do
+            n=$(basename "$f")
+            cp "$f" "$out/${n// /-}"
+          done
+          ls -l "$out"
+          echo "name=MASS80-Manager-$ver-$PLATFORM" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ steps.collect.outputs.name }}
+          path: ${{ runner.temp }}/dist/
+          if-no-files-found: error
+          compression-level: 0
+
+  release:
+    name: Draft release
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    needs: [firmware, app]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: MASS80-Manager-*
+          path: dist
+          merge-multiple: true
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: m80fw-${{ needs.firmware.outputs.version }}
+          path: fw
+
+      - name: Release files and notes
+        env:
+          TAG: ${{ github.ref_name }}
+          FW_VERSION: ${{ needs.firmware.outputs.version }}
+          FW_BUILD: ${{ needs.firmware.outputs.build }}
+          FW_SHA256: ${{ needs.firmware.outputs.sha256 }}
+          FW_ORIGIN: ${{ needs.firmware.outputs.origin }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.sha }}
+        run: |
+          cp fw/m80fw.bin fw/m80fw.bin.json dist/
+          (cd dist && sha256sum -- * > ../SHA256SUMS) && mv SHA256SUMS dist/
+          cat > notes.md <<EOF
+          Built by the Builds workflow from $SHA. Draft: check it before publishing.
+
+          **Nothing here is signed by a developer certificate or notarised.** macOS: the app is signed ad hoc only;
+          Windows: never run, and SmartScreen warns about an unknown publisher; Linux: never run. How to open each
+          one, and what has and has not been tested: [docs/BUILDS.md](https://github.com/$REPO/blob/$TAG/docs/BUILDS.md).
+
+          | file | what |
+          |---|---|
+          | \`*_aarch64.dmg\` | MASS80 Manager for Apple Silicon Macs |
+          | \`*_x64-setup.exe\` | MASS80 Manager for Windows 10/11 (x64), NSIS installer |
+          | \`*_amd64.deb\`, \`*_amd64.AppImage\` | MASS80 Manager for Linux (x86_64) |
+          | \`m80fw.bin\`, \`m80fw.bin.json\` | the keyboard firmware the app carries, and its manifest |
+          | \`SHA256SUMS\` | SHA-256 of every file above |
+
+          Firmware: m80fw $FW_VERSION, build \`$FW_BUILD\`, SHA-256 \`$FW_SHA256\`, from $FW_ORIGIN.
+          EOF
+          ls -l dist
+
+      - uses: softprops/action-gh-release@v3
+        with:
+          draft: true
+          name: MASS80 Manager ${{ github.ref_name }}
+          body_path: notes.md
+          files: dist/*
+          fail_on_unmatched_files: true

@@ -45,24 +45,37 @@ and sound state, pushes files and runs Quick Actions. `m80ctl` is a command line
 Tauri app (MASS80 Manager) shows the keyboard's state and has pages for appearance, stats, Quick Actions, display and
 sleep, files, computers (profiles), plugins and the device and its firmware.
 
-## Screens
+## Screenshots
 
-Five of these are the firmware's own test screenshots from the emulator (`tests/golden/`). "Home with the media widget"
-and the desktop image are design renders (`design/reference/`) of the same screens.
+The keyboard images are emulator renders of the real firmware (the test suite's reference images). The app images
+are the desktop app with its demo data.
 
-| | |
-|---|---|
-| ![Home with the media widget](design/reference/png/keyboard/graphite/home-media.png) | ![Stats](tests/golden/m80fw_stats_live_graphite.png) |
-| Home with the media widget (design render) | Stats |
-| ![Quick Actions](tests/golden/m80fw_deck_graphite.png) | ![Settings](tests/golden/m80fw_settings.png) |
-| Quick Actions | Settings |
-| ![Sound on Home](tests/golden/m80fw_sound_panel_slate.png) | ![Theme picker](tests/golden/m80fw_theme_fw_picker_graphite.png) |
-| Home with the sound widget (Slate theme) | Theme picker |
+<table>
+  <tr>
+    <td align="center"><img src="docs/images/keyboard/home-clock.png" width="230" alt="Home: clock and date"><br><sub>Home: clock and date</sub></td>
+    <td align="center"><img src="docs/images/keyboard/home-media.png" width="230" alt="Home: media and wallpaper"><br><sub>Home: media and wallpaper</sub></td>
+    <td align="center"><img src="docs/images/keyboard/navigation-strip.png" width="230" alt="Navigation strip"><br><sub>Navigation strip</sub></td>
+    <td align="center"><img src="docs/images/keyboard/quick-actions.png" width="230" alt="Quick Actions"><br><sub>Quick Actions</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/images/keyboard/stats.png" width="230" alt="Stats (Graphite)"><br><sub>Stats (Graphite)</sub></td>
+    <td align="center"><img src="docs/images/keyboard/stats-paper.png" width="230" alt="Stats (Paper theme)"><br><sub>Stats (Paper theme)</sub></td>
+    <td align="center"><img src="docs/images/keyboard/sound-slate.png" width="230" alt="Home: sound widget (Slate)"><br><sub>Home: sound widget (Slate)</sub></td>
+    <td align="center"><img src="docs/images/keyboard/settings.png" width="230" alt="Settings"><br><sub>Settings</sub></td>
+  </tr>
+</table>
 
-![The desktop app's Overview page](design/reference/png/desktop/graphite/overview.png)
+<p align="center"><img src="docs/images/app/overview.png" width="760" alt="Overview: the keyboard, the service and what the screen shows"><br><sub>Overview: the keyboard, the service and what the screen shows</sub></p>
 
-The desktop image is a design render, not a capture of the running app. There are no photographs of the real keyboard
-in the repository.
+<p align="center"><img src="docs/images/app/appearance-themes.png" width="760" alt="Appearance: themes and wallpapers"><br><sub>Appearance: themes and wallpapers</sub></p>
+
+<p align="center"><img src="docs/images/app/quick-actions.png" width="760" alt="Quick Actions: arrange the buttons on the keyboard screen"><br><sub>Quick Actions: arrange the buttons on the keyboard screen</sub></p>
+
+<p align="center"><img src="docs/images/app/stats.png" width="760" alt="Stats: live values and what the keyboard shows"><br><sub>Stats: live values and what the keyboard shows</sub></p>
+
+<p align="center"><img src="docs/images/app/display-and-sleep.png" width="760" alt="Display and Sleep: brightness, dimming and screen protection"><br><sub>Display and Sleep: brightness, dimming and screen protection</sub></p>
+
+<p align="center"><img src="docs/images/app/device.png" width="760" alt="Device: firmware, restarts and the service"><br><sub>Device: firmware, restarts and the service</sub></p>
 
 ## Requirements
 
@@ -179,6 +192,14 @@ what is playing. It can be turned off (`[media] helper = "off"`); what it reads 
 [`host/README.md`](host/README.md), "Now playing on macOS: the read helper". Details, configuration and
 architecture: [`host/README.md`](host/README.md) and [`host/ui/README.md`](host/ui/README.md). The service's local API:
 [`host/docs/IPC.md`](host/docs/IPC.md). The wire protocol: [`docs/protocol/`](docs/protocol/README.md).
+
+## Prebuilt builds
+
+For a tagged version, builds of the desktop app for Apple Silicon Macs, Windows and Linux, each carrying the keyboard
+firmware, go on the repository's [Releases](../../releases) page, with `m80fw.bin` and its manifest. They are made by
+a GitHub Actions workflow, are not signed with a developer certificate or notarised, and have not been opened on any
+computer; the Windows and Linux builds have never been run at all. How they are made, how to open them and what is
+proven: [`docs/BUILDS.md`](docs/BUILDS.md).
 
 ## Repository map
 

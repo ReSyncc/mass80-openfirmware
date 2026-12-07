@@ -191,7 +191,7 @@ documents), **unproven** (a checklist item below).
 | The console's USB serial number is the chip's MAC | unproven (documented by Espressif) | FU-H11 |
 | What the chip does with a corrupt `factory`: halt or loop, and whether the console stays enumerated | unproven | FU-H9 |
 | The screen while the chip is in the downloader: dark or frozen | unproven | FU-H10 |
-| Windows: all of it | unproven, not even compiled | "macOS and Windows" |
+| Windows: all of it | unproven; compiled in CI, never run | "macOS and Windows" |
 
 ## Where images come from
 
@@ -202,7 +202,7 @@ third, a release feed, is added. **Not decided here** (a product choice): owner 
 
 | option | what | for | against |
 |---|---|---|---|
-| (a) **Bundled** | one image per app release in the app bundle (`Contents/Resources/firmware/m80fw.bin` and its manifest; Windows: `<install dir>\firmware\`), put there by `host/ui/scripts/bundle.mjs --firmware` from a `preflight.sh`-checked build | compatible with the app by construction (one tree, one protocol), no network, no key custody (a signed and notarised bundle covers it); +≈1.1 MB | a new firmware needs a new app release |
+| (a) **Bundled** | one image per app release in the app bundle (`Contents/Resources/firmware/m80fw.bin` and its manifest; Windows: `<install dir>\firmware\`; Linux: `/usr/lib/MASS80 Manager/firmware/`), put there by `host/ui/scripts/bundle.mjs --firmware` from a `preflight.sh`-checked build | compatible with the app by construction (one tree, one protocol), no network, no key custody (a signed and notarised bundle covers it); +≈1.1 MB | a new firmware needs a new app release |
 | (b) **Local file** | the person picks `m80fw.bin`; its manifest `m80fw.bin.json` (from `preflight.sh --manifest`) must sit next to it | developers and testers; a build that is not released | an extra way to install something odd: every rule applies, plus a warning; needs the manifest |
 | (c) **Release feed** | a signed manifest (research §6: Ed25519 / minisign, public key in the app) and the image downloaded over HTTPS | updates without app releases | hosting, the signing key's custody, a `seq` rule, network code in the service: a contract of its own |
 
@@ -718,7 +718,7 @@ point; request R-FW2). Nothing changes on the keyboard now.
 | locked | `session_locked()` (CoreGraphics session dictionary) | `WTSQuerySessionInformationW` `WTSSessionInfoEx` (`WTS_SESSIONSTATE_LOCK`) |
 | enumeration | serialport 4.10.1 (VID, PID, serial, product; never opens) | the same (SetupAPI) |
 | a busy port | the open fails `EBUSY` (serialport opens exclusively) → `port_busy` | serialport folds `ERROR_ACCESS_DENIED` into its "no device" kind (lifecycle "Known gaps"): a failed open of a console that is still listed is reported `port_busy`, one no longer listed `lost` |
-| status | the target; nothing here ran on hardware yet | **unverified**: no Windows build or test runs in this project's gate (lifecycle calls its Windows code "compile-checked only"; this feature's Windows code is not even that until fw-host checks it for the Windows target, if the machine can). The catch's timing over SetupAPI enumeration, the DTR/RTS reset through `usbser.sys`, the lock flag, the sleep call, the bundled image's path and the COM naming are all to be checked (FU-H13) |
+| status | the target; nothing here ran on hardware yet | **unverified**: compiled and packaged by the Builds workflow (`docs/BUILDS.md`), never run; no Windows test runs anywhere. The catch's timing over SetupAPI enumeration, the DTR/RTS reset through `usbser.sys`, the lock flag, the sleep call, the bundled image's path and the COM naming are all to be checked (FU-H13) |
 
 Linux: the feature compiles (serialport works there); the app's lifecycle does not support Linux login items; nothing
 is tested on Linux hardware.
@@ -925,7 +925,7 @@ cause" and clears its three problems (as it does today).
 /// host/crates/m80d/src/features/fw/env.rs — everything the feature touches on the real system.
 pub struct FwEnv {
     pub data_dir: std::path::PathBuf,                     // <data dir>/fw/ (journal, keyboards, images)
-    pub bundled_dir: Option<std::path::PathBuf>,          // macOS <exe>/../Resources/firmware, Windows <exe dir>/firmware
+    pub bundled_dir: Option<std::path::PathBuf>,          // macOS <exe>/../Resources/firmware, Windows <exe dir>/firmware, Linux also <exe dir>/../lib/MASS80 Manager/firmware
     pub ports: std::sync::Arc<dyn m80_flash::ports::PortWorld>,
     pub connector: std::sync::Arc<dyn m80_flash::Connector>,
     pub clock: std::sync::Arc<dyn m80_flash::Clock>,
@@ -1233,7 +1233,8 @@ Found in `tools/hw` while reading: FU-C10 (15 s or 30 s for the console).
   `Connection` accepts a pseudo-terminal for the fake peer is unknown; the LP_WDT register sequence is esptool's, as
   the research cites it, not checked against the P4 technical reference here.
 * **The catch under launchd's Background process type** may be slower (FU-C9).
-* **Windows**: not compiled; every Windows row of "macOS and Windows" is from documentation.
+* **Windows**: compiled and packaged in CI (`docs/BUILDS.md`), never run; every Windows row of "macOS and Windows"
+  is from documentation.
 * **R-FW1** (versioned settings, so a downgrade resets them) is a requirement, not a checked fact.
 * **No progress on the keyboard**; the screen in the downloader is dark or frozen (FU-H10). The flash-mode screen
   does not yet say to keep the keyboard plugged in (FU-D7, request R-FW2).

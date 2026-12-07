@@ -102,9 +102,9 @@ mod wasapi {
     use tokio::sync::mpsc::UnboundedSender;
     use windows::core::{implement, Interface, Ref, Result as WinResult, BOOL, GUID, PCWSTR};
     use windows::Win32::Devices::FunctionDiscovery::PKEY_Device_FriendlyName;
+    use windows::Win32::Foundation::PROPERTYKEY;
     use windows::Win32::Media::Audio::Endpoints::{
         IAudioEndpointVolume, IAudioEndpointVolumeCallback, IAudioEndpointVolumeCallback_Impl,
-        AUDIO_VOLUME_NOTIFICATION_DATA,
     };
     use windows::Win32::Media::Audio::{
         eCapture, eConsole, eRender, AudioSessionDisconnectReason, AudioSessionState,
@@ -112,13 +112,14 @@ mod wasapi {
         IAudioSessionEvents, IAudioSessionEvents_Impl, IAudioSessionManager2,
         IAudioSessionNotification, IAudioSessionNotification_Impl, IMMDevice,
         IMMDeviceEnumerator, IMMNotificationClient, IMMNotificationClient_Impl,
-        MMDeviceEnumerator, PKEY_AudioEndpoint_FormFactor, DEVICE_STATE, DEVICE_STATE_ACTIVE,
+        MMDeviceEnumerator, PKEY_AudioEndpoint_FormFactor, AUDIO_VOLUME_NOTIFICATION_DATA,
+        DEVICE_STATE, DEVICE_STATE_ACTIVE,
     };
     use windows::Win32::System::Com::{
         CoCreateInstance, CoInitializeEx, CoUninitialize, CLSCTX_ALL, COINIT_MULTITHREADED,
         STGM_READ,
     };
-    use windows::Win32::UI::Shell::PropertiesSystem::{IPropertyStore, PROPERTYKEY};
+    use windows::Win32::UI::Shell::PropertiesSystem::IPropertyStore;
 
     use super::super::macos::Wake;
     use super::super::source::{

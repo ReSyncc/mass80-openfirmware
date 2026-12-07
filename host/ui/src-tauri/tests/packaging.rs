@@ -80,6 +80,38 @@ fn the_merged_config_is_a_valid_tauri_config() {
     assert!(cfg["bundle"]["icon"].is_array());
 }
 
+/// CI's macOS bundle (`.github/workflows/build.yml`, `docs/BUILDS.md`) adds `tauri.adhoc.conf.json` after the release
+/// configs: the whole bundle signed ad hoc ("-": no identity, nothing notarised), without the hardened runtime, and
+/// nothing else changed. A local `scripts/bundle.mjs` signs nothing unless it is passed.
+#[test]
+fn the_ci_adhoc_config_only_signs_the_macos_bundle() {
+    let adhoc = json(&here().join("tauri.adhoc.conf.json"));
+    assert_eq!(
+        adhoc,
+        serde_json::json!({
+            "$schema": "https://schema.tauri.app/config/2",
+            "bundle": { "macOS": { "signingIdentity": "-", "hardenedRuntime": false } }
+        })
+    );
+    let mut cfg = json(&here().join("tauri.conf.json"));
+    for f in [
+        "tauri.bundle.conf.json",
+        "tauri.firmware.conf.json",
+        "tauri.adhoc.conf.json",
+    ] {
+        merge(&mut cfg, &json(&here().join(f)));
+    }
+    let parsed: tauri_utils::config::Config =
+        serde_json::from_value(cfg).unwrap_or_else(|e| panic!("not a Tauri config: {e}"));
+    assert_eq!(parsed.bundle.macos.signing_identity.as_deref(), Some("-"));
+    assert!(!parsed.bundle.macos.hardened_runtime);
+    assert!(parsed.bundle.external_bin.is_some());
+    // The dev and release configs sign nothing.
+    for f in ["tauri.conf.json", "tauri.bundle.conf.json"] {
+        assert!(json(&here().join(f))["bundle"]["macOS"].is_null(), "{f}");
+    }
+}
+
 fn host_triple() -> String {
     let out = Command::new("rustc").arg("-vV").output().unwrap();
     String::from_utf8(out.stdout)

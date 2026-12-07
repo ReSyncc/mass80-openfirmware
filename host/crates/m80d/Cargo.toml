@@ -68,7 +68,8 @@ libc = "0.2"
 [target.'cfg(windows)'.dependencies]
 # GPU statistics; the media feature's Windows source (GSMTC: Foundation, Media_Control, Storage_Streams); the sound
 # feature's Windows source (endpoints and sessions: Win32_Media_Audio ... Win32_Devices_FunctionDiscovery; windows 0.62
-# has no "implement" feature, its #[implement] comes with windows-core).
+# has no "implement" feature, its #[implement] comes with windows-core, which must be a direct dependency because the
+# macro's expansion names `::windows_core`).
 windows = { version = "0.62", features = [
     "Win32_Foundation",
     "Win32_System_LibraryLoader",
@@ -84,6 +85,7 @@ windows = { version = "0.62", features = [
     "Win32_UI_Shell_PropertiesSystem",
     "Win32_Devices_FunctionDiscovery",
 ] }
+windows-core = "0.62"
 # Power feature, Windows idle source (src/features/power/idle/windows.rs); the Deck executor's ShellExecuteW
 # (Win32_UI_Shell, src/features/deck/exec/windows.rs); the lifecycle feature (Win32_System_Console,
 # src/features/lifecycle/windows.rs); the fw feature's sleep assertion and lock probe (Win32_System_Power,

@@ -247,24 +247,19 @@ fn the_firmware_lands_where_the_service_looks() {
             }}
         })
     );
-    // The service's side (fw-host's files): the bundled image's name, and where `FwEnv::real()` looks for it.
+    // The service's side (fw-host's files): the bundled image's name, and where `FwEnv::real()` looks for it
+    // (`m80d::features::fw::env::bundled_dirs`, the directories it tries from where its executable is).
     let fw = repo().join("host/crates/m80d/src/features/fw");
     let module = std::fs::read_to_string(fw.join("mod.rs")).unwrap();
     assert!(module.contains(r#"const BUNDLED_NAME: &str = "m80fw.bin";"#));
-    let env = std::fs::read_to_string(fw.join("env.rs")).unwrap();
-    let rule = env
-        .split("fn bundled_dir()")
-        .nth(1)
-        .and_then(|r| r.split("\n}\n").next())
-        .expect("env.rs has bundled_dir()");
-    assert!(
-        rule.contains(r#"dir.parent()?.join("Resources").join("firmware")"#),
-        "{rule}"
-    );
-    assert!(rule.contains(r#"dir.join("firmware")"#), "{rule}");
+    use m80d::features::fw::env::{bundled_dirs, LINUX_APP_PRODUCT_NAME};
+    // On Linux it looks under the app's product name, which must be this app's.
+    let product = json_file(&here().join("tauri.conf.json"))["productName"].clone();
+    assert_eq!(product, json!(LINUX_APP_PRODUCT_NAME));
 
-    // The bundles' layouts (Tauri: sidecars beside the app's executable; resources in Contents/Resources on macOS,
-    // in the install directory on Windows) put each resource target in that directory under that name.
+    // The bundles' layouts (Tauri: sidecars beside the app's executable, except Linux's in <prefix>/bin; resources in
+    // Contents/Resources on macOS, in the install directory on Windows, in <prefix>/lib/<productName> on Linux) put
+    // each resource target in a directory the service tries, under that name.
     let targets: Vec<&str> = cfg["bundle"]["resources"]
         .as_object()
         .unwrap()
@@ -273,23 +268,23 @@ fn the_firmware_lands_where_the_service_looks() {
         .collect();
     let app = Path::new("/Applications/MASS80 Manager.app/Contents");
     let install = Path::new("C:/Program Files/MASS80 Manager");
-    // The service's rule, from where its executable is: macOS <exe>/../Resources/firmware, Windows <exe dir>/firmware.
-    let mac_m80d = app.join("MacOS/m80d");
-    let win_m80d = install.join("m80d.exe");
-    let mac_bundled = mac_m80d
-        .parent()
-        .unwrap()
-        .parent()
-        .unwrap()
-        .join("Resources/firmware");
-    let win_bundled = win_m80d.parent().unwrap().join("firmware");
-    for (resources, bundled) in [
-        (app.join("Resources"), mac_bundled),
-        (install.to_path_buf(), win_bundled),
+    let usr = Path::new("/usr");
+    for (os, m80d, resources) in [
+        ("macos", app.join("MacOS/m80d"), app.join("Resources")),
+        ("windows", install.join("m80d.exe"), install.to_path_buf()),
+        (
+            "linux",
+            usr.join("bin/m80d"),
+            usr.join("lib").join(LINUX_APP_PRODUCT_NAME),
+        ),
     ] {
         let image = resources.join(targets[0]);
         let manifest = resources.join(targets[1]);
-        assert_eq!(image.parent().unwrap(), bundled);
+        let bundled = image.parent().unwrap().to_path_buf();
+        assert!(
+            bundled_dirs(&m80d, os).contains(&bundled),
+            "{os}: {bundled:?}"
+        );
         assert_eq!(image.file_name().unwrap(), "m80fw.bin");
         assert_eq!(manifest, bundled.join("m80fw.bin.json"));
     }
