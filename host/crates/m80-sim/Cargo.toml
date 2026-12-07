@@ -1,0 +1,29 @@
+[package]
+name = "m80-sim"
+description = "MASS80 screen-module simulator: the device side of the M80 Link protocol, with fault injection."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[[bin]]
+name = "m80-sim"
+path = "src/main.rs"
+
+[dependencies]
+m80-proto = { workspace = true, features = ["std"] }
+m80-link = { workspace = true }
+m80-plugin.workspace = true
+tokio = { workspace = true, features = ["rt", "net", "io-util", "io-std", "sync", "time", "macros", "signal"] }
+tracing.workspace = true
+tracing-subscriber.workspace = true
+sha2.workspace = true
+clap.workspace = true
+tempfile.workspace = true
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["rt", "macros", "time", "test-util", "io-util", "net"] }

@@ -1,0 +1,275 @@
+{
+  "cases": [
+    {
+      "name": "full",
+      "context": {
+        "enabled": true,
+        "user": "active",
+        "capability": "full",
+        "excluded": false,
+        "artwork_config": true
+      },
+      "now": {
+        "app_id": "com.apple.Music",
+        "title": "Weightless",
+        "artist": "Marconi Union",
+        "duration_ms": 480000,
+        "artwork": true,
+        "art_on_device": true
+      },
+      "form": "full",
+      "why": null
+    },
+    {
+      "name": "media off",
+      "context": {
+        "enabled": false,
+        "user": "active",
+        "capability": "full",
+        "excluded": false,
+        "artwork_config": true
+      },
+      "now": {
+        "app_id": "com.apple.Music",
+        "title": "Weightless",
+        "artist": "Marconi Union",
+        "duration_ms": 480000,
+        "artwork": true,
+        "art_on_device": true
+      },
+      "form": "absent",
+      "why": "off"
+    },
+    {
+      "name": "locked",
+      "context": {
+        "enabled": true,
+        "user": "locked",
+        "capability": "full",
+        "excluded": false,
+        "artwork_config": true
+      },
+      "now": {
+        "app_id": "com.apple.Music",
+        "title": "Weightless",
+        "artist": "Marconi Union",
+        "duration_ms": 480000,
+        "artwork": true,
+        "art_on_device": true
+      },
+      "form": "absent",
+      "why": "locked"
+    },
+    {
+      "name": "suspending",
+      "context": {
+        "enabled": true,
+        "user": "suspending",
+        "capability": "full",
+        "excluded": false,
+        "artwork_config": true
+      },
+      "now": {
+        "app_id": "com.apple.Music",
+        "title": "Weightless",
+        "artist": "Marconi Union",
+        "duration_ms": 480000,
+        "artwork": true,
+        "art_on_device": true
+      },
+      "form": "absent",
+      "why": "locked"
+    },
+    {
+      "name": "idle is not hidden",
+      "context": {
+        "enabled": true,
+        "user": "idle",
+        "capability": "full",
+        "excluded": false,
+        "artwork_config": true
+      },
+      "now": {
+        "app_id": "com.apple.Music",
+        "title": "Weightless",
+        "artist": "Marconi Union",
+        "duration_ms": 480000,
+        "artwork": true,
+        "art_on_device": true
+      },
+      "form": "full",
+      "why": null
+    },
+    {
+      "name": "unavailable",
+      "context": {
+        "enabled": true,
+        "user": "active",
+        "capability": "unavailable",
+        "excluded": false,
+        "artwork_config": true
+      },
+      "now": {
+        "app_id": "com.apple.Music",
+        "title": "Weightless",
+        "artist": "Marconi Union",
+        "duration_ms": 480000,
+        "artwork": true,
+        "art_on_device": true
+      },
+      "form": "absent",
+      "why": "unavailable"
+    },
+    {
+      "name": "nothing playing",
+      "context": {
+        "enabled": true,
+        "user": "active",
+        "capability": "full",
+        "excluded": false,
+        "artwork_config": true
+      },
+      "now": null,
+      "form": "absent",
+      "why": "nothing_playing"
+    },
+    {
+      "name": "excluded app",
+      "context": {
+        "enabled": true,
+        "user": "active",
+        "capability": "full",
+        "excluded": true,
+        "artwork_config": true
+      },
+      "now": {
+        "app_id": "com.apple.Music",
+        "title": "Weightless",
+        "artist": "Marconi Union",
+        "duration_ms": 480000,
+        "artwork": true,
+        "art_on_device": true
+      },
+      "form": "absent",
+      "why": "excluded"
+    },
+    {
+      "name": "presence only (helper refused)",
+      "context": {
+        "enabled": true,
+        "user": "active",
+        "capability": "transport",
+        "excluded": false,
+        "artwork_config": true
+      },
+      "now": {
+        "app_id": "com.spotify.client",
+        "title": null,
+        "artwork": false,
+        "art_on_device": false
+      },
+      "form": "transport",
+      "why": "presence_only"
+    },
+    {
+      "name": "metadata without a title",
+      "context": {
+        "enabled": true,
+        "user": "active",
+        "capability": "full",
+        "excluded": false,
+        "artwork_config": true
+      },
+      "now": {
+        "app_id": "com.apple.Music",
+        "title": null,
+        "artist": "Marconi Union",
+        "duration_ms": 480000,
+        "artwork": true,
+        "art_on_device": true
+      },
+      "form": "transport",
+      "why": "presence_only"
+    },
+    {
+      "name": "artwork off in the config",
+      "context": {
+        "enabled": true,
+        "user": "active",
+        "capability": "full",
+        "excluded": false,
+        "artwork_config": false
+      },
+      "now": {
+        "app_id": "com.apple.Music",
+        "title": "Weightless",
+        "artist": "Marconi Union",
+        "duration_ms": 480000,
+        "artwork": true,
+        "art_on_device": true
+      },
+      "form": "no_artwork",
+      "why": "artwork_off"
+    },
+    {
+      "name": "the app gives no artwork",
+      "context": {
+        "enabled": true,
+        "user": "active",
+        "capability": "full",
+        "excluded": false,
+        "artwork_config": true
+      },
+      "now": {
+        "app_id": "com.apple.Music",
+        "title": "Weightless",
+        "artist": "Marconi Union",
+        "duration_ms": 480000,
+        "artwork": false,
+        "art_on_device": false
+      },
+      "form": "no_artwork",
+      "why": "no_artwork"
+    },
+    {
+      "name": "artwork not on the keyboard yet",
+      "context": {
+        "enabled": true,
+        "user": "active",
+        "capability": "full",
+        "excluded": false,
+        "artwork_config": true
+      },
+      "now": {
+        "app_id": "com.apple.Music",
+        "title": "Weightless",
+        "artist": "Marconi Union",
+        "duration_ms": 480000,
+        "artwork": true,
+        "art_on_device": false
+      },
+      "form": "no_artwork",
+      "why": "artwork_pending"
+    },
+    {
+      "name": "live stream, no position",
+      "context": {
+        "enabled": true,
+        "user": "active",
+        "capability": "full",
+        "excluded": false,
+        "artwork_config": true
+      },
+      "now": {
+        "app_id": "com.apple.Music",
+        "title": "Weightless",
+        "artist": "Marconi Union",
+        "duration_ms": null,
+        "artwork": true,
+        "art_on_device": true
+      },
+      "form": "full",
+      "why": null
+    }
+  ]
+}

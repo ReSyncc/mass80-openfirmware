@@ -1,0 +1,10 @@
+{
+ "params": {
+  "src": "lib:lucide/play",
+  "size": 40
+ },
+ "result": {
+  "png_base64": "(compared loosely: a PNG of 40 x 40 pixels, white with the glyph in alpha)",
+  "tint": true
+ }
+}

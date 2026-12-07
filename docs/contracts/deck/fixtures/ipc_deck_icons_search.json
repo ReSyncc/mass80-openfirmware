@@ -1,0 +1,22 @@
+{
+ "params": {
+  "q": "vol",
+  "limit": 15
+ },
+ "result": {
+  "icons": [
+   {
+    "id": "lucide/volume-1",
+    "name": "volume 1",
+    "pack": "lucide"
+   },
+   {
+    "id": "lucide/volume-2",
+    "name": "volume 2",
+    "pack": "lucide"
+   }
+  ],
+  "total": 14,
+  "matches": 2
+ }
+}

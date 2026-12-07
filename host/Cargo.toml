@@ -1,0 +1,95 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.95"
+publish = false
+license = "MIT"
+
+[workspace.dependencies]
+# internal
+m80-proto = { path = "crates/m80-proto", default-features = false }
+m80-link = { path = "crates/m80-link", default-features = false }
+m80-sim = { path = "crates/m80-sim" }
+m80-plugin = { path = "crates/m80-plugin" }
+m80-ipc = { path = "crates/m80-ipc" }
+m80d = { path = "crates/m80d" }
+m80-image = { path = "crates/m80-image" }
+m80-flash = { path = "crates/m80-flash" }
+
+# external
+minicbor = { version = "2.3", default-features = false, features = ["alloc", "half"] }
+tokio = { version = "1.47", default-features = false }
+tokio-util = { version = "0.7", default-features = false }
+tokio-serial = { version = "5.4", default-features = false }
+tracing = { version = "0.1", default-features = false, features = ["std", "attributes"] }
+tracing-subscriber = { version = "0.3", default-features = false, features = ["std", "fmt", "ansi", "smallvec"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+sha2 = "0.10"
+clap = { version = "4.5", default-features = false, features = ["std", "help", "usage", "error-context", "derive"] }
+directories = "6"
+toml = { version = "0.9", default-features = false, features = ["parse", "display", "serde", "std"] }
+sysinfo = { version = "0.38", default-features = false, features = ["system", "network", "component"] }
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+iana-time-zone = "0.1"
+tempfile = "3"
+proptest = { version = "1.6", default-features = false, features = ["std", "bit-set"] }
+# image pipeline (crates/m80-image, docs/contracts/imaging/ decision I1): PNG, JPEG, SVG (usvg, tiny-skia)
+png = "0.18"
+zune-jpeg = "0.5"
+resvg = "0.50"
+# the firmware-update guard (crates/m80-flash, docs/contracts/fw-update/ FU-P2): the ROM downloader as a library
+# (espflash 4.7.0, whose flasher stub is the one esptool 5.6.0 ran on the unit; needs Rust 1.95), the USB ports and
+# the image's MD5 (md-5 0.11, as espflash uses)
+espflash = { version = "=4.7.0", default-features = false, features = ["serialport"] }
+serialport = "=4.10.1"
+md-5 = "0.11"
+
+[workspace.lints.rust]
+# `deny`, not `forbid`: the only opt-outs are m80d's per-platform FFI modules, `#[allow(unsafe_code)]` in
+# crates/m80d/src/features/stats/source/gpu.rs (GPU statistics) and src/features/power/idle/{macos,windows}.rs
+# (idle sources).
+unsafe_code = "deny"
+missing_debug_implementations = "warn"
+
+[workspace.lints.clippy]
+dbg_macro = "warn"
+todo = "warn"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true
+
+# The workspace root is also a (non-published) package so that the end-to-end tests in `host/tests/`
+# are compiled and run by `cargo test --workspace`.
+[package]
+name = "m80-host-tests"
+description = "End-to-end regression tests for the M80 host stack (m80d against m80-sim)."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+m80-proto = { workspace = true, features = ["std"] }
+m80-link = { workspace = true, features = ["serial"] }
+m80-sim.workspace = true
+m80-plugin.workspace = true
+m80-ipc.workspace = true
+m80d.workspace = true
+tokio = { workspace = true, features = ["rt", "macros", "time", "test-util", "net", "io-util", "sync"] }
+tokio-util.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+tempfile.workspace = true
+# the firmware-update guard's fakes (FakeChip, FakeClock) for the fw feature's tests (tests/fw*.rs)
+m80-flash = { workspace = true, features = ["fake"] }

@@ -1,0 +1,1162 @@
+{
+ "order": "K5 before the port is opened (then stop); after sync K6, K7, K8, K9, K10 (all evaluated, then stop if any failed: no flash is read); K11, K12 from the boot region read (then stop); I9, I10, K13. Every refusal after sync ends with a hard reset",
+ "vendor_partition_table": [
+  {
+   "label": "nvs",
+   "type": 1,
+   "subtype": 2,
+   "offset": 36864,
+   "size": 24576
+  },
+  {
+   "label": "phy_init",
+   "type": 1,
+   "subtype": 1,
+   "offset": 61440,
+   "size": 4096
+  },
+  {
+   "label": "factory",
+   "type": 0,
+   "subtype": 0,
+   "offset": 65536,
+   "size": 5242880
+  },
+  {
+   "label": "storage",
+   "type": 1,
+   "subtype": 130,
+   "offset": 5308416,
+   "size": 1048576
+  },
+  {
+   "label": "coredump",
+   "type": 1,
+   "subtype": 3,
+   "offset": 6356992,
+   "size": 65536
+  }
+ ],
+ "cases": [
+  {
+   "name": "healthy",
+   "what": "the unit as it is: write",
+   "source": "bundled",
+   "dry_run": false,
+   "console_serial": "A1:B2:C3:D4:E5:F6",
+   "expect": {
+    "mac": "a1b2c3d4e5f6",
+    "record_revision": 103
+   },
+   "chip": {
+    "chip": "ESP32-P4",
+    "revision": 103,
+    "mac": "a1:b2:c3:d4:e5:f6",
+    "flash_size": 8388608,
+    "security": {
+     "flags": 0,
+     "flash_crypt_cnt": 0,
+     "chip_id": 18
+    }
+   },
+   "boot_region_vendor": true,
+   "partition_table": "vendor",
+   "installed": "m80fw",
+   "installed_build_known": true,
+   "installed_is_target": false,
+   "image": {
+    "rev_min": 0,
+    "rev_max": 199,
+    "size": 1123456
+   },
+   "expected": {
+    "refusals": [],
+    "opened": true,
+    "read_flash": true,
+    "previous_read": true,
+    "may_write": true,
+    "after": "write"
+   }
+  },
+  {
+   "name": "rehearsal",
+   "what": "the same in a rehearsal: no write, a hard reset",
+   "source": "bundled",
+   "dry_run": true,
+   "console_serial": "A1:B2:C3:D4:E5:F6",
+   "expect": {
+    "mac": "a1b2c3d4e5f6",
+    "record_revision": 103
+   },
+   "chip": {
+    "chip": "ESP32-P4",
+    "revision": 103,
+    "mac": "a1:b2:c3:d4:e5:f6",
+    "flash_size": 8388608,
+    "security": {
+     "flags": 0,
+     "flash_crypt_cnt": 0,
+     "chip_id": 18
+    }
+   },
+   "boot_region_vendor": true,
+   "partition_table": "vendor",
+   "installed": "m80fw",
+   "installed_build_known": true,
+   "installed_is_target": false,
+   "image": {
+    "rev_min": 0,
+    "rev_max": 199,
+    "size": 1123456
+   },
+   "expected": {
+    "refusals": [],
+    "opened": true,
+    "read_flash": true,
+    "previous_read": true,
+    "may_write": false,
+    "after": "hard reset"
+   }
+  },
+  {
+   "name": "first_time_no_record",
+   "what": "no record revision yet",
+   "source": "bundled",
+   "dry_run": false,
+   "console_serial": "A1:B2:C3:D4:E5:F6",
+   "expect": {
+    "mac": "a1b2c3d4e5f6",
+    "record_revision": null
+   },
+   "chip": {
+    "chip": "ESP32-P4",
+    "revision": 103,
+    "mac": "a1:b2:c3:d4:e5:f6",
+    "flash_size": 8388608,
+    "security": {
+     "flags": 0,
+     "flash_crypt_cnt": 0,
+     "chip_id": 18
+    }
+   },
+   "boot_region_vendor": true,
+   "partition_table": "vendor",
+   "installed": "m80fw",
+   "installed_build_known": true,
+   "installed_is_target": false,
+   "image": {
+    "rev_min": 0,
+    "rev_max": 199,
+    "size": 1123456
+   },
+   "expected": {
+    "refusals": [],
+    "opened": true,
+    "read_flash": true,
+    "previous_read": true,
+    "may_write": true,
+    "after": "write"
+   }
+  },
+  {
+   "name": "serial_absent",
+   "what": "the platform reports no serial: K5 skipped",
+   "source": "bundled",
+   "dry_run": false,
+   "console_serial": null,
+   "expect": {
+    "mac": "a1b2c3d4e5f6",
+    "record_revision": 103
+   },
+   "chip": {
+    "chip": "ESP32-P4",
+    "revision": 103,
+    "mac": "a1:b2:c3:d4:e5:f6",
+    "flash_size": 8388608,
+    "security": {
+     "flags": 0,
+     "flash_crypt_cnt": 0,
+     "chip_id": 18
+    }
+   },
+   "boot_region_vendor": true,
+   "partition_table": "vendor",
+   "installed": "m80fw",
+   "installed_build_known": true,
+   "installed_is_target": false,
+   "image": {
+    "rev_min": 0,
+    "rev_max": 199,
+    "size": 1123456
+   },
+   "expected": {
+    "refusals": [],
+    "opened": true,
+    "read_flash": true,
+    "previous_read": true,
+    "may_write": true,
+    "after": "write"
+   }
+  },
+  {
+   "name": "serial_not_mac",
+   "what": "a serial that is not a MAC: K5 skipped",
+   "source": "bundled",
+   "dry_run": false,
+   "console_serial": "USB-JTAG",
+   "expect": {
+    "mac": "a1b2c3d4e5f6",
+    "record_revision": 103
+   },
+   "chip": {
+    "chip": "ESP32-P4",
+    "revision": 103,
+    "mac": "a1:b2:c3:d4:e5:f6",
+    "flash_size": 8388608,
+    "security": {
+     "flags": 0,
+     "flash_crypt_cnt": 0,
+     "chip_id": 18
+    }
+   },
+   "boot_region_vendor": true,
+   "partition_table": "vendor",
+   "installed": "m80fw",
+   "installed_build_known": true,
+   "installed_is_target": false,
+   "image": {
+    "rev_min": 0,
+    "rev_max": 199,
+    "size": 1123456
+   },
+   "expected": {
+    "refusals": [],
+    "opened": true,
+    "read_flash": true,
+    "previous_read": true,
+    "may_write": true,
+    "after": "write"
+   }
+  },
+  {
+   "name": "console_other",
+   "what": "the console's serial is another MAC: not opened",
+   "source": "bundled",
+   "dry_run": false,
+   "console_serial": "0A:1B:2C:3D:4E:5F",
+   "expect": {
+    "mac": "a1b2c3d4e5f6",
+    "record_revision": 103
+   },
+   "chip": {
+    "chip": "ESP32-P4",
+    "revision": 103,
+    "mac": "a1:b2:c3:d4:e5:f6",
+    "flash_size": 8388608,
+    "security": {
+     "flags": 0,
+     "flash_crypt_cnt": 0,
+     "chip_id": 18
+    }
+   },
+   "boot_region_vendor": true,
+   "partition_table": "vendor",
+   "installed": "m80fw",
+   "installed_build_known": true,
+   "installed_is_target": false,
+   "image": {
+    "rev_min": 0,
+    "rev_max": 199,
+    "size": 1123456
+   },
+   "expected": {
+    "refusals": [
+     "console_other"
+    ],
+    "opened": false,
+    "read_flash": false,
+    "previous_read": false,
+    "may_write": false,
+    "after": "not opened"
+   }
+  },
+  {
+   "name": "other_chip",
+   "what": "an ESP32-S3",
+   "source": "bundled",
+   "dry_run": false,
+   "console_serial": "A1:B2:C3:D4:E5:F6",
+   "expect": {
+    "mac": "a1b2c3d4e5f6",
+    "record_revision": 103
+   },
+   "chip": {
+    "chip": "ESP32-S3",
+    "revision": 103,
+    "mac": "a1:b2:c3:d4:e5:f6",
+    "flash_size": 8388608,
+    "security": {
+     "flags": 0,
+     "flash_crypt_cnt": 0,
+     "chip_id": 9
+    }
+   },
+   "boot_region_vendor": true,
+   "partition_table": "vendor",
+   "installed": "m80fw",
+   "installed_build_known": true,
+   "installed_is_target": false,
+   "image": {
+    "rev_min": 0,
+    "rev_max": 199,
+    "size": 1123456
+   },
+   "expected": {
+    "refusals": [
+     "device_chip"
+    ],
+    "opened": true,
+    "read_flash": false,
+    "previous_read": false,
+    "may_write": false,
+    "after": "hard reset"
+   }
+  },
+  {
+   "name": "mac_differs",
+   "what": "another keyboard",
+   "source": "bundled",
+   "dry_run": false,
+   "console_serial": "A1:B2:C3:D4:E5:F6",
+   "expect": {
+    "mac": "a1b2c3d4e5f6",
+    "record_revision": 103
+   },
+   "chip": {
+    "chip": "ESP32-P4",
+    "revision": 103,
+    "mac": "0a:1b:2c:3d:4e:5f",
+    "flash_size": 8388608,
+    "security": {
+     "flags": 0,
+     "flash_crypt_cnt": 0,
+     "chip_id": 18
+    }
+   },
+   "boot_region_vendor": true,
+   "partition_table": "vendor",
+   "installed": "m80fw",
+   "installed_build_known": true,
+   "installed_is_target": false,
+   "image": {
+    "rev_min": 0,
+    "rev_max": 199,
+    "size": 1123456
+   },
+   "expected": {
+    "refusals": [
+     "device_mac"
+    ],
+    "opened": true,
+    "read_flash": false,
+    "previous_read": false,
+    "may_write": false,
+    "after": "hard reset"
+   }
+  },
+  {
+   "name": "revision_unknown",
+   "what": "revision unreadable (espflash would pick the rev-3 stub)",
+   "source": "bundled",
+   "dry_run": false,
+   "console_serial": "A1:B2:C3:D4:E5:F6",
+   "expect": {
+    "mac": "a1b2c3d4e5f6",
+    "record_revision": 103
+   },
+   "chip": {
+    "chip": "ESP32-P4",
+    "revision": null,
+    "mac": "a1:b2:c3:d4:e5:f6",
+    "flash_size": 8388608,
+    "security": {
+     "flags": 0,
+     "flash_crypt_cnt": 0,
+     "chip_id": 18
+    }
+   },
+   "boot_region_vendor": true,
+   "partition_table": "vendor",
+   "installed": "m80fw",
+   "installed_build_known": true,
+   "installed_is_target": false,
+   "image": {
+    "rev_min": 0,
+    "rev_max": 199,
+    "size": 1123456
+   },
+   "expected": {
+    "refusals": [
+     "device_revision"
+    ],
+    "opened": true,
+    "read_flash": false,
+    "previous_read": false,
+    "may_write": false,
+    "after": "hard reset"
+   }
+  },
+  {
+   "name": "revision_differs",
+   "what": "revision v1.0 where the record says v1.3",
+   "source": "bundled",
+   "dry_run": false,
+   "console_serial": "A1:B2:C3:D4:E5:F6",
+   "expect": {
+    "mac": "a1b2c3d4e5f6",
+    "record_revision": 103
+   },
+   "chip": {
+    "chip": "ESP32-P4",
+    "revision": 100,
+    "mac": "a1:b2:c3:d4:e5:f6",
+    "flash_size": 8388608,
+    "security": {
+     "flags": 0,
+     "flash_crypt_cnt": 0,
+     "chip_id": 18
+    }
+   },
+   "boot_region_vendor": true,
+   "partition_table": "vendor",
+   "installed": "m80fw",
+   "installed_build_known": true,
+   "installed_is_target": false,
+   "image": {
+    "rev_min": 0,
+    "rev_max": 199,
+    "size": 1123456
+   },
+   "expected": {
+    "refusals": [
+     "device_revision"
+    ],
+    "opened": true,
+    "read_flash": false,
+    "previous_read": false,
+    "may_write": false,
+    "after": "hard reset"
+   }
+  },
+  {
+   "name": "flash_16mb",
+   "what": "16 MB flash",
+   "source": "bundled",
+   "dry_run": false,
+   "console_serial": "A1:B2:C3:D4:E5:F6",
+   "expect": {
+    "mac": "a1b2c3d4e5f6",
+    "record_revision": 103
+   },
+   "chip": {
+    "chip": "ESP32-P4",
+    "revision": 103,
+    "mac": "a1:b2:c3:d4:e5:f6",
+    "flash_size": 16777216,
+    "security": {
+     "flags": 0,
+     "flash_crypt_cnt": 0,
+     "chip_id": 18
+    }
+   },
+   "boot_region_vendor": true,
+   "partition_table": "vendor",
+   "installed": "m80fw",
+   "installed_build_known": true,
+   "installed_is_target": false,
+   "image": {
+    "rev_min": 0,
+    "rev_max": 199,
+    "size": 1123456
+   },
+   "expected": {
+    "refusals": [
+     "device_flash_size"
+    ],
+    "opened": true,
+    "read_flash": false,
+    "previous_read": false,
+    "may_write": false,
+    "after": "hard reset"
+   }
+  },
+  {
+   "name": "secure_boot",
+   "what": "secure boot on",
+   "source": "bundled",
+   "dry_run": false,
+   "console_serial": "A1:B2:C3:D4:E5:F6",
+   "expect": {
+    "mac": "a1b2c3d4e5f6",
+    "record_revision": 103
+   },
+   "chip": {
+    "chip": "ESP32-P4",
+    "revision": 103,
+    "mac": "a1:b2:c3:d4:e5:f6",
+    "flash_size": 8388608,
+    "security": {
+     "flags": 1,
+     "flash_crypt_cnt": 0,
+     "chip_id": 18
+    }
+   },
+   "boot_region_vendor": true,
+   "partition_table": "vendor",
+   "installed": "m80fw",
+   "installed_build_known": true,
+   "installed_is_target": false,
+   "image": {
+    "rev_min": 0,
+    "rev_max": 199,
+    "size": 1123456
+   },
+   "expected": {
+    "refusals": [
+     "device_security"
+    ],
+    "opened": true,
+    "read_flash": false,
+    "previous_read": false,
+    "may_write": false,
+    "after": "hard reset"
+   }
+  },
+  {
+   "name": "flash_encryption",
+   "what": "flash encryption on",
+   "source": "bundled",
+   "dry_run": false,
+   "console_serial": "A1:B2:C3:D4:E5:F6",
+   "expect": {
+    "mac": "a1b2c3d4e5f6",
+    "record_revision": 103
+   },
+   "chip": {
+    "chip": "ESP32-P4",
+    "revision": 103,
+    "mac": "a1:b2:c3:d4:e5:f6",
+    "flash_size": 8388608,
+    "security": {
+     "flags": 0,
+     "flash_crypt_cnt": 1,
+     "chip_id": 18
+    }
+   },
+   "boot_region_vendor": true,
+   "partition_table": "vendor",
+   "installed": "m80fw",
+   "installed_build_known": true,
+   "installed_is_target": false,
+   "image": {
+    "rev_min": 0,
+    "rev_max": 199,
+    "size": 1123456
+   },
+   "expected": {
+    "refusals": [
+     "device_security"
+    ],
+    "opened": true,
+    "read_flash": false,
+    "previous_read": false,
+    "may_write": false,
+    "after": "hard reset"
+   }
+  },
+  {
+   "name": "several_chip_facts",
+   "what": "another MAC and 16 MB: all of K6-K10 listed, then stop",
+   "source": "bundled",
+   "dry_run": false,
+   "console_serial": "A1:B2:C3:D4:E5:F6",
+   "expect": {
+    "mac": "a1b2c3d4e5f6",
+    "record_revision": 103
+   },
+   "chip": {
+    "chip": "ESP32-P4",
+    "revision": 103,
+    "mac": "0a:1b:2c:3d:4e:5f",
+    "flash_size": 16777216,
+    "security": {
+     "flags": 0,
+     "flash_crypt_cnt": 0,
+     "chip_id": 18
+    }
+   },
+   "boot_region_vendor": true,
+   "partition_table": "vendor",
+   "installed": "m80fw",
+   "installed_build_known": true,
+   "installed_is_target": false,
+   "image": {
+    "rev_min": 0,
+    "rev_max": 199,
+    "size": 1123456
+   },
+   "expected": {
+    "refusals": [
+     "device_mac",
+     "device_flash_size"
+    ],
+    "opened": true,
+    "read_flash": false,
+    "previous_read": false,
+    "may_write": false,
+    "after": "hard reset"
+   }
+  },
+  {
+   "name": "boot_region",
+   "what": "the bootloader is not the vendor's",
+   "source": "bundled",
+   "dry_run": false,
+   "console_serial": "A1:B2:C3:D4:E5:F6",
+   "expect": {
+    "mac": "a1b2c3d4e5f6",
+    "record_revision": 103
+   },
+   "chip": {
+    "chip": "ESP32-P4",
+    "revision": 103,
+    "mac": "a1:b2:c3:d4:e5:f6",
+    "flash_size": 8388608,
+    "security": {
+     "flags": 0,
+     "flash_crypt_cnt": 0,
+     "chip_id": 18
+    }
+   },
+   "boot_region_vendor": false,
+   "partition_table": "vendor",
+   "installed": "m80fw",
+   "installed_build_known": true,
+   "installed_is_target": false,
+   "image": {
+    "rev_min": 0,
+    "rev_max": 199,
+    "size": 1123456
+   },
+   "expected": {
+    "refusals": [
+     "boot_region"
+    ],
+    "opened": true,
+    "read_flash": true,
+    "previous_read": false,
+    "may_write": false,
+    "after": "hard reset"
+   }
+  },
+  {
+   "name": "table_factory_smaller",
+   "what": "factory is 3 MB",
+   "source": "bundled",
+   "dry_run": false,
+   "console_serial": "A1:B2:C3:D4:E5:F6",
+   "expect": {
+    "mac": "a1b2c3d4e5f6",
+    "record_revision": 103
+   },
+   "chip": {
+    "chip": "ESP32-P4",
+    "revision": 103,
+    "mac": "a1:b2:c3:d4:e5:f6",
+    "flash_size": 8388608,
+    "security": {
+     "flags": 0,
+     "flash_crypt_cnt": 0,
+     "chip_id": 18
+    }
+   },
+   "boot_region_vendor": true,
+   "partition_table": [
+    {
+     "label": "nvs",
+     "type": 1,
+     "subtype": 2,
+     "offset": 36864,
+     "size": 24576
+    },
+    {
+     "label": "phy_init",
+     "type": 1,
+     "subtype": 1,
+     "offset": 61440,
+     "size": 4096
+    },
+    {
+     "label": "factory",
+     "type": 0,
+     "subtype": 0,
+     "offset": 65536,
+     "size": 3145728
+    },
+    {
+     "label": "storage",
+     "type": 1,
+     "subtype": 130,
+     "offset": 5308416,
+     "size": 1048576
+    },
+    {
+     "label": "coredump",
+     "type": 1,
+     "subtype": 3,
+     "offset": 6356992,
+     "size": 65536
+    }
+   ],
+   "installed": "m80fw",
+   "installed_build_known": true,
+   "installed_is_target": false,
+   "image": {
+    "rev_min": 0,
+    "rev_max": 199,
+    "size": 1123456
+   },
+   "expected": {
+    "refusals": [
+     "partition_table"
+    ],
+    "opened": true,
+    "read_flash": true,
+    "previous_read": false,
+    "may_write": false,
+    "after": "hard reset"
+   }
+  },
+  {
+   "name": "table_ota",
+   "what": "an A/B table: ota_0 at 0x10000, no factory",
+   "source": "bundled",
+   "dry_run": false,
+   "console_serial": "A1:B2:C3:D4:E5:F6",
+   "expect": {
+    "mac": "a1b2c3d4e5f6",
+    "record_revision": 103
+   },
+   "chip": {
+    "chip": "ESP32-P4",
+    "revision": 103,
+    "mac": "a1:b2:c3:d4:e5:f6",
+    "flash_size": 8388608,
+    "security": {
+     "flags": 0,
+     "flash_crypt_cnt": 0,
+     "chip_id": 18
+    }
+   },
+   "boot_region_vendor": true,
+   "partition_table": [
+    {
+     "label": "ota_0",
+     "type": 0,
+     "subtype": 16,
+     "offset": 65536,
+     "size": 3145728
+    }
+   ],
+   "installed": "m80fw",
+   "installed_build_known": true,
+   "installed_is_target": false,
+   "image": {
+    "rev_min": 0,
+    "rev_max": 199,
+    "size": 1123456
+   },
+   "expected": {
+    "refusals": [
+     "partition_table"
+    ],
+    "opened": true,
+    "read_flash": true,
+    "previous_read": false,
+    "may_write": false,
+    "after": "hard reset"
+   }
+  },
+  {
+   "name": "boot_and_table",
+   "what": "both differ: two refusals",
+   "source": "bundled",
+   "dry_run": false,
+   "console_serial": "A1:B2:C3:D4:E5:F6",
+   "expect": {
+    "mac": "a1b2c3d4e5f6",
+    "record_revision": 103
+   },
+   "chip": {
+    "chip": "ESP32-P4",
+    "revision": 103,
+    "mac": "a1:b2:c3:d4:e5:f6",
+    "flash_size": 8388608,
+    "security": {
+     "flags": 0,
+     "flash_crypt_cnt": 0,
+     "chip_id": 18
+    }
+   },
+   "boot_region_vendor": false,
+   "partition_table": [],
+   "installed": "m80fw",
+   "installed_build_known": true,
+   "installed_is_target": false,
+   "image": {
+    "rev_min": 0,
+    "rev_max": 199,
+    "size": 1123456
+   },
+   "expected": {
+    "refusals": [
+     "boot_region",
+     "partition_table"
+    ],
+    "opened": true,
+    "read_flash": true,
+    "previous_read": false,
+    "may_write": false,
+    "after": "hard reset"
+   }
+  },
+  {
+   "name": "image_revision",
+   "what": "the image needs v2.0 or later",
+   "source": "bundled",
+   "dry_run": false,
+   "console_serial": "A1:B2:C3:D4:E5:F6",
+   "expect": {
+    "mac": "a1b2c3d4e5f6",
+    "record_revision": 103
+   },
+   "chip": {
+    "chip": "ESP32-P4",
+    "revision": 103,
+    "mac": "a1:b2:c3:d4:e5:f6",
+    "flash_size": 8388608,
+    "security": {
+     "flags": 0,
+     "flash_crypt_cnt": 0,
+     "chip_id": 18
+    }
+   },
+   "boot_region_vendor": true,
+   "partition_table": "vendor",
+   "installed": "m80fw",
+   "installed_build_known": true,
+   "installed_is_target": false,
+   "image": {
+    "rev_min": 200,
+    "rev_max": 299,
+    "size": 1123456
+   },
+   "expected": {
+    "refusals": [
+     "image_revision"
+    ],
+    "opened": true,
+    "read_flash": true,
+    "previous_read": false,
+    "may_write": false,
+    "after": "hard reset"
+   }
+  },
+  {
+   "name": "installed_stock",
+   "what": "the stock app is in the slot",
+   "source": "bundled",
+   "dry_run": false,
+   "console_serial": "A1:B2:C3:D4:E5:F6",
+   "expect": {
+    "mac": "a1b2c3d4e5f6",
+    "record_revision": 103
+   },
+   "chip": {
+    "chip": "ESP32-P4",
+    "revision": 103,
+    "mac": "a1:b2:c3:d4:e5:f6",
+    "flash_size": 8388608,
+    "security": {
+     "flags": 0,
+     "flash_crypt_cnt": 0,
+     "chip_id": 18
+    }
+   },
+   "boot_region_vendor": true,
+   "partition_table": "vendor",
+   "installed": "stock",
+   "installed_build_known": true,
+   "installed_is_target": false,
+   "image": {
+    "rev_min": 0,
+    "rev_max": 199,
+    "size": 1123456
+   },
+   "expected": {
+    "refusals": [
+     "installed_stock"
+    ],
+    "opened": true,
+    "read_flash": true,
+    "previous_read": false,
+    "may_write": false,
+    "after": "hard reset"
+   }
+  },
+  {
+   "name": "installed_garbage_bundled",
+   "what": "a slot that does not parse, for a normal update",
+   "source": "bundled",
+   "dry_run": false,
+   "console_serial": "A1:B2:C3:D4:E5:F6",
+   "expect": {
+    "mac": "a1b2c3d4e5f6",
+    "record_revision": 103
+   },
+   "chip": {
+    "chip": "ESP32-P4",
+    "revision": 103,
+    "mac": "a1:b2:c3:d4:e5:f6",
+    "flash_size": 8388608,
+    "security": {
+     "flags": 0,
+     "flash_crypt_cnt": 0,
+     "chip_id": 18
+    }
+   },
+   "boot_region_vendor": true,
+   "partition_table": "vendor",
+   "installed": "garbage",
+   "installed_build_known": true,
+   "installed_is_target": false,
+   "image": {
+    "rev_min": 0,
+    "rev_max": 199,
+    "size": 1123456
+   },
+   "expected": {
+    "refusals": [
+     "installed_unknown"
+    ],
+    "opened": true,
+    "read_flash": true,
+    "previous_read": false,
+    "may_write": false,
+    "after": "hard reset"
+   }
+  },
+  {
+   "name": "installed_garbage_recovery",
+   "what": "the same for a recovery: accepted",
+   "source": "recovery",
+   "dry_run": false,
+   "console_serial": "A1:B2:C3:D4:E5:F6",
+   "expect": {
+    "mac": "a1b2c3d4e5f6",
+    "record_revision": 103
+   },
+   "chip": {
+    "chip": "ESP32-P4",
+    "revision": 103,
+    "mac": "a1:b2:c3:d4:e5:f6",
+    "flash_size": 8388608,
+    "security": {
+     "flags": 0,
+     "flash_crypt_cnt": 0,
+     "chip_id": 18
+    }
+   },
+   "boot_region_vendor": true,
+   "partition_table": "vendor",
+   "installed": "garbage",
+   "installed_build_known": true,
+   "installed_is_target": false,
+   "image": {
+    "rev_min": 0,
+    "rev_max": 199,
+    "size": 1123456
+   },
+   "expected": {
+    "refusals": [],
+    "opened": true,
+    "read_flash": true,
+    "previous_read": false,
+    "may_write": true,
+    "after": "write"
+   }
+  },
+  {
+   "name": "installed_other_project_previous",
+   "what": "another project, putting back the previous: accepted",
+   "source": "previous",
+   "dry_run": false,
+   "console_serial": "A1:B2:C3:D4:E5:F6",
+   "expect": {
+    "mac": "a1b2c3d4e5f6",
+    "record_revision": 103
+   },
+   "chip": {
+    "chip": "ESP32-P4",
+    "revision": 103,
+    "mac": "a1:b2:c3:d4:e5:f6",
+    "flash_size": 8388608,
+    "security": {
+     "flags": 0,
+     "flash_crypt_cnt": 0,
+     "chip_id": 18
+    }
+   },
+   "boot_region_vendor": true,
+   "partition_table": "vendor",
+   "installed": "other_project",
+   "installed_build_known": true,
+   "installed_is_target": false,
+   "image": {
+    "rev_min": 0,
+    "rev_max": 199,
+    "size": 1123456
+   },
+   "expected": {
+    "refusals": [],
+    "opened": true,
+    "read_flash": true,
+    "previous_read": false,
+    "may_write": true,
+    "after": "write"
+   }
+  },
+  {
+   "name": "installed_stock_recovery",
+   "what": "stock in the slot during a recovery: refused",
+   "source": "recovery",
+   "dry_run": false,
+   "console_serial": "A1:B2:C3:D4:E5:F6",
+   "expect": {
+    "mac": "a1b2c3d4e5f6",
+    "record_revision": 103
+   },
+   "chip": {
+    "chip": "ESP32-P4",
+    "revision": 103,
+    "mac": "a1:b2:c3:d4:e5:f6",
+    "flash_size": 8388608,
+    "security": {
+     "flags": 0,
+     "flash_crypt_cnt": 0,
+     "chip_id": 18
+    }
+   },
+   "boot_region_vendor": true,
+   "partition_table": "vendor",
+   "installed": "stock",
+   "installed_build_known": true,
+   "installed_is_target": false,
+   "image": {
+    "rev_min": 0,
+    "rev_max": 199,
+    "size": 1123456
+   },
+   "expected": {
+    "refusals": [
+     "installed_stock"
+    ],
+    "opened": true,
+    "read_flash": true,
+    "previous_read": false,
+    "may_write": false,
+    "after": "hard reset"
+   }
+  },
+  {
+   "name": "installed_unconfirmable_build",
+   "what": "m80fw whose build neither the link nor the record confirms: not kept",
+   "source": "bundled",
+   "dry_run": false,
+   "console_serial": "A1:B2:C3:D4:E5:F6",
+   "expect": {
+    "mac": "a1b2c3d4e5f6",
+    "record_revision": 103
+   },
+   "chip": {
+    "chip": "ESP32-P4",
+    "revision": 103,
+    "mac": "a1:b2:c3:d4:e5:f6",
+    "flash_size": 8388608,
+    "security": {
+     "flags": 0,
+     "flash_crypt_cnt": 0,
+     "chip_id": 18
+    }
+   },
+   "boot_region_vendor": true,
+   "partition_table": "vendor",
+   "installed": "m80fw",
+   "installed_build_known": false,
+   "installed_is_target": false,
+   "image": {
+    "rev_min": 0,
+    "rev_max": 199,
+    "size": 1123456
+   },
+   "expected": {
+    "refusals": [],
+    "opened": true,
+    "read_flash": true,
+    "previous_read": false,
+    "may_write": true,
+    "after": "write"
+   }
+  },
+  {
+   "name": "installed_is_target",
+   "what": "the slot already holds the target image: nothing kept as previous",
+   "source": "bundled",
+   "dry_run": false,
+   "console_serial": "A1:B2:C3:D4:E5:F6",
+   "expect": {
+    "mac": "a1b2c3d4e5f6",
+    "record_revision": 103
+   },
+   "chip": {
+    "chip": "ESP32-P4",
+    "revision": 103,
+    "mac": "a1:b2:c3:d4:e5:f6",
+    "flash_size": 8388608,
+    "security": {
+     "flags": 0,
+     "flash_crypt_cnt": 0,
+     "chip_id": 18
+    }
+   },
+   "boot_region_vendor": true,
+   "partition_table": "vendor",
+   "installed": "m80fw",
+   "installed_build_known": true,
+   "installed_is_target": true,
+   "image": {
+    "rev_min": 0,
+    "rev_max": 199,
+    "size": 1123456
+   },
+   "expected": {
+    "refusals": [],
+    "opened": true,
+    "read_flash": true,
+    "previous_read": false,
+    "may_write": true,
+    "after": "write"
+   }
+  }
+ ]
+}

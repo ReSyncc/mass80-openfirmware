@@ -1,0 +1,4 @@
+# Test profile: the hardware profile (sdkconfig.hw) plus the safe-mode crash / hang injection hooks.
+#   firmware/build.sh test   ->   firmware/build-test/m80fw.bin   (emulator tests only: tests/test_m80fw_safemode_crash.py)
+# NEVER flash this image: the hooks abort or hang the firmware on request (armed through RTC memory).
+CONFIG_M80_SAFEMODE_DEBUG=y

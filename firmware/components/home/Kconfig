@@ -1,0 +1,14 @@
+menu "Home screen (home)"
+
+config M80_HOME_TEST
+    bool "Test-only fake widgets on Home"
+    default y if M80_SAFEMODE_DEBUG
+    default n
+    help
+        Compiles home_test.c: a fake large widget of kind "media" and a fake corner item, put in front of whatever is
+        registered and turned on by the control key dbg.home_test, so the emulator tests (tests/test_m80fw_home*.py)
+        prove Home's stacking with media, the artwork background and the corner item's rules before media-fw and
+        sound-fw merge. On in the test build (firmware/build.sh test, which sets CONFIG_M80_SAFEMODE_DEBUG); never in
+        an image meant for a keyboard.
+
+endmenu

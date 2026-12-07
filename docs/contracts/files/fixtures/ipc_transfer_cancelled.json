@@ -1,0 +1,9 @@
+{
+ "xfer_id": 8,
+ "dir": "pull",
+ "local": "/Users/me/Downloads/dog.jpg",
+ "remote": "/wallpapers/dog.jpg",
+ "bytes": 262144,
+ "total": 1048576,
+ "state": "cancelled"
+}

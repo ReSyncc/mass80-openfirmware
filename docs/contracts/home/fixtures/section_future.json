@@ -1,0 +1,46 @@
+{
+  "cbor_hex": "a561760163683132f4656d65646961f5677769646765747383a2646b696e646574696d6572656c6162656c63546561a2646b65797382636e707563637075646b696e64657374617473a2646b6579738463677075686770755f74656d70636d656d63637075646b696e646573746174736b636c6f636b5f7374796c6502",
+  "decoded": {
+    "v": 1,
+    "media": true,
+    "h12": false,
+    "clock_style": 2,
+    "widgets": [
+      {
+        "kind": "timer",
+        "label": "Tea"
+      },
+      {
+        "kind": "stats",
+        "keys": [
+          "npu",
+          "cpu"
+        ]
+      },
+      {
+        "kind": "stats",
+        "keys": [
+          "gpu",
+          "gpu_temp",
+          "mem",
+          "cpu"
+        ]
+      }
+    ]
+  },
+  "device": {
+    "media": true,
+    "strips": [
+      [
+        null,
+        "cpu",
+        null
+      ],
+      [
+        "gpu",
+        "gpu_temp",
+        "mem"
+      ]
+    ]
+  }
+}

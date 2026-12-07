@@ -1,0 +1,7 @@
+{
+ "rule": "README \"Profile section deck.cbor\", \"Size\"",
+ "bytes": 123830,
+ "sha256": "040f5af83faca2b7e264387bd55dabccc16f27fd4865e95e9f0baf79c9ac9c06",
+ "limit": 262144,
+ "buttons": 561
+}

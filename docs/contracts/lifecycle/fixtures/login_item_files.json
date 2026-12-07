@@ -1,0 +1,56 @@
+{
+ "plist_login_item": {
+  "path": "/Users/me/Library/LaunchAgents/dev.m80.m80d.plist",
+  "args": [
+   "/Applications/MASS80 Manager.app/Contents/MacOS/m80d",
+   "run",
+   "--log-file",
+   "default",
+   "--started-by",
+   "login-item"
+  ],
+  "log": "/Users/me/Library/Logs/m80d.log",
+  "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n<plist version=\"1.0\">\n<dict>\n\t<key>Label</key>\n\t<string>dev.m80.m80d</string>\n\t<key>AssociatedBundleIdentifiers</key>\n\t<array>\n\t\t<string>dev.m80.manager</string>\n\t</array>\n\t<key>ProgramArguments</key>\n\t<array>\n\t\t<string>/Applications/MASS80 Manager.app/Contents/MacOS/m80d</string>\n\t\t<string>run</string>\n\t\t<string>--log-file</string>\n\t\t<string>default</string>\n\t\t<string>--started-by</string>\n\t\t<string>login-item</string>\n\t</array>\n\t<key>RunAtLoad</key>\n\t<true/>\n\t<key>KeepAlive</key>\n\t<dict>\n\t\t<key>SuccessfulExit</key>\n\t\t<false/>\n\t</dict>\n\t<key>ThrottleInterval</key>\n\t<integer>10</integer>\n\t<key>ProcessType</key>\n\t<string>Background</string>\n\t<key>StandardOutPath</key>\n\t<string>/Users/me/Library/Logs/m80d.log</string>\n\t<key>StandardErrorPath</key>\n\t<string>/Users/me/Library/Logs/m80d.log</string>\n</dict>\n</plist>\n"
+ },
+ "plist_session": {
+  "path": "/Users/me/Library/Application Support/dev.m80.m80d/launchd/dev.m80.m80d.plist",
+  "args": [
+   "/Applications/MASS80 Manager.app/Contents/MacOS/m80d",
+   "run",
+   "--log-file",
+   "default",
+   "--started-by",
+   "app"
+  ],
+  "log": "/Users/me/Library/Logs/m80d.log",
+  "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n<plist version=\"1.0\">\n<dict>\n\t<key>Label</key>\n\t<string>dev.m80.m80d</string>\n\t<key>AssociatedBundleIdentifiers</key>\n\t<array>\n\t\t<string>dev.m80.manager</string>\n\t</array>\n\t<key>ProgramArguments</key>\n\t<array>\n\t\t<string>/Applications/MASS80 Manager.app/Contents/MacOS/m80d</string>\n\t\t<string>run</string>\n\t\t<string>--log-file</string>\n\t\t<string>default</string>\n\t\t<string>--started-by</string>\n\t\t<string>app</string>\n\t</array>\n\t<key>RunAtLoad</key>\n\t<true/>\n\t<key>KeepAlive</key>\n\t<dict>\n\t\t<key>SuccessfulExit</key>\n\t\t<false/>\n\t</dict>\n\t<key>ThrottleInterval</key>\n\t<integer>10</integer>\n\t<key>ProcessType</key>\n\t<string>Background</string>\n\t<key>StandardOutPath</key>\n\t<string>/Users/me/Library/Logs/m80d.log</string>\n\t<key>StandardErrorPath</key>\n\t<string>/Users/me/Library/Logs/m80d.log</string>\n</dict>\n</plist>\n"
+ },
+ "plist_install_extra_args": {
+  "path": "/Users/me/Library/LaunchAgents/dev.m80.m80d.plist",
+  "args": [
+   "/Applications/MASS80 Manager.app/Contents/MacOS/m80d",
+   "run",
+   "--log-file",
+   "default",
+   "--started-by",
+   "login-item",
+   "--endpoint",
+   "tcp://127.0.0.1:7880"
+  ],
+  "log": "/Users/me/Library/Logs/m80d.log",
+  "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n<plist version=\"1.0\">\n<dict>\n\t<key>Label</key>\n\t<string>dev.m80.m80d</string>\n\t<key>AssociatedBundleIdentifiers</key>\n\t<array>\n\t\t<string>dev.m80.manager</string>\n\t</array>\n\t<key>ProgramArguments</key>\n\t<array>\n\t\t<string>/Applications/MASS80 Manager.app/Contents/MacOS/m80d</string>\n\t\t<string>run</string>\n\t\t<string>--log-file</string>\n\t\t<string>default</string>\n\t\t<string>--started-by</string>\n\t\t<string>login-item</string>\n\t\t<string>--endpoint</string>\n\t\t<string>tcp://127.0.0.1:7880</string>\n\t</array>\n\t<key>RunAtLoad</key>\n\t<true/>\n\t<key>KeepAlive</key>\n\t<dict>\n\t\t<key>SuccessfulExit</key>\n\t\t<false/>\n\t</dict>\n\t<key>ThrottleInterval</key>\n\t<integer>10</integer>\n\t<key>ProcessType</key>\n\t<string>Background</string>\n\t<key>StandardOutPath</key>\n\t<string>/Users/me/Library/Logs/m80d.log</string>\n\t<key>StandardErrorPath</key>\n\t<string>/Users/me/Library/Logs/m80d.log</string>\n</dict>\n</plist>\n"
+ },
+ "run_value": {
+  "key": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run",
+  "value": "m80d",
+  "args": [
+   "C:\\Users\\me\\AppData\\Local\\MASS80 Manager\\m80d.exe",
+   "run",
+   "--log-file",
+   "default",
+   "--started-by",
+   "login-item"
+  ],
+  "command_line": "\"C:\\Users\\me\\AppData\\Local\\MASS80 Manager\\m80d.exe\" run --log-file default --started-by login-item"
+ }
+}

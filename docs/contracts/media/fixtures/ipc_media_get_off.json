@@ -1,0 +1,19 @@
+{
+  "params": null,
+  "result": {
+    "enabled": false,
+    "capability": {
+      "level": "unknown",
+      "reason": "off",
+      "message": "Media is off on this computer",
+      "source": "macos"
+    },
+    "form": "absent",
+    "why": "off",
+    "now": null,
+    "device": {
+      "form": "absent",
+      "track": 0
+    }
+  }
+}

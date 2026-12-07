@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MASS80 desktop reference</title>
+<!-- Generated tokens (do not edit): every --m80-* variable the pages use. -->
+<link rel="stylesheet" href="../../../host/ui/src/styles/tokens.css">
+<!-- desktop.css declares the vendored fonts (design/assets/fonts/) with @font-face: no network needed. -->
+<link rel="stylesheet" href="desktop.css">
+<link rel="stylesheet" href="board.css">
+<style>
+  .usage { font: 14px/20px system-ui, sans-serif; color: #c9cdd5; background: #0c0d10; padding: 16px; }
+  .usage code { color: #fff; }
+</style>
+</head>
+<body>
+<!-- Lucide icons (generated module, loaded once). It defines the same ICONS and ic() as the keyboard reference
+     expects, so screens.js below draws the embedded keyboard screens with the same glyphs as the app chrome. -->
+<script src="../../assets/icons/lucide-icons.js"></script>
+<!-- The keyboard reference draws every keyboard screen shown in the app (previews, theme cards). -->
+<script src="../keyboard/screens.js"></script>
+<script src="pages.js"></script>
+<script>
+/*
+ * index.html?page=<id>&theme=<id>           one 1200 x 760 window at the top left, no margin, page background = bg-app
+ * index.html?page=<id>&theme=<id>&board=1   review board: the window with 32 px of dark margin and a caption
+ * index.html?manifest=1                     the page and theme lists and the render policy as JSON (read by render.py)
+ */
+(function () {
+  const q = new URLSearchParams(location.search);
+  const root = document.documentElement;
+  try {
+    if (q.has('manifest')) {
+      document.body.innerHTML = '<pre id="manifest"></pre>';
+      document.getElementById('manifest').textContent = JSON.stringify(DESKTOP.manifest());
+      return;
+    }
+    const theme = THEMES[q.get('theme')] ? q.get('theme') : 'graphite';
+    const page = q.get('page') || 'overview';
+    DESKTOP.render(page, theme, q.has('board'));
+  } catch (e) {
+    root.removeAttribute('data-theme');
+    document.body.innerHTML = '<div class="usage"><p>' + String(e.message).replace(/</g, '&lt;') + '</p><p>Pages: <code>' +
+      Object.keys(DESKTOP.PAGES).join('</code> <code>') + '</code></p><p>Themes: <code>' + THEME_ORDER.join('</code> <code>') +
+      '</code></p></div>';
+  }
+})();
+</script>
+</body>
+</html>

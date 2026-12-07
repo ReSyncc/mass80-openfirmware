@@ -1,0 +1,13 @@
+{
+ "chan": 7,
+ "kind": 1,
+ "method": 1,
+ "payload": {
+  "host_id": "000102030405060708090a0b0c0d0e0f",
+  "rev": "f7d4aa004980f591",
+  "name": "Work Mac",
+  "files": {
+   "theme.cbor": "8dab6f7cf6231e5347611fc7f51516a1fb6a2500ad1ff9532ce1e3e55ada87b1"
+  }
+ }
+}

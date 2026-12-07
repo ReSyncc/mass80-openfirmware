@@ -1,0 +1,7 @@
+# All third-party components come from ../ref/components (see ../CMakeLists.txt). esp_lcd_st7701 declares a
+# dependency on cmake_utilities, which the component manager would otherwise download; pin it to the vendored copy
+# so builds stay offline and reproducible.
+dependencies:
+  espressif/cmake_utilities:
+    version: "0.5.3"
+    override_path: "../../ref/components/espressif__cmake_utilities"

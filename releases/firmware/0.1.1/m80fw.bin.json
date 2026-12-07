@@ -1,0 +1,27 @@
+{
+ "v": 1,
+ "project": "m80fw",
+ "version": "0.1.1",
+ "build": "70e208be3c989358-hw",
+ "sha256": "e794d72697757ec5da09369bfdf5e36667e54ef0ccf510dd74ef9e50022d8b77",
+ "size": 1034256,
+ "chip_id": 18,
+ "rev_min": 1,
+ "rev_max": 199,
+ "flash": {
+  "size_mb": 8,
+  "mode": "dio",
+  "freq_mhz": 40
+ },
+ "proto": 1,
+ "idf": "v5.5.1",
+ "built": "Nov 15 2026 02:29:41",
+ "made_by": "tools/hw/preflight.sh (scripts/release-firmware.sh --import-build-dir, without the checkout checks)",
+ "source": {
+  "commit": "f4a65abf202c989ebdee25b55e7bb7104e350e49",
+  "tag": "fw-0.1.1",
+  "proof": "tag",
+  "note": "imported with --import-build-dir: the build directory no longer matched its checkout, so the commit is the tag's, not proven by the checkout; the image, the ELF beside it, sdkconfig and the hw profile were checked from the build directory itself",
+  "proto_from": "the tag's firmware/components/services/hello_codec.c; the build directory does not record it, so it is not proven by the build"
+ }
+}

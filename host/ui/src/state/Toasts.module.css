@@ -1,0 +1,47 @@
+/* design/components/desktop/toast.md: centred on the content area, 24 above its bottom edge, newest at the bottom. */
+.region {
+  position: fixed;
+  left: var(--m80-size-desktop-sidebar);
+  right: 0;
+  bottom: var(--m80-space-6);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--m80-space-2);
+  pointer-events: none;
+  z-index: 100;
+}
+.toast {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: var(--m80-space-3);
+  max-width: min(560px, calc(100vw - var(--m80-size-desktop-sidebar) - 32px));
+  min-height: 44px;
+  padding: var(--m80-space-2) var(--m80-space-2) var(--m80-space-2) var(--m80-space-4);
+  border-radius: var(--m80-radius-desktop-control);
+  background: var(--m80-surface-2);
+  color: var(--m80-text);
+  border: 1px solid var(--m80-line);
+  box-shadow: var(--m80-shadow-desktop-float);
+  animation: rise var(--m80-motion-desktop-panel) var(--m80-motion-desktop-ease-enter);
+}
+.glyph { display: grid; flex: none; }
+.info .glyph { color: var(--m80-text-2); }
+.success .glyph { color: var(--m80-ok); }
+.error .glyph { color: var(--m80-error); }
+.message { flex: 1; min-width: 0; }
+.close {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--m80-size-desktop-control-s);
+  height: var(--m80-size-desktop-control-s);
+  border: 0;
+  border-radius: var(--m80-radius-desktop-control);
+  background: transparent;
+  color: var(--m80-text-2);
+  cursor: pointer;
+}
+.close:hover { background: var(--m80-raise); color: var(--m80-text); }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }

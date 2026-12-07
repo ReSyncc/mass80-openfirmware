@@ -1,0 +1,18 @@
+{
+ "xfer_id": 9,
+ "dir": "push",
+ "local": "/Users/me/Pictures/big.png",
+ "remote": "/wallpapers/big.png",
+ "bytes": 200000,
+ "total": 200000,
+ "state": "failed",
+ "error": {
+  "code": 7,
+  "message": "device error: hash mismatch (internal (7))",
+  "data": {
+   "device_code": 7,
+   "device_error": "internal",
+   "device_msg": "hash mismatch"
+  }
+ }
+}

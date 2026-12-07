@@ -1,0 +1,9 @@
+{
+  "chan": 9,
+  "kind": 1,
+  "method": 2,
+  "payload": {
+    "ok": false,
+    "reason": "no volume control"
+  }
+}

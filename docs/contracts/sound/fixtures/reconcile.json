@@ -1,0 +1,2303 @@
+{
+  "cases": [
+    {
+      "name": "drag: the thumb follows the finger; STATEs and answers never move it while the finger is down",
+      "state": {
+        "on": true,
+        "hud": true,
+        "name": "MacBook Pro Speakers",
+        "vol": 50,
+        "muted": false,
+        "mic": true,
+        "mic_muted": false,
+        "mic_use": false
+      },
+      "steps": [
+        {
+          "op": [
+            "down",
+            60
+          ],
+          "expect": {
+            "sent": [],
+            "shown": {
+              "vol": 60,
+              "muted": false,
+              "mic_muted": false
+            },
+            "toast": null
+          }
+        },
+        {
+          "op": [
+            "tick"
+          ],
+          "expect": {
+            "sent": [
+              [
+                2,
+                {
+                  "vol": 60
+                }
+              ]
+            ],
+            "shown": {
+              "vol": 60,
+              "muted": false,
+              "mic_muted": false
+            },
+            "toast": null
+          }
+        },
+        {
+          "op": [
+            "move",
+            65
+          ],
+          "expect": {
+            "sent": [],
+            "shown": {
+              "vol": 65,
+              "muted": false,
+              "mic_muted": false
+            },
+            "toast": null
+          }
+        },
+        {
+          "op": [
+            "move",
+            70
+          ],
+          "expect": {
+            "sent": [],
+            "shown": {
+              "vol": 70,
+              "muted": false,
+              "mic_muted": false
+            },
+            "toast": null
+          }
+        },
+        {
+          "op": [
+            "state",
+            {
+              "on": true,
+              "hud": true,
+              "name": "MacBook Pro Speakers",
+              "vol": 60,
+              "muted": false,
+              "mic": true,
+              "mic_muted": false,
+              "mic_use": false
+            }
+          ],
+          "expect": {
+            "sent": [],
+            "shown": {
+              "vol": 70,
+              "muted": false,
+              "mic_muted": false
+            },
+            "toast": null
+          }
+        },
+        {
+          "op": [
+            "tick"
+          ],
+          "expect": {
+            "sent": [],
+            "shown": {
+              "vol": 70,
+              "muted": false,
+              "mic_muted": false
+            },
+            "toast": null
+          }
+        },
+        {
+          "op": [
+            "answer",
+            "vol",
+            {
+              "ok": true,
+              "vol": 60,
+              "muted": false
+            }
+          ],
+          "expect": {
+            "sent": [],
+            "shown": {
+              "vol": 70,
+              "muted": false,
+              "mic_muted": false
+            },
+            "toast": null
+          }
+        },
+        {
+          "op": [
+            "tick"
+          ],
+          "expect": {
+            "sent": [
+              [
+                2,
+                {
+                  "vol": 70
+                }
+              ]
+            ],
+            "shown": {
+              "vol": 70,
+              "muted": false,
+              "mic_muted": false
+            },
+            "toast": null
+          }
+        },
+        {
+          "op": [
+            "up"
+          ],
+          "expect": {
+            "sent": [],
+            "shown": {
+              "vol": 70,
+              "muted": false,
+              "mic_muted": false
+            },
+            "toast": null
+          }
+        },
+        {
+          "op": [
+            "state",
+            {
+              "on": true,
+              "hud": true,
+              "name": "MacBook Pro Speakers",
+              "vol": 60,
+              "muted": false,
+              "mic": true,
+              "mic_muted": false,
+              "mic_use": false
+            }
+          ],
+          "expect": {
+            "sent": [],
+            "shown": {
+              "vol": 70,
+              "muted": false,
+              "mic_muted": false
+            },
+            "toast": null
+          }
+        },
+        {
+          "op": [
+            "answer",
+            "vol",
+            {
+              "ok": true,
+              "vol": 70,
+              "muted": false
+            }
+          ],
+          "expect": {
+            "sent": [],
+            "shown": {
+              "vol": 70,
+              "muted": false,
+              "mic_muted": false
+            },
+            "toast": null
+          }
+        },
+        {
+          "op": [
+            "state",
+            {
+              "on": true,
+              "hud": true,
+              "name": "MacBook Pro Speakers",
+              "vol": 70,
+              "muted": false,
+              "mic": true,
+              "mic_muted": false,
+              "mic_use": false
+            }
+          ],
+          "expect": {
+            "sent": [],
+            "shown": {
+              "vol": 70,
+              "muted": false,
+              "mic_muted": false
+            },
+            "toast": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "the computer quantises the last value: its answer places the thumb",
+      "state": {
+        "on": true,
+        "hud": true,
+        "name": "MacBook Pro Speakers",
+        "vol": 50,
+        "muted": false,
+        "mic": true,
+        "mic_muted": false,
+        "mic_use": false
+      },
+      "steps": [
+        {
+          "op": [
+            "down",
+            37
+          ],
+          "expect": {
+            "sent": [],
+            "shown": {
+              "vol": 37,
+              "muted": false,
+              "mic_muted": false
+            },
+            "toast": null
+          }
+        },
+        {
+          "op": [
+            "tick"
+          ],
+          "expect": {
+            "sent": [
+              [
+                2,
+                {
+                  "vol": 37
+                }
+              ]
+            ],
+            "shown": {
+              "vol": 37,
+              "muted": false,
+              "mic_muted": false
+            },
+            "toast": null
+          }
+        },
+        {
+          "op": [
+            "up"
+          ],
+          "expect": {
+            "sent": [],
+            "shown": {
+              "vol": 37,
+              "muted": false,
+              "mic_muted": false
+            },
+            "toast": null
+          }
+        },
+        {
+          "op": [
+            "answer",
+            "vol",
+            {
+              "ok": true,
+              "vol": 38,
+              "muted": false
+            }
+          ],
+          "expect": {
+            "sent": [],
+            "shown": {
+              "vol": 38,
+              "muted": false,
+              "mic_muted": false
+            },
+            "toast": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "refused: back to the computer's level, with the toast",
+      "state": {
+        "on": true,
+        "hud": true,
+        "name": "MacBook Pro Speakers",
+        "vol": 50,
+        "muted": false,
+        "mic": true,
+        "mic_muted": false,
+        "mic_use": false
+      },
+      "steps": [
+        {
+          "op": [
+            "down",
+            80
+          ],
+          "expect": {
+            "sent": [],
+            "shown": {
+              "vol": 80,
+              "muted": false,
+              "mic_muted": false
+            },
+            "toast": null
+          }
+        },
+        {
+          "op": [
+            "tick"
+          ],
+          "expect": {
+            "sent": [
+              [
+                2,
+                {
+                  "vol": 80
+                }
+              ]
+            ],
+            "shown": {
+              "vol": 80,
+              "muted": false,
+              "mic_muted": false
+            },
+            "toast": null
+          }
+        },
+        {
+          "op": [
+            "up"
+          ],
+          "expect": {
+            "sent": [],
+            "shown": {
+              "vol": 80,
+              "muted": false,
+              "mic_muted": false
+            },
+            "toast": null
+          }
+        },
+        {
+          "op": [
+            "answer",
+            "vol",
+            {
+              "ok": false,
+              "reason": "refused"
+            }
+          ],
+          "expect": {
+            "sent": [],
+            "shown": {
+              "vol": 50,
+              "muted": false,
+              "mic_muted": false
+            },
+            "toast": "Volume failed: refused"
+          }
+        }
+      ]
+    },
+    {
+      "name": "no answer within 1 s: back to the computer's level",
+      "state": {
+        "on": true,
+        "hud": true,
+        "name": "MacBook Pro Speakers",
+        "vol": 50,
+        "muted": false,
+        "mic": true,
+        "mic_muted": false,
+        "mic_use": false
+      },
+      "steps": [
+        {
+          "op": [
+            "down",
+            20
+          ],
+          "expect": {
+            "sent": [],
+            "shown": {
+              "vol": 20,
+              "muted": false,
+              "mic_muted": false
+            },
+            "toast": null
+          }
+        },
+        {
+          "op": [
+            "tick"
+          ],
+          "expect": {
+            "sent": [
+              [
+                2,
+                {
+                  "vol": 20
+                }
+              ]
+            ],
+            "shown": {
+              "vol": 20,
+              "muted": false,
+              "mic_muted": false
+            },
+            "toast": null
+          }
+        },
+        {
+          "op": [
+            "up"
+          ],
+          "expect": {
+            "sent": [],
+            "shown": {
+              "vol": 20,
+              "muted": false,
+              "mic_muted": false
+            },
+            "toast": null
+          }
+        },
+        {
+          "op": [
+            "timeout",
+            "vol"
+          ],
+          "expect": {
+            "sent": [],
+            "shown": {
+              "vol": 50,
+              "muted": false,
+              "mic_muted": false
+            },
+            "toast": "Volume failed: no reply"
+          }
+        },
+        {
+          "op": [
+            "answer",
+            "vol",
+            {
+              "ok": true,
+              "vol": 20,
+              "muted": false
+            }
+          ],
+          "expect": {
+            "sent": [],
+            "shown": {
+              "vol": 50,
+              "muted": false,
+              "mic_muted": false
+            },
+            "toast": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "an ERR answer reads \"not accepted\"",
+      "state": {
+        "on": true,
+        "hud": true,
+        "name": "MacBook Pro Speakers",
+        "vol": 50,
+        "muted": false,
+        "mic": true,
+        "mic_muted": false,
+        "mic_use": false
+      },
+      "steps": [
+        {
+          "op": [
+            "down",
+            20
+          ],
+          "expect": {
+            "sent": [],
+            "shown": {
+              "vol": 20,
+              "muted": false,
+              "mic_muted": false
+            },
+            "toast": null
+          }
+        },
+        {
+          "op": [
+            "tick"
+          ],
+          "expect": {
+            "sent": [
+              [
+                2,
+                {
+                  "vol": 20
+                }
+              ]
+            ],
+            "shown": {
+              "vol": 20,
+              "muted": false,
+              "mic_muted": false
+            },
+            "toast": null
+          }
+        },
+        {
+          "op": [
+            "up"
+          ],
+          "expect": {
+            "sent": [],
+            "shown": {
+              "vol": 20,
+              "muted": false,
+              "mic_muted": false
+            },
+            "toast": null
+          }
+        },
+        {
+          "op": [
+            "err",
+            "vol"
+          ],
+          "expect": {
+            "sent": [],
+            "shown": {
+              "vol": 50,
+              "muted": false,
+              "mic_muted": false
+            },
+            "toast": "Volume failed: not accepted"
+          }
+        }
+      ]
+    },
+    {
+      "name": "an intermediate refusal shows nothing; the last answer decides",
+      "state": {
+        "on": true,
+        "hud": true,
+        "name": "MacBook Pro Speakers",
+        "vol": 50,
+        "muted": false,
+        "mic": true,
+        "mic_muted": false,
+        "mic_use": false
+      },
+      "steps": [
+        {
+          "op": [
+            "down",
+            60
+          ],
+          "expect": {
+            "sent": [],
+            "shown": {
+              "vol": 60,
+              "muted": false,
+              "mic_muted": false
+            },
+            "toast": null
+          }
+        },
+        {
+          "op": [
+            "tick"
+          ],
+          "expect": {
+            "sent": [
+              [
+                2,
+                {
+                  "vol": 60
+                }
+              ]
+            ],
+            "shown": {
+              "vol": 60,
+              "muted": false,
+              "mic_muted": false
+            },
+            "toast": null
+          }
+        },
+        {
+          "op": [
+            "move",
+            70
+          ],
+          "expect": {
+            "sent": [],
+            "shown": {
+              "vol": 70,
+              "muted": false,
+              "mic_muted": false
+            },
+            "toast": null
+          }
+        },
+        {
+          "op": [
+            "answer",
+            "vol",
+            {
+              "ok": false,
+              "reason": "refused"
+            }
+          ],
+          "expect": {
+            "sent": [],
+            "shown": {
+              "vol": 70,
+              "muted": false,
+              "mic_muted": false
+            },
+            "toast": null
+          }
+        },
+        {
+          "op": [
+            "up"
+          ],
+          "expect": {
+            "sent": [],
+            "shown": {
+              "vol": 70,
+              "muted": false,
+              "mic_muted": false
+            },
+            "toast": null
+          }
+        },
+        {
+          "op": [
+            "tick"
+          ],
+          "expect": {
+            "sent": [
+              [
+                2,
+                {
+                  "vol": 70
+                }
+              ]
+            ],
+            "shown": {
+              "vol": 70,
+              "muted": false,
+              "mic_muted": false
+            },
+            "toast": null
+          }
+        },
+        {
+          "op": [
+            "answer",
+            "vol",
+            {
+              "ok": true,
+              "vol": 70,
+              "muted": false
+            }
+          ],
+          "expect": {
+            "sent": [],
+            "shown": {
+              "vol": 70,
+              "muted": false,
+              "mic_muted": false
+            },
+            "toast": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "a volume change while muted: the computer unmutes, its answer shows it",
+      "state": {
+        "on": true,
+        "hud": true,
+        "name": "MacBook Pro Speakers",
+        "vol": 50,
+        "muted": true,
+        "mic": true,
+        "mic_muted": false,
+        "mic_use": true
+      },
+      "steps": [
+        {
+          "op": [
+            "down",
+            40
+          ],
+          "expect": {
+            "sent": [],
+            "shown": {
+              "vol": 40,
+              "muted": true,
+              "mic_muted": false
+            },
+            "toast": null
+          }
+        },
+        {
+          "op": [
+            "tick"
+          ],
+          "expect": {
+            "sent": [
+              [
+                2,
+                {
+                  "vol": 40
+                }
+              ]
+            ],
+            "shown": {
+              "vol": 40,
+              "muted": true,
+              "mic_muted": false
+            },
+            "toast": null
+          }
+        },
+        {
+          "op": [
+            "answer",
+            "vol",
+            {
+              "ok": true,
+              "vol": 40,
+              "muted": false
+            }
+          ],
+          "expect": {
+            "sent": [],
+            "shown": {
+              "vol": 40,
+              "muted": false,
+              "mic_muted": false
+            },
+            "toast": null
+          }
+        },
+        {
+          "op": [
+            "up"
+          ],
+          "expect": {
+            "sent": [],
+            "shown": {
+              "vol": 40,
+              "muted": false,
+              "mic_muted": false
+            },
+            "toast": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "touch and release at the computer's level sends nothing",
+      "state": {
+        "on": true,
+        "hud": true,
+        "name": "MacBook Pro Speakers",
+        "vol": 50,
+        "muted": false,
+        "mic": true,
+        "mic_muted": false,
+        "mic_use": false
+      },
+      "steps": [
+        {
+          "op": [
+            "down",
+            50
+          ],
+          "expect": {
+            "sent": [],
+            "shown": {
+              "vol": 50,
+              "muted": false,
+              "mic_muted": false
+            },
+            "toast": null
+          }
+        },
+        {
+          "op": [
+            "tick"
+          ],
+          "expect": {
+            "sent": [],
+            "shown": {
+              "vol": 50,
+              "muted": false,
+              "mic_muted": false
+            },
+            "toast": null
+          }
+        },
+        {
+          "op": [
+            "up"
+          ],
+          "expect": {
+            "sent": [],
+            "shown": {
+              "vol": 50,
+              "muted": false,
+              "mic_muted": false
+            },
+            "toast": null
+          }
+        },
+        {
+          "op": [
+            "tick"
+          ],
+          "expect": {
+            "sent": [],
+            "shown": {
+              "vol": 50,
+              "muted": false,
+              "mic_muted": false
+            },
+            "toast": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "a change on the computer during the drag shows after the release",
+      "state": {
+        "on": true,
+        "hud": true,
+        "name": "MacBook Pro Speakers",
+        "vol": 50,
+        "muted": false,
+        "mic": true,
+        "mic_muted": false,
+        "mic_use": false
+      },
+      "steps": [
+        {
+          "op": [
+            "down",
+            30
+          ],
+          "expect": {
+            "sent": [],
+            "shown": {
+              "vol": 30,
+              "muted": false,
+              "mic_muted": false
+            },
+            "toast": null
+          }
+        },
+        {
+          "op": [
+            "tick"
+          ],
+          "expect": {
+            "sent": [
+              [
+                2,
+                {
+                  "vol": 30
+                }
+              ]
+            ],
+            "shown": {
+              "vol": 30,
+              "muted": false,
+              "mic_muted": false
+            },
+            "toast": null
+          }
+        },
+        {
+          "op": [
+            "answer",
+            "vol",
+            {
+              "ok": true,
+              "vol": 30,
+              "muted": false
+            }
+          ],
+          "expect": {
+            "sent": [],
+            "shown": {
+              "vol": 30,
+              "muted": false,
+              "mic_muted": false
+            },
+            "toast": null
+          }
+        },
+        {
+          "op": [
+            "state",
+            {
+              "on": true,
+              "hud": true,
+              "name": "MacBook Pro Speakers",
+              "vol": 90,
+              "muted": false,
+              "mic": true,
+              "mic_muted": false,
+              "mic_use": false
+            }
+          ],
+          "expect": {
+            "sent": [],
+            "shown": {
+              "vol": 30,
+              "muted": false,
+              "mic_muted": false
+            },
+            "toast": null
+          }
+        },
+        {
+          "op": [
+            "up"
+          ],
+          "expect": {
+            "sent": [],
+            "shown": {
+              "vol": 90,
+              "muted": false,
+              "mic_muted": false
+            },
+            "toast": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "at most one request in flight; the newest value waits and replaces older ones",
+      "state": {
+        "on": true,
+        "hud": true,
+        "name": "MacBook Pro Speakers",
+        "vol": 50,
+        "muted": false,
+        "mic": true,
+        "mic_muted": false,
+        "mic_use": false
+      },
+      "steps": [
+        {
+          "op": [
+            "down",
+            55
+          ],
+          "expect": {
+            "sent": [],
+            "shown": {
+              "vol": 55,
+              "muted": false,
+              "mic_muted": false
+            },
+            "toast": null
+          }
+        },
+        {
+          "op": [
+            "tick"
+          ],
+          "expect": {
+            "sent": [
+              [
+                2,
+                {
+                  "vol": 55
+                }
+              ]
+            ],
+            "shown": {
+              "vol": 55,
+              "muted": false,
+              "mic_muted": false
+            },
+            "toast": null
+          }
+        },
+        {
+          "op": [
+            "move",
+            60
+          ],
+          "expect": {
+            "sent": [],
+            "shown": {
+              "vol": 60,
+              "muted": false,
+              "mic_muted": false
+            },
+            "toast": null
+          }
+        },
+        {
+          "op": [
+            "move",
+            65
+          ],
+          "expect": {
+            "sent": [],
+            "shown": {
+              "vol": 65,
+              "muted": false,
+              "mic_muted": false
+            },
+            "toast": null
+          }
+        },
+        {
+          "op": [
+            "move",
+            70
+          ],
+          "expect": {
+            "sent": [],
+            "shown": {
+              "vol": 70,
+              "muted": false,
+              "mic_muted": false
+            },
+            "toast": null
+          }
+        },
+        {
+          "op": [
+            "tick"
+          ],
+          "expect": {
+            "sent": [],
+            "shown": {
+              "vol": 70,
+              "muted": false,
+              "mic_muted": false
+            },
+            "toast": null
+          }
+        },
+        {
+          "op": [
+            "tick"
+          ],
+          "expect": {
+            "sent": [],
+            "shown": {
+              "vol": 70,
+              "muted": false,
+              "mic_muted": false
+            },
+            "toast": null
+          }
+        },
+        {
+          "op": [
+            "answer",
+            "vol",
+            {
+              "ok": true,
+              "vol": 55,
+              "muted": false
+            }
+          ],
+          "expect": {
+            "sent": [],
+            "shown": {
+              "vol": 70,
+              "muted": false,
+              "mic_muted": false
+            },
+            "toast": null
+          }
+        },
+        {
+          "op": [
+            "tick"
+          ],
+          "expect": {
+            "sent": [
+              [
+                2,
+                {
+                  "vol": 70
+                }
+              ]
+            ],
+            "shown": {
+              "vol": 70,
+              "muted": false,
+              "mic_muted": false
+            },
+            "toast": null
+          }
+        },
+        {
+          "op": [
+            "up"
+          ],
+          "expect": {
+            "sent": [],
+            "shown": {
+              "vol": 70,
+              "muted": false,
+              "mic_muted": false
+            },
+            "toast": null
+          }
+        },
+        {
+          "op": [
+            "answer",
+            "vol",
+            {
+              "ok": true,
+              "vol": 70,
+              "muted": false
+            }
+          ],
+          "expect": {
+            "sent": [],
+            "shown": {
+              "vol": 70,
+              "muted": false,
+              "mic_muted": false
+            },
+            "toast": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "back to the value in flight: nothing more is sent",
+      "state": {
+        "on": true,
+        "hud": true,
+        "name": "MacBook Pro Speakers",
+        "vol": 50,
+        "muted": false,
+        "mic": true,
+        "mic_muted": false,
+        "mic_use": false
+      },
+      "steps": [
+        {
+          "op": [
+            "down",
+            60
+          ],
+          "expect": {
+            "sent": [],
+            "shown": {
+              "vol": 60,
+              "muted": false,
+              "mic_muted": false
+            },
+            "toast": null
+          }
+        },
+        {
+          "op": [
+            "tick"
+          ],
+          "expect": {
+            "sent": [
+              [
+                2,
+                {
+                  "vol": 60
+                }
+              ]
+            ],
+            "shown": {
+              "vol": 60,
+              "muted": false,
+              "mic_muted": false
+            },
+            "toast": null
+          }
+        },
+        {
+          "op": [
+            "move",
+            70
+          ],
+          "expect": {
+            "sent": [],
+            "shown": {
+              "vol": 70,
+              "muted": false,
+              "mic_muted": false
+            },
+            "toast": null
+          }
+        },
+        {
+          "op": [
+            "move",
+            60
+          ],
+          "expect": {
+            "sent": [],
+            "shown": {
+              "vol": 60,
+              "muted": false,
+              "mic_muted": false
+            },
+            "toast": null
+          }
+        },
+        {
+          "op": [
+            "up"
+          ],
+          "expect": {
+            "sent": [],
+            "shown": {
+              "vol": 60,
+              "muted": false,
+              "mic_muted": false
+            },
+            "toast": null
+          }
+        },
+        {
+          "op": [
+            "tick"
+          ],
+          "expect": {
+            "sent": [],
+            "shown": {
+              "vol": 60,
+              "muted": false,
+              "mic_muted": false
+            },
+            "toast": null
+          }
+        },
+        {
+          "op": [
+            "answer",
+            "vol",
+            {
+              "ok": true,
+              "vol": 60,
+              "muted": false
+            }
+          ],
+          "expect": {
+            "sent": [],
+            "shown": {
+              "vol": 60,
+              "muted": false,
+              "mic_muted": false
+            },
+            "toast": null
+          }
+        },
+        {
+          "op": [
+            "tick"
+          ],
+          "expect": {
+            "sent": [],
+            "shown": {
+              "vol": 60,
+              "muted": false,
+              "mic_muted": false
+            },
+            "toast": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "no volume control: the band is no target",
+      "state": {
+        "on": true,
+        "hud": true,
+        "name": "LG HDR 4K",
+        "mic": true,
+        "mic_muted": false,
+        "mic_use": false
+      },
+      "steps": [
+        {
+          "op": [
+            "down",
+            40
+          ],
+          "expect": {
+            "sent": [],
+            "shown": {
+              "vol": null,
+              "muted": null,
+              "mic_muted": false
+            },
+            "toast": null
+          }
+        },
+        {
+          "op": [
+            "tick"
+          ],
+          "expect": {
+            "sent": [],
+            "shown": {
+              "vol": null,
+              "muted": null,
+              "mic_muted": false
+            },
+            "toast": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "output mute: the glyph changes only with the answer",
+      "state": {
+        "on": true,
+        "hud": true,
+        "name": "MacBook Pro Speakers",
+        "vol": 50,
+        "muted": false,
+        "mic": true,
+        "mic_muted": false,
+        "mic_use": false
+      },
+      "steps": [
+        {
+          "op": [
+            "tap",
+            "muted"
+          ],
+          "expect": {
+            "sent": [],
+            "shown": {
+              "vol": 50,
+              "muted": false,
+              "mic_muted": false
+            },
+            "toast": null
+          }
+        },
+        {
+          "op": [
+            "tick"
+          ],
+          "expect": {
+            "sent": [
+              [
+                3,
+                {
+                  "muted": true
+                }
+              ]
+            ],
+            "shown": {
+              "vol": 50,
+              "muted": false,
+              "mic_muted": false
+            },
+            "toast": null
+          }
+        },
+        {
+          "op": [
+            "answer",
+            "muted",
+            {
+              "ok": true,
+              "muted": true
+            }
+          ],
+          "expect": {
+            "sent": [],
+            "shown": {
+              "vol": 50,
+              "muted": true,
+              "mic_muted": false
+            },
+            "toast": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "output mute tapped twice before the answer: one request",
+      "state": {
+        "on": true,
+        "hud": true,
+        "name": "MacBook Pro Speakers",
+        "vol": 50,
+        "muted": false,
+        "mic": true,
+        "mic_muted": false,
+        "mic_use": false
+      },
+      "steps": [
+        {
+          "op": [
+            "tap",
+            "muted"
+          ],
+          "expect": {
+            "sent": [],
+            "shown": {
+              "vol": 50,
+              "muted": false,
+              "mic_muted": false
+            },
+            "toast": null
+          }
+        },
+        {
+          "op": [
+            "tick"
+          ],
+          "expect": {
+            "sent": [
+              [
+                3,
+                {
+                  "muted": true
+                }
+              ]
+            ],
+            "shown": {
+              "vol": 50,
+              "muted": false,
+              "mic_muted": false
+            },
+            "toast": null
+          }
+        },
+        {
+          "op": [
+            "tap",
+            "muted"
+          ],
+          "expect": {
+            "sent": [],
+            "shown": {
+              "vol": 50,
+              "muted": false,
+              "mic_muted": false
+            },
+            "toast": null
+          }
+        },
+        {
+          "op": [
+            "tick"
+          ],
+          "expect": {
+            "sent": [],
+            "shown": {
+              "vol": 50,
+              "muted": false,
+              "mic_muted": false
+            },
+            "toast": null
+          }
+        },
+        {
+          "op": [
+            "answer",
+            "muted",
+            {
+              "ok": true,
+              "muted": true
+            }
+          ],
+          "expect": {
+            "sent": [],
+            "shown": {
+              "vol": 50,
+              "muted": true,
+              "mic_muted": false
+            },
+            "toast": null
+          }
+        },
+        {
+          "op": [
+            "tick"
+          ],
+          "expect": {
+            "sent": [],
+            "shown": {
+              "vol": 50,
+              "muted": true,
+              "mic_muted": false
+            },
+            "toast": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "output mute refused by the computer",
+      "state": {
+        "on": true,
+        "hud": true,
+        "name": "MacBook Pro Speakers",
+        "vol": 50,
+        "muted": false,
+        "mic": true,
+        "mic_muted": false,
+        "mic_use": false
+      },
+      "steps": [
+        {
+          "op": [
+            "tap",
+            "muted"
+          ],
+          "expect": {
+            "sent": [],
+            "shown": {
+              "vol": 50,
+              "muted": false,
+              "mic_muted": false
+            },
+            "toast": null
+          }
+        },
+        {
+          "op": [
+            "tick"
+          ],
+          "expect": {
+            "sent": [
+              [
+                3,
+                {
+                  "muted": true
+                }
+              ]
+            ],
+            "shown": {
+              "vol": 50,
+              "muted": false,
+              "mic_muted": false
+            },
+            "toast": null
+          }
+        },
+        {
+          "op": [
+            "answer",
+            "muted",
+            {
+              "ok": false,
+              "reason": "no mute control"
+            }
+          ],
+          "expect": {
+            "sent": [],
+            "shown": {
+              "vol": 50,
+              "muted": false,
+              "mic_muted": false
+            },
+            "toast": "Mute failed: no mute control"
+          }
+        }
+      ]
+    },
+    {
+      "name": "output unmute without an answer",
+      "state": {
+        "on": true,
+        "hud": true,
+        "name": "MacBook Pro Speakers",
+        "vol": 50,
+        "muted": true,
+        "mic": true,
+        "mic_muted": false,
+        "mic_use": true
+      },
+      "steps": [
+        {
+          "op": [
+            "tap",
+            "muted"
+          ],
+          "expect": {
+            "sent": [],
+            "shown": {
+              "vol": 50,
+              "muted": true,
+              "mic_muted": false
+            },
+            "toast": null
+          }
+        },
+        {
+          "op": [
+            "tick"
+          ],
+          "expect": {
+            "sent": [
+              [
+                3,
+                {
+                  "muted": false
+                }
+              ]
+            ],
+            "shown": {
+              "vol": 50,
+              "muted": true,
+              "mic_muted": false
+            },
+            "toast": null
+          }
+        },
+        {
+          "op": [
+            "timeout",
+            "muted"
+          ],
+          "expect": {
+            "sent": [],
+            "shown": {
+              "vol": 50,
+              "muted": true,
+              "mic_muted": false
+            },
+            "toast": "Unmute failed: no reply"
+          }
+        }
+      ]
+    },
+    {
+      "name": "no mute control: the button is no target",
+      "state": {
+        "on": true,
+        "hud": true,
+        "name": "LG HDR 4K",
+        "mic": true,
+        "mic_muted": false,
+        "mic_use": false
+      },
+      "steps": [
+        {
+          "op": [
+            "tap",
+            "muted"
+          ],
+          "expect": {
+            "sent": [],
+            "shown": {
+              "vol": null,
+              "muted": null,
+              "mic_muted": false
+            },
+            "toast": null
+          }
+        },
+        {
+          "op": [
+            "tick"
+          ],
+          "expect": {
+            "sent": [],
+            "shown": {
+              "vol": null,
+              "muted": null,
+              "mic_muted": false
+            },
+            "toast": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "microphone muted from the keyboard; its STATE follows",
+      "state": {
+        "on": true,
+        "hud": true,
+        "name": "MacBook Pro Speakers",
+        "vol": 50,
+        "muted": false,
+        "mic": true,
+        "mic_muted": false,
+        "mic_use": false
+      },
+      "steps": [
+        {
+          "op": [
+            "tap",
+            "mic_muted"
+          ],
+          "expect": {
+            "sent": [],
+            "shown": {
+              "vol": 50,
+              "muted": false,
+              "mic_muted": false
+            },
+            "toast": null
+          }
+        },
+        {
+          "op": [
+            "tick"
+          ],
+          "expect": {
+            "sent": [
+              [
+                4,
+                {
+                  "muted": true
+                }
+              ]
+            ],
+            "shown": {
+              "vol": 50,
+              "muted": false,
+              "mic_muted": false
+            },
+            "toast": null
+          }
+        },
+        {
+          "op": [
+            "state",
+            {
+              "on": true,
+              "hud": true,
+              "name": "MacBook Pro Speakers",
+              "vol": 50,
+              "muted": false,
+              "mic": true,
+              "mic_muted": false,
+              "mic_use": true
+            }
+          ],
+          "expect": {
+            "sent": [],
+            "shown": {
+              "vol": 50,
+              "muted": false,
+              "mic_muted": false
+            },
+            "toast": null
+          }
+        },
+        {
+          "op": [
+            "answer",
+            "mic_muted",
+            {
+              "ok": true,
+              "mic_muted": true
+            }
+          ],
+          "expect": {
+            "sent": [],
+            "shown": {
+              "vol": 50,
+              "muted": false,
+              "mic_muted": true
+            },
+            "toast": null
+          }
+        },
+        {
+          "op": [
+            "state",
+            {
+              "on": true,
+              "hud": true,
+              "name": "MacBook Pro Speakers",
+              "vol": 50,
+              "muted": false,
+              "mic": true,
+              "mic_muted": true,
+              "mic_use": false
+            }
+          ],
+          "expect": {
+            "sent": [],
+            "shown": {
+              "vol": 50,
+              "muted": false,
+              "mic_muted": true
+            },
+            "toast": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "microphone unmute not accepted",
+      "state": {
+        "on": true,
+        "hud": true,
+        "name": "MacBook Pro Speakers",
+        "vol": 50,
+        "muted": false,
+        "mic": true,
+        "mic_muted": true,
+        "mic_use": true
+      },
+      "steps": [
+        {
+          "op": [
+            "tap",
+            "mic_muted"
+          ],
+          "expect": {
+            "sent": [],
+            "shown": {
+              "vol": 50,
+              "muted": false,
+              "mic_muted": true
+            },
+            "toast": null
+          }
+        },
+        {
+          "op": [
+            "tick"
+          ],
+          "expect": {
+            "sent": [
+              [
+                4,
+                {
+                  "muted": false
+                }
+              ]
+            ],
+            "shown": {
+              "vol": 50,
+              "muted": false,
+              "mic_muted": true
+            },
+            "toast": null
+          }
+        },
+        {
+          "op": [
+            "err",
+            "mic_muted"
+          ],
+          "expect": {
+            "sent": [],
+            "shown": {
+              "vol": 50,
+              "muted": false,
+              "mic_muted": true
+            },
+            "toast": "Mic unmute failed: not accepted"
+          }
+        }
+      ]
+    },
+    {
+      "name": "microphone mute refused",
+      "state": {
+        "on": true,
+        "hud": true,
+        "name": "MacBook Pro Speakers",
+        "vol": 50,
+        "muted": false,
+        "mic": true,
+        "mic_muted": false,
+        "mic_use": false
+      },
+      "steps": [
+        {
+          "op": [
+            "tap",
+            "mic_muted"
+          ],
+          "expect": {
+            "sent": [],
+            "shown": {
+              "vol": 50,
+              "muted": false,
+              "mic_muted": false
+            },
+            "toast": null
+          }
+        },
+        {
+          "op": [
+            "tick"
+          ],
+          "expect": {
+            "sent": [
+              [
+                4,
+                {
+                  "muted": true
+                }
+              ]
+            ],
+            "shown": {
+              "vol": 50,
+              "muted": false,
+              "mic_muted": false
+            },
+            "toast": null
+          }
+        },
+        {
+          "op": [
+            "answer",
+            "mic_muted",
+            {
+              "ok": false,
+              "reason": "no microphone"
+            }
+          ],
+          "expect": {
+            "sent": [],
+            "shown": {
+              "vol": 50,
+              "muted": false,
+              "mic_muted": false
+            },
+            "toast": "Mic mute failed: no microphone"
+          }
+        }
+      ]
+    },
+    {
+      "name": "no microphone: no button",
+      "state": {
+        "on": true,
+        "hud": true,
+        "name": "External Headphones",
+        "vol": 30,
+        "muted": false,
+        "mic": false
+      },
+      "steps": [
+        {
+          "op": [
+            "tap",
+            "mic_muted"
+          ],
+          "expect": {
+            "sent": [],
+            "shown": {
+              "vol": 30,
+              "muted": false,
+              "mic_muted": null
+            },
+            "toast": null
+          }
+        },
+        {
+          "op": [
+            "tick"
+          ],
+          "expect": {
+            "sent": [],
+            "shown": {
+              "vol": 30,
+              "muted": false,
+              "mic_muted": null
+            },
+            "toast": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "volume and mute in flight together",
+      "state": {
+        "on": true,
+        "hud": true,
+        "name": "MacBook Pro Speakers",
+        "vol": 50,
+        "muted": false,
+        "mic": true,
+        "mic_muted": false,
+        "mic_use": false
+      },
+      "steps": [
+        {
+          "op": [
+            "down",
+            40
+          ],
+          "expect": {
+            "sent": [],
+            "shown": {
+              "vol": 40,
+              "muted": false,
+              "mic_muted": false
+            },
+            "toast": null
+          }
+        },
+        {
+          "op": [
+            "tap",
+            "muted"
+          ],
+          "expect": {
+            "sent": [],
+            "shown": {
+              "vol": 40,
+              "muted": false,
+              "mic_muted": false
+            },
+            "toast": null
+          }
+        },
+        {
+          "op": [
+            "tick"
+          ],
+          "expect": {
+            "sent": [
+              [
+                2,
+                {
+                  "vol": 40
+                }
+              ],
+              [
+                3,
+                {
+                  "muted": true
+                }
+              ]
+            ],
+            "shown": {
+              "vol": 40,
+              "muted": false,
+              "mic_muted": false
+            },
+            "toast": null
+          }
+        },
+        {
+          "op": [
+            "up"
+          ],
+          "expect": {
+            "sent": [],
+            "shown": {
+              "vol": 40,
+              "muted": false,
+              "mic_muted": false
+            },
+            "toast": null
+          }
+        },
+        {
+          "op": [
+            "answer",
+            "muted",
+            {
+              "ok": true,
+              "muted": true
+            }
+          ],
+          "expect": {
+            "sent": [],
+            "shown": {
+              "vol": 40,
+              "muted": true,
+              "mic_muted": false
+            },
+            "toast": null
+          }
+        },
+        {
+          "op": [
+            "answer",
+            "vol",
+            {
+              "ok": true,
+              "vol": 40,
+              "muted": true
+            }
+          ],
+          "expect": {
+            "sent": [],
+            "shown": {
+              "vol": 40,
+              "muted": true,
+              "mic_muted": false
+            },
+            "toast": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "a HELLO drops what waits and the answers that follow",
+      "state": {
+        "on": true,
+        "hud": true,
+        "name": "MacBook Pro Speakers",
+        "vol": 50,
+        "muted": false,
+        "mic": true,
+        "mic_muted": false,
+        "mic_use": false
+      },
+      "steps": [
+        {
+          "op": [
+            "down",
+            70
+          ],
+          "expect": {
+            "sent": [],
+            "shown": {
+              "vol": 70,
+              "muted": false,
+              "mic_muted": false
+            },
+            "toast": null
+          }
+        },
+        {
+          "op": [
+            "tick"
+          ],
+          "expect": {
+            "sent": [
+              [
+                2,
+                {
+                  "vol": 70
+                }
+              ]
+            ],
+            "shown": {
+              "vol": 70,
+              "muted": false,
+              "mic_muted": false
+            },
+            "toast": null
+          }
+        },
+        {
+          "op": [
+            "move",
+            80
+          ],
+          "expect": {
+            "sent": [],
+            "shown": {
+              "vol": 80,
+              "muted": false,
+              "mic_muted": false
+            },
+            "toast": null
+          }
+        },
+        {
+          "op": [
+            "hello"
+          ],
+          "expect": {
+            "sent": [],
+            "shown": {
+              "vol": null,
+              "muted": null,
+              "mic_muted": null
+            },
+            "toast": null
+          }
+        },
+        {
+          "op": [
+            "answer",
+            "vol",
+            {
+              "ok": true,
+              "vol": 70,
+              "muted": false
+            }
+          ],
+          "expect": {
+            "sent": [],
+            "shown": {
+              "vol": null,
+              "muted": null,
+              "mic_muted": null
+            },
+            "toast": null
+          }
+        },
+        {
+          "op": [
+            "tick"
+          ],
+          "expect": {
+            "sent": [],
+            "shown": {
+              "vol": null,
+              "muted": null,
+              "mic_muted": null
+            },
+            "toast": null
+          }
+        },
+        {
+          "op": [
+            "state",
+            {
+              "on": true,
+              "hud": true,
+              "name": "External Headphones",
+              "vol": 30,
+              "muted": false,
+              "mic": false
+            }
+          ],
+          "expect": {
+            "sent": [],
+            "shown": {
+              "vol": 30,
+              "muted": false,
+              "mic_muted": null
+            },
+            "toast": null
+          }
+        }
+      ]
+    }
+  ]
+}

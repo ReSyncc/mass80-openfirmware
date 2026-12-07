@@ -1,0 +1,12 @@
+{
+ "params": {
+  "device_id": "A1B2"
+ },
+ "error": {
+  "code": -32602,
+  "message": "device_id must be 12 to 32 lowercase hex digits",
+  "data": {
+   "key": "device_id"
+  }
+ }
+}

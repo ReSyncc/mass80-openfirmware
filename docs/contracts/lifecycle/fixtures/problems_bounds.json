@@ -1,0 +1,36 @@
+{
+ "title_max_bytes": 64,
+ "detail_max_bytes": 256,
+ "label_max_bytes": 32,
+ "max_set": 32,
+ "cases": [
+  {
+   "name": "fits",
+   "title_in": "No SD card in the keyboard",
+   "detail_in": "Insert one.",
+   "title_out": "No SD card in the keyboard",
+   "detail_out": "Insert one."
+  },
+  {
+   "name": "title_cut",
+   "title_in": "The keyboard’s SD card is almost full and wallpapers can no longer be added",
+   "detail_in": "",
+   "title_out": "The keyboard’s SD card is almost full and wallpapers can no lo",
+   "detail_out": ""
+  },
+  {
+   "name": "detail_cut_at_char",
+   "title_in": "x",
+   "detail_in": "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé end",
+   "title_out": "x",
+   "detail_out": "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé"
+  },
+  {
+   "name": "empty_detail",
+   "title_in": "The keyboard did not accept the time",
+   "detail_in": "",
+   "title_out": "The keyboard did not accept the time",
+   "detail_out": ""
+  }
+ ]
+}

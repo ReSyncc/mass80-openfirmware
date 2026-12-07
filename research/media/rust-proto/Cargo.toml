@@ -1,0 +1,26 @@
+[package]
+name = "m80-media-proto"
+version = "0.0.0"
+edition = "2021"
+rust-version = "1.90"
+publish = false
+license = "MIT"
+description = "Feasibility prototype for an m80d `media` feature: now-playing source seam, macOS helper + direct commands, Windows GSMTC."
+
+# Standalone: not part of host/'s workspace.
+[workspace]
+
+[lints.rust]
+unsafe_code = "deny" # opted into only by the per-platform FFI modules, as in m80d
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+base64 = "0.22"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+libc = "0.2"
+
+# The same crate and version m80d already uses for GPU statistics.
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.62", features = ["Foundation", "Media_Control", "Storage_Streams"] }

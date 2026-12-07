@@ -1,0 +1,27 @@
+{
+ "method": "fw.start",
+ "params": {
+  "source": {
+   "kind": "bundled"
+  },
+  "confirm": {
+   "sha256": "04dacefa1bff0d84289c49e2a12d75640bc65964e9b320cbbd0de33654f2a060",
+   "device_id": "0a1b2c3d4e5f"
+  }
+ },
+ "error": {
+  "code": -32010,
+  "message": "The firmware or the keyboard changed since you confirmed.",
+  "data": {
+   "kind": "refused",
+   "refusals": [
+    {
+     "kind": "confirm_mismatch",
+     "text": "The firmware or the keyboard changed since you confirmed.",
+     "next": "Review the update again.",
+     "detail": null
+    }
+   ]
+  }
+ }
+}

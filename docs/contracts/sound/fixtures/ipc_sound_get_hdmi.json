@@ -1,0 +1,34 @@
+{
+  "params": null,
+  "result": {
+    "enabled": true,
+    "level_bar": false,
+    "capability": {
+      "level": "full",
+      "reason": null,
+      "message": null,
+      "source": "macos",
+      "volume": false,
+      "mute": false,
+      "microphone": true
+    },
+    "output": {
+      "name": "LG HDR 4K",
+      "transport": "hdmi",
+      "volume": null,
+      "volume_settable": false,
+      "muted": null,
+      "mute_settable": false
+    },
+    "input": {
+      "name": "MacBook Pro Microphone",
+      "muted": false,
+      "mute_settable": true,
+      "in_use": false
+    },
+    "device": {
+      "on": true,
+      "requests": 0
+    }
+  }
+}

@@ -1,0 +1,249 @@
+[
+ {
+  "name": "clock_info_rsp_none",
+  "chan": 0,
+  "kind": 1,
+  "seq": 1025,
+  "method": 4,
+  "payload": {
+   "uptime_ms": 4200,
+   "heap_free": 336919,
+   "psram_free": 33054836,
+   "sd_total": 0,
+   "sd_free": 0,
+   "brightness": 80,
+   "boot_id": 7,
+   "boot_count": 1,
+   "reset_reason": "poweron",
+   "panel": {
+    "early": 223,
+    "late": null,
+    "seen": 223,
+    "armed": true
+   },
+   "fw_ver": "0.3.0",
+   "pogo": 223,
+   "clock": {
+    "state": "none",
+    "set_ms": null,
+    "skew_ms": null,
+    "span_s": null
+   }
+  }
+ },
+ {
+  "name": "clock_info_rsp_kept",
+  "chan": 0,
+  "kind": 1,
+  "seq": 1026,
+  "method": 4,
+  "payload": {
+   "uptime_ms": 4800,
+   "heap_free": 336919,
+   "psram_free": 33054836,
+   "sd_total": 0,
+   "sd_free": 0,
+   "brightness": 80,
+   "boot_id": 7,
+   "boot_count": 1,
+   "reset_reason": "sw",
+   "panel": {
+    "early": 223,
+    "late": null,
+    "seen": 223,
+    "armed": true
+   },
+   "fw_ver": "0.3.0",
+   "pogo": 223,
+   "clock": {
+    "state": "kept",
+    "set_ms": 1794413598750,
+    "skew_ms": 35,
+    "span_s": 3600
+   }
+  }
+ },
+ {
+  "name": "clock_info_rsp_synced",
+  "chan": 0,
+  "kind": 1,
+  "seq": 1027,
+  "method": 4,
+  "payload": {
+   "uptime_ms": 5100,
+   "heap_free": 336919,
+   "psram_free": 33054836,
+   "sd_total": 0,
+   "sd_free": 0,
+   "brightness": 80,
+   "boot_id": 7,
+   "boot_count": 1,
+   "reset_reason": "sw",
+   "panel": {
+    "early": 223,
+    "late": null,
+    "seen": 223,
+    "armed": true
+   },
+   "fw_ver": "0.3.0",
+   "pogo": 223,
+   "clock": {
+    "state": "synced",
+    "set_ms": 1794500000000,
+    "skew_ms": -1250,
+    "span_s": 86400
+   }
+  }
+ },
+ {
+  "name": "clock_time_set_rsp",
+  "chan": 0,
+  "kind": 1,
+  "seq": 7,
+  "method": 3,
+  "payload": {}
+ },
+ {
+  "name": "clock_time_set_before_floor",
+  "chan": 0,
+  "kind": 0,
+  "seq": 1040,
+  "method": 3,
+  "payload": {
+   "unix_ms": 1735689600000,
+   "tz_min": 0
+  }
+ },
+ {
+  "name": "clock_get_h12_req",
+  "chan": 0,
+  "kind": 0,
+  "seq": 1056,
+  "method": 7,
+  "payload": {
+   "key": "clock.h12"
+  }
+ },
+ {
+  "name": "clock_get_h12_rsp",
+  "chan": 0,
+  "kind": 1,
+  "seq": 1056,
+  "method": 7,
+  "payload": {
+   "value": false
+  }
+ },
+ {
+  "name": "clock_set_h12_req",
+  "chan": 0,
+  "kind": 0,
+  "seq": 1057,
+  "method": 6,
+  "payload": {
+   "key": "clock.h12",
+   "value": true
+  }
+ },
+ {
+  "name": "clock_set_h12_rsp",
+  "chan": 0,
+  "kind": 1,
+  "seq": 1057,
+  "method": 6,
+  "payload": {}
+ },
+ {
+  "name": "clock_set_h12_err",
+  "chan": 0,
+  "kind": 3,
+  "seq": 1058,
+  "method": 6,
+  "payload": {
+   "code": 2,
+   "msg": "clock.h12"
+  }
+ },
+ {
+  "name": "clock_get_unlinked_off_req",
+  "chan": 0,
+  "kind": 0,
+  "seq": 1072,
+  "method": 7,
+  "payload": {
+   "key": "power.unlinked_off_s"
+  }
+ },
+ {
+  "name": "clock_get_unlinked_off_rsp",
+  "chan": 0,
+  "kind": 1,
+  "seq": 1072,
+  "method": 7,
+  "payload": {
+   "value": 1800
+  }
+ },
+ {
+  "name": "clock_set_unlinked_off_req",
+  "chan": 0,
+  "kind": 0,
+  "seq": 1073,
+  "method": 6,
+  "payload": {
+   "key": "power.unlinked_off_s",
+   "value": 900
+  }
+ },
+ {
+  "name": "clock_set_unlinked_off_rsp",
+  "chan": 0,
+  "kind": 1,
+  "seq": 1073,
+  "method": 6,
+  "payload": {}
+ },
+ {
+  "name": "clock_set_unlinked_off_err",
+  "chan": 0,
+  "kind": 3,
+  "seq": 1074,
+  "method": 6,
+  "payload": {
+   "code": 2,
+   "msg": "power.unlinked_off_s"
+  }
+ },
+ {
+  "name": "clock_changed_h12_req",
+  "chan": 0,
+  "kind": 0,
+  "seq": 1088,
+  "method": 8,
+  "payload": {
+   "key": "clock.h12",
+   "value": true
+  }
+ },
+ {
+  "name": "clock_changed_h12_rsp",
+  "chan": 0,
+  "kind": 1,
+  "seq": 1088,
+  "method": 8,
+  "payload": {
+   "ok": true
+  }
+ },
+ {
+  "name": "clock_changed_unlinked_off_req",
+  "chan": 0,
+  "kind": 0,
+  "seq": 1089,
+  "method": 8,
+  "payload": {
+   "key": "power.unlinked_off_s",
+   "value": 0
+  }
+ }
+]

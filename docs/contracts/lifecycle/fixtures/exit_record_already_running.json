@@ -1,0 +1,13 @@
+{
+ "v": 1,
+ "pid": 4243,
+ "version": "0.2.0",
+ "started_ms": 1794528614000,
+ "ended_ms": 1794528614009,
+ "code": 3,
+ "reason": "already_running",
+ "message": "another m80d instance is already running (pid 4100) (lock /Users/me/Library/Application Support/dev.m80.m80d/m80d.lock)",
+ "file": null,
+ "line": null,
+ "holder_pid": 4100
+}

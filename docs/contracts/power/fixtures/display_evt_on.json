@@ -1,0 +1,10 @@
+{
+ "chan": 6,
+ "kind": 2,
+ "method": 4,
+ "payload": {
+  "state": "on",
+  "why": "host_active",
+  "t_ms": 123456
+ }
+}

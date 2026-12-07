@@ -1,0 +1,13 @@
+{
+  "params": {
+    "cmd": "next"
+  },
+  "error": {
+    "code": -32602,
+    "message": "the player does not offer that command now",
+    "data": {
+      "key": "cmd",
+      "reason": "not_supported"
+    }
+  }
+}

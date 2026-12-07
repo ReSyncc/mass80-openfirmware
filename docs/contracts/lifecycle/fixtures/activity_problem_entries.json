@@ -1,0 +1,28 @@
+[
+ {
+  "id": 70,
+  "t_ms": 1794528619000,
+  "kind": "problem",
+  "title": "Another program is using the keyboard’s port",
+  "detail": "/dev/cu.usbmodem1101 is open in another program, such as a serial monitor or a flashing tool. Close that program and the keyboar",
+  "data": {
+   "event": "set",
+   "id": "link.port_busy",
+   "severity": "error",
+   "feature": "link"
+  }
+ },
+ {
+  "id": 71,
+  "t_ms": 1794528661000,
+  "kind": "problem",
+  "title": "Another program is using the keyboard’s port",
+  "detail": "Resolved",
+  "data": {
+   "event": "cleared",
+   "id": "link.port_busy",
+   "severity": "error",
+   "feature": "link"
+  }
+ }
+]

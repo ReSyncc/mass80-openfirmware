@@ -1,0 +1,90 @@
+{
+ "app_offset": 65536,
+ "app_max": 5242880,
+ "boot_region": [
+  8192,
+  36864
+ ],
+ "flash_size": 8388608,
+ "chip_id": 18,
+ "console_vid_pid": [
+  12346,
+  4097
+ ],
+ "link_vid_pid": [
+  12346,
+  16385
+ ],
+ "keyboard_vid": 19799,
+ "m80fw_product": "MASS80 Screen (m80fw)",
+ "proto_major": 1,
+ "flash_mode_from": "0.1.1",
+ "test_hook_mark": "debug hook: ",
+ "fw_refused_code": -32010,
+ "hold_s_max": 120,
+ "timeouts_ms": {
+  "reboot_ack": 5000,
+  "session_end_after_reboot": 5000,
+  "console_settle": 6000,
+  "console_wait": 30000,
+  "unplug": 120000,
+  "plug_in": 60000,
+  "catch_poll_max": 20,
+  "unplug_poll": 100,
+  "retry_answer": 600000,
+  "reset_to_watchdogs_off": 5000,
+  "connecting": 15000,
+  "checking": 60000,
+  "writing": 180000,
+  "verifying": 180000,
+  "link_after_reset": 30000,
+  "link_after_replug_request": 60000,
+  "boot_confirmed": 45000,
+  "progress_min_interval": 100,
+  "notification_coalesce": 100
+ },
+ "stages": [
+  "preparing",
+  "entering",
+  "catch",
+  "connecting",
+  "checking",
+  "writing",
+  "verifying",
+  "restarting",
+  "confirming",
+  "finished"
+ ],
+ "cancellable_stages": [
+  "preparing",
+  "entering",
+  "catch",
+  "connecting",
+  "checking"
+ ],
+ "journal_stages": [
+  "preparing",
+  "entering",
+  "catch",
+  "connecting",
+  "checked",
+  "writing",
+  "verifying",
+  "written"
+ ],
+ "store": {
+  "dir": "/Users/me/Library/Application Support/dev.m80.m80d/fw",
+  "journal": "/Users/me/Library/Application Support/dev.m80.m80d/fw/journal.json",
+  "bad_journal": "/Users/me/Library/Application Support/dev.m80.m80d/fw/journal.bad-<ms>.json",
+  "keyboards": "/Users/me/Library/Application Support/dev.m80.m80d/fw/keyboards/<device_id>.json",
+  "images": "/Users/me/Library/Application Support/dev.m80.m80d/fw/images/<sha256>.bin",
+  "image_manifests": "/Users/me/Library/Application Support/dev.m80.m80d/fw/images/<sha256>.json",
+  "bundled_image": "/Applications/MASS80 Manager.app/Contents/Resources/firmware/m80fw.bin",
+  "bundled_manifest": "/Applications/MASS80 Manager.app/Contents/Resources/firmware/m80fw.bin.json",
+  "bundled_dir": {
+   "macos": "<exe dir>/../Resources/firmware",
+   "windows": "<exe dir>\\firmware"
+  },
+  "kept": "each keyboard record's previous_sha256 and target_sha256, and the journal's target while it is not resolved; everything else in images/ is removed when a job finishes"
+ }
+}

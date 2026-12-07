@@ -1,0 +1,13 @@
+{
+  "params": {
+    "path": "/Users/me/Pictures/scan.tiff"
+  },
+  "error": {
+    "code": -32602,
+    "message": "not a PNG or JPEG file",
+    "data": {
+      "key": "path",
+      "reason": "unsupported"
+    }
+  }
+}

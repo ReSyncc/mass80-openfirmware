@@ -1,0 +1,65 @@
+/* Display & Sleep: panels in two columns, one column below 1040 px (design/screens/desktop/display-sleep.md).
+   Every colour, size and radius is a token; no colour literal belongs here. */
+.page { display: grid; gap: var(--m80-space-4); grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 900px; align-items: start; }
+.col { display: grid; gap: var(--m80-space-4); min-width: 0; }
+@media (max-width: 1040px) {
+  .page { grid-template-columns: minmax(0, 1fr); }
+}
+.spacer { flex: 1; }
+.note {
+  font-family: var(--m80-font-mono);
+  font-size: var(--m80-type-desktop-caption-size);
+  line-height: 16px;
+  letter-spacing: var(--m80-type-mono-s-tracking);
+  font-weight: var(--m80-weight-medium);
+  text-transform: uppercase;
+  padding: 3px var(--m80-space-2);
+  border-radius: var(--m80-radius-badge);
+  border: 1px solid var(--m80-line);
+  background: var(--m80-surface);
+  color: var(--m80-text-2);
+}
+.accentText { color: var(--m80-accent); }
+.muted { color: var(--m80-muted); font-size: var(--m80-type-desktop-caption-size); }
+/* the actions in a panel head ("Show", "Use all computers", "Show more"): plain text that raises on hover */
+.small {
+  font: inherit;
+  font-size: var(--m80-type-desktop-body-size);
+  font-weight: var(--m80-weight-medium);
+  min-height: 24px;
+  padding: 0 var(--m80-space-1);
+  border-radius: var(--m80-radius-desktop-control);
+  border: 0;
+  background: transparent;
+  color: var(--m80-text);
+  cursor: pointer;
+}
+.small:hover:not(:disabled) { background: var(--m80-raise); }
+.small:disabled, .small[aria-disabled="true"] { color: var(--m80-off); cursor: default; }
+.line { margin: 0; color: var(--m80-text-2); }
+.savePill {
+  display: inline-flex; align-items: center; gap: var(--m80-space-2);
+  font-size: var(--m80-type-desktop-caption-size); font-weight: var(--m80-weight-medium);
+  color: var(--m80-text-2);
+}
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--m80-ok); display: inline-block; }
+.dotError { background: var(--m80-error); }
+.dotOn { background: var(--m80-ok); }
+.dotDim { background: var(--m80-warn); }
+.dotOff { background: var(--m80-off); }
+.stateLine { display: flex; align-items: center; gap: var(--m80-space-2); font-weight: var(--m80-weight-semibold); }
+.mono { font-family: var(--m80-font-mono); }
+.since { margin-left: var(--m80-space-2); font-family: var(--m80-font-mono); font-size: var(--m80-type-desktop-caption-size); font-weight: var(--m80-weight-regular); color: var(--m80-muted); }
+/* history rows (list-and-table.md): 32 high, a 52, a 64 and a flexible column: time, state, reason */
+.history { list-style: none; margin: 0; padding: 0; }
+.historyRow { display: grid; grid-template-columns: 52px 64px minmax(0, 1fr); align-items: center; column-gap: var(--m80-space-3); height: 32px; }
+.historyTime { font-family: var(--m80-font-mono); color: var(--m80-muted); }
+.historyRow strong { font-weight: var(--m80-weight-medium); color: var(--m80-text); }
+.historyWhy { color: var(--m80-text-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rowEnd { display: flex; align-items: center; justify-content: space-between; gap: var(--m80-space-3); }
+.subhead { margin: var(--m80-space-5) 0 var(--m80-space-1); padding-top: var(--m80-space-4); border-top: 1px solid var(--m80-line); font-size: var(--m80-type-desktop-body-size); line-height: var(--m80-type-desktop-body-line); font-weight: var(--m80-weight-semibold); color: var(--m80-text); }
+/* the panel head's unavailable caption (panel.md): muted, before the pill */
+.headCaption { min-width: 0; text-align: right; font-size: var(--m80-type-desktop-caption-size); line-height: var(--m80-type-desktop-caption-line); color: var(--m80-muted); }
+/* a focusable anchor for the tooltip of a disabled control */
+.anchor { display: inline-flex; border-radius: var(--m80-radius-desktop-control); }
+.anchor:focus-visible { outline: 2px solid var(--m80-accent); outline-offset: 2px; }

@@ -1,0 +1,117 @@
+{
+  "format": 1,
+  "method": "LVGL 9.2 lv_font_fmt_txt, 4 bpp, uncompressed, no kerning; see design/tools/m80design/fontsize.py",
+  "rasteriser": "Pillow 13.0.0, FreeType 2.14.3",
+  "tolerance-pct": 2,
+  "assets": {
+    "text-s Geist": {
+      "face": "Geist",
+      "weight": 500,
+      "size": 14,
+      "glyphs": "latin1",
+      "count": 191,
+      "bitmap": 6885,
+      "bytes": 8525
+    },
+    "text-m Geist": {
+      "face": "Geist",
+      "weight": 500,
+      "size": 20,
+      "glyphs": "latin1",
+      "count": 191,
+      "bitmap": 12988,
+      "bytes": 14628
+    },
+    "mono-s Geist Mono": {
+      "face": "Geist Mono",
+      "weight": 500,
+      "size": 14,
+      "glyphs": "ascii-plus",
+      "count": 98,
+      "bitmap": 3323,
+      "bytes": 4225
+    },
+    "mono-m Geist Mono": {
+      "face": "Geist Mono",
+      "weight": 500,
+      "size": 20,
+      "glyphs": "ascii-plus",
+      "count": 98,
+      "bitmap": 5862,
+      "bytes": 6764
+    },
+    "num-m Geist Mono": {
+      "face": "Geist Mono",
+      "weight": 500,
+      "size": 28,
+      "glyphs": "numeric",
+      "count": 20,
+      "bitmap": 1964,
+      "bytes": 2244
+    },
+    "num-l Geist Mono": {
+      "face": "Geist Mono",
+      "weight": 500,
+      "size": 44,
+      "glyphs": "numeric",
+      "count": 20,
+      "bitmap": 4940,
+      "bytes": 5220
+    },
+    "clock-l Geist": {
+      "face": "Geist",
+      "weight": 600,
+      "size": 136,
+      "glyphs": "clock",
+      "count": 12,
+      "bitmap": 37007,
+      "bytes": 37215
+    },
+    "clock-s Geist": {
+      "face": "Geist",
+      "weight": 600,
+      "size": 78,
+      "glyphs": "clock",
+      "count": 12,
+      "bitmap": 12345,
+      "bytes": 12553
+    },
+    "text-s Alexandria": {
+      "face": "Alexandria",
+      "weight": 500,
+      "size": 14,
+      "glyphs": "latin1",
+      "count": 191,
+      "bitmap": 7374,
+      "bytes": 9014
+    },
+    "text-m Alexandria": {
+      "face": "Alexandria",
+      "weight": 500,
+      "size": 20,
+      "glyphs": "latin1",
+      "count": 191,
+      "bitmap": 14219,
+      "bytes": 15859
+    },
+    "clock-l Alexandria": {
+      "face": "Alexandria",
+      "weight": 600,
+      "size": 136,
+      "glyphs": "clock",
+      "count": 12,
+      "bitmap": 36403,
+      "bytes": 36611
+    },
+    "clock-s Alexandria": {
+      "face": "Alexandria",
+      "weight": 600,
+      "size": 78,
+      "glyphs": "clock",
+      "count": 12,
+      "bitmap": 12017,
+      "bytes": 12225
+    }
+  },
+  "total": 165083
+}

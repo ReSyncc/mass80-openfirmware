@@ -1,0 +1,13 @@
+{
+ "args": {
+  "enabled": true
+ },
+ "result": {
+  "supported": true,
+  "enabled": true,
+  "path": "/Users/me/Library/LaunchAgents/dev.m80.m80d.plist",
+  "program": "/Applications/MASS80 Manager.app/Contents/MacOS/m80d",
+  "health": "ok",
+  "mechanism": "launch_agent"
+ }
+}

@@ -1,0 +1,13 @@
+menu "MASS80 start-up screen"
+
+    config M80_BOOT_DEBUG
+        bool "Test build: start-up stage delay hook"
+        depends on M80_SAFEMODE_DEBUG
+        default y
+        help
+            Compiles a per-stage delay that the emulator tests arm through RTC memory before a boot
+            (tests/test_m80fw_boot_screen.py), to make a start-up stage slow on purpose: the stage line, the long-wait
+            look and the repaint budget are tested with it. Follows the test profile's crash / hang hooks
+            (CONFIG_M80_SAFEMODE_DEBUG, firmware/build.sh test); never in an image meant for hardware.
+
+endmenu

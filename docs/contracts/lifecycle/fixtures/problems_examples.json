@@ -1,0 +1,139 @@
+{
+ "service.log_file": {
+  "id": "service.log_file",
+  "severity": "warning",
+  "title": "The MASS80 service cannot write its log file",
+  "detail": "/Users/me/Library/Logs/m80d.log: Permission denied (os error 13). Nothing is logged until the file can be written.",
+  "since_ms": 1794528615000,
+  "feature": "service"
+ },
+ "link.port_busy": {
+  "id": "link.port_busy",
+  "severity": "error",
+  "title": "Another program is using the keyboard’s port",
+  "detail": "/dev/cu.usbmodem1101 is open in another program, such as a serial monitor or a flashing tool. Close that program and the keyboard connects by itself.",
+  "since_ms": 1794528619000,
+  "feature": "link"
+ },
+ "link.port_denied": {
+  "id": "link.port_denied",
+  "severity": "error",
+  "title": "No permission to open the keyboard’s port",
+  "detail": "/dev/ttyACM0: permission denied. On Linux, add your user to the dialout group and log in again.",
+  "since_ms": 1794528619000,
+  "feature": "link"
+ },
+ "link.incompatible": {
+  "id": "link.incompatible",
+  "severity": "error",
+  "title": "The keyboard’s firmware is newer than this app",
+  "detail": "The keyboard speaks protocol 2; this app speaks protocol 1. Update MASS80 Manager.",
+  "since_ms": 1794528620000,
+  "feature": "link",
+  "action": {
+   "kind": "open",
+   "target": "device",
+   "label": "Open Device"
+  }
+ },
+ "devices.safe_mode": {
+  "id": "devices.safe_mode",
+  "severity": "warning",
+  "title": "The keyboard is in safe mode or flash mode",
+  "detail": "Only its own USB port is present (303a:1001), not the normal one. Device shows the ways out.",
+  "since_ms": 1794528621000,
+  "feature": "devices",
+  "action": {
+   "kind": "open",
+   "target": "device",
+   "label": "Open Device"
+  }
+ },
+ "time.sync_refused": {
+  "id": "time.sync_refused",
+  "severity": "warning",
+  "title": "The keyboard did not accept the time",
+  "detail": "The keyboard answered: bad payload (2): tz_min out of range.",
+  "since_ms": 1794528622000,
+  "feature": "time",
+  "action": {
+   "kind": "call",
+   "target": "time.sync",
+   "params": {},
+   "label": "Try again"
+  }
+ },
+ "files.no_card": {
+  "id": "files.no_card",
+  "severity": "warning",
+  "title": "No SD card in the keyboard",
+  "detail": "Wallpapers, files and plugins need a card. Insert one; nothing else is needed.",
+  "since_ms": 1794528623000,
+  "feature": "files",
+  "action": {
+   "kind": "open",
+   "target": "files",
+   "label": "Open Files"
+  }
+ },
+ "files.card_full": {
+  "id": "files.card_full",
+  "severity": "warning",
+  "title": "The keyboard’s SD card is almost full",
+  "detail": "12.0 MB free of 31.9 GB. Delete files you no longer need.",
+  "since_ms": 1794528623000,
+  "feature": "files",
+  "action": {
+   "kind": "open",
+   "target": "files",
+   "label": "Open Files"
+  }
+ },
+ "profile.sync_failed": {
+  "id": "profile.sync_failed",
+  "severity": "error",
+  "title": "The keyboard did not take this computer’s settings",
+  "detail": "the keyboard has no SD card",
+  "since_ms": 1794528624000,
+  "feature": "profile",
+  "action": {
+   "kind": "open",
+   "target": "computers",
+   "label": "Open Computers"
+  }
+ },
+ "stats.disabled": {
+  "id": "stats.disabled",
+  "severity": "info",
+  "title": "Stats are turned off",
+  "detail": "[stats] enabled = false in /Users/me/Library/Application Support/dev.m80.m80d/config.toml, so the keyboard shows no live stats.",
+  "since_ms": 1794528614000,
+  "feature": "stats"
+ },
+ "fw.recovery": {
+  "id": "fw.recovery",
+  "severity": "error",
+  "title": "The keyboard’s firmware needs to be written again",
+  "detail": "An update was interrupted while writing. The keyboard cannot start until the firmware is written again. Nothing else on it was changed.",
+  "since_ms": 1794736828100,
+  "feature": "fw",
+  "action": {
+   "kind": "open",
+   "target": "device",
+   "label": "Open Device"
+  }
+ },
+ "fw.unconfirmed": {
+  "id": "fw.unconfirmed",
+  "severity": "warning",
+  "title": "The new firmware did not finish starting",
+  "detail": "m80fw 0.3.0 restarted by itself. You can put back m80fw 0.2.0 on the Device page.",
+  "since_ms": 1794736861000,
+  "feature": "fw",
+  "action": {
+   "kind": "open",
+   "target": "device",
+   "label": "Open Device"
+  }
+ }
+}

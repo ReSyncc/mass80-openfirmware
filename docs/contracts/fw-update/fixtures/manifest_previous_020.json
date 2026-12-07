@@ -1,0 +1,20 @@
+{
+ "v": 1,
+ "project": "m80fw",
+ "version": "0.2.0",
+ "build": "e82efec393f8f089-hw",
+ "sha256": "26f9028eeb6b1062c6d9b512f9782ffac22a2fb4c12cb8191680ff1cbd24011b",
+ "size": 1098752,
+ "chip_id": 18,
+ "rev_min": 0,
+ "rev_max": 199,
+ "flash": {
+  "size_mb": 8,
+  "mode": "dio",
+  "freq_mhz": 40
+ },
+ "proto": 1,
+ "idf": "v5.5.1",
+ "built": "Nov 13 2026 18:05:12",
+ "made_by": "m80d: read back from the keyboard"
+}

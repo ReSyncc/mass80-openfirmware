@@ -1,0 +1,341 @@
+{
+ "start_with_login_item": {
+  "given": {
+   "answering": false,
+   "launchd_pid": null,
+   "health": "ok"
+  },
+  "argv": [
+   [
+    "launchctl",
+    "list"
+   ],
+   [
+    "launchctl",
+    "bootout",
+    "gui/501/dev.m80.m80d"
+   ],
+   [
+    "launchctl",
+    "bootstrap",
+    "gui/501",
+    "/Users/me/Library/LaunchAgents/dev.m80.m80d.plist"
+   ]
+  ],
+  "ignore_errors": [
+   false,
+   true,
+   false
+  ],
+  "result": {
+   "how": "login_item",
+   "pid": null,
+   "repaired": false
+  }
+ },
+ "start_repairs_missing_program": {
+  "given": {
+   "answering": false,
+   "launchd_pid": null,
+   "health": "missing_program"
+  },
+  "writes": [
+   "/Users/me/Library/LaunchAgents/dev.m80.m80d.plist"
+  ],
+  "argv": [
+   [
+    "launchctl",
+    "list"
+   ],
+   [
+    "launchctl",
+    "bootout",
+    "gui/501/dev.m80.m80d"
+   ],
+   [
+    "launchctl",
+    "bootstrap",
+    "gui/501",
+    "/Users/me/Library/LaunchAgents/dev.m80.m80d.plist"
+   ]
+  ],
+  "ignore_errors": [
+   false,
+   true,
+   false
+  ],
+  "result": {
+   "how": "login_item",
+   "pid": null,
+   "repaired": true
+  }
+ },
+ "start_without_login_item": {
+  "given": {
+   "answering": false,
+   "launchd_pid": null,
+   "health": "off"
+  },
+  "writes": [
+   "/Users/me/Library/Application Support/dev.m80.m80d/launchd/dev.m80.m80d.plist"
+  ],
+  "argv": [
+   [
+    "launchctl",
+    "list"
+   ],
+   [
+    "launchctl",
+    "bootout",
+    "gui/501/dev.m80.m80d"
+   ],
+   [
+    "launchctl",
+    "bootstrap",
+    "gui/501",
+    "/Users/me/Library/Application Support/dev.m80.m80d/launchd/dev.m80.m80d.plist"
+   ]
+  ],
+  "ignore_errors": [
+   false,
+   true,
+   false
+  ],
+  "result": {
+   "how": "session",
+   "pid": null,
+   "repaired": false
+  }
+ },
+ "start_bootstrap_refused_falls_back_to_spawn": {
+  "given": {
+   "answering": false,
+   "launchd_pid": null,
+   "health": "off",
+   "bootstrap_exit": 125,
+   "bootstrap_stderr": "Bootstrap failed: 125: Domain does not support specified action\n"
+  },
+  "writes": [
+   "/Users/me/Library/Application Support/dev.m80.m80d/launchd/dev.m80.m80d.plist"
+  ],
+  "argv": [
+   [
+    "launchctl",
+    "list"
+   ],
+   [
+    "launchctl",
+    "bootout",
+    "gui/501/dev.m80.m80d"
+   ],
+   [
+    "launchctl",
+    "bootstrap",
+    "gui/501",
+    "/Users/me/Library/Application Support/dev.m80.m80d/launchd/dev.m80.m80d.plist"
+   ]
+  ],
+  "spawn": [
+   "/Applications/MASS80 Manager.app/Contents/MacOS/m80d",
+   "run",
+   "--log-file",
+   "default",
+   "--started-by",
+   "app"
+  ],
+  "ignore_errors": [
+   false,
+   true,
+   false
+  ],
+  "result": {
+   "how": "spawned",
+   "pid": 7000,
+   "repaired": false
+  }
+ },
+ "start_blocked_item_falls_back": {
+  "given": {
+   "answering": false,
+   "launchd_pid": null,
+   "health": "blocked",
+   "bootstrap_exit": 5,
+   "bootstrap_stderr": "Bootstrap failed: 5: Input/output error\n"
+  },
+  "writes": [
+   "/Users/me/Library/Application Support/dev.m80.m80d/launchd/dev.m80.m80d.plist"
+  ],
+  "argv": [
+   [
+    "launchctl",
+    "list"
+   ],
+   [
+    "launchctl",
+    "bootout",
+    "gui/501/dev.m80.m80d"
+   ],
+   [
+    "launchctl",
+    "bootstrap",
+    "gui/501",
+    "/Users/me/Library/LaunchAgents/dev.m80.m80d.plist"
+   ],
+   [
+    "launchctl",
+    "bootstrap",
+    "gui/501",
+    "/Users/me/Library/Application Support/dev.m80.m80d/launchd/dev.m80.m80d.plist"
+   ]
+  ],
+  "spawn": [
+   "/Applications/MASS80 Manager.app/Contents/MacOS/m80d",
+   "run",
+   "--log-file",
+   "default",
+   "--started-by",
+   "app"
+  ],
+  "ignore_errors": [
+   false,
+   true,
+   false,
+   false
+  ],
+  "result": {
+   "how": "spawned",
+   "pid": 7000,
+   "repaired": false
+  }
+ },
+ "start_while_hung": {
+  "given": {
+   "answering": false,
+   "launchd_pid": 4300,
+   "health": "ok"
+  },
+  "argv": [
+   [
+    "launchctl",
+    "list"
+   ]
+  ],
+  "ignore_errors": [
+   false
+  ],
+  "result": {
+   "error": {
+    "kind": "not_answering",
+    "message": "the service runs (pid 4300) but does not answer at /Users/me/Library/Application Support/dev.m80.m80d/m80d.sock"
+   }
+  }
+ },
+ "stop_by_ipc": {
+  "given": {
+   "answering": true,
+   "ipc_stop": "ok",
+   "gone_within_ms": 400
+  },
+  "ipc": [
+   "service.stop"
+  ],
+  "argv": [
+   [
+    "launchctl",
+    "list"
+   ]
+  ],
+  "ignore_errors": [
+   false
+  ],
+  "result": {
+   "how": "ipc",
+   "pid": 51515
+  }
+ },
+ "stop_falls_back_to_bootout": {
+  "given": {
+   "answering": true,
+   "ipc_stop": "timeout",
+   "launchd_pid": 51515
+  },
+  "ipc": [
+   "service.stop"
+  ],
+  "argv": [
+   [
+    "launchctl",
+    "list"
+   ],
+   [
+    "launchctl",
+    "bootout",
+    "gui/501/dev.m80.m80d"
+   ]
+  ],
+  "ignore_errors": [
+   false,
+   false
+  ],
+  "result": {
+   "how": "launchd",
+   "pid": 51515
+  }
+ },
+ "login_item_status_reads_disabled": {
+  "given": {
+   "plist": true
+  },
+  "argv": [
+   [
+    "launchctl",
+    "print-disabled",
+    "gui/501"
+   ]
+  ],
+  "ignore_errors": [
+   true
+  ],
+  "result": {
+   "supported": true,
+   "enabled": true,
+   "path": "/Users/me/Library/LaunchAgents/dev.m80.m80d.plist",
+   "program": "/Applications/MASS80 Manager.app/Contents/MacOS/m80d",
+   "health": "ok",
+   "mechanism": "launch_agent"
+  }
+ },
+ "windows_login_item_status": {
+  "given": {
+   "platform": "windows"
+  },
+  "argv": [
+   [
+    "reg",
+    "query",
+    "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run",
+    "/v",
+    "m80d"
+   ],
+   [
+    "reg",
+    "query",
+    "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\StartupApproved\\Run",
+    "/v",
+    "m80d"
+   ]
+  ],
+  "ignore_errors": [
+   true,
+   true
+  ],
+  "result": {
+   "supported": true,
+   "enabled": true,
+   "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\m80d",
+   "program": "C:\\Users\\me\\AppData\\Local\\MASS80 Manager\\m80d.exe",
+   "health": "ok",
+   "mechanism": "run_key"
+  }
+ }
+}

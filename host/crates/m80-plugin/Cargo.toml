@@ -1,0 +1,25 @@
+[package]
+name = "m80-plugin"
+description = "M80 plugin package model: manifest parsing/validation and the PluginHost seam."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+default = []
+# Placeholder for the WebAssembly runtime that will execute plugins' host halves. Enabling it today
+# only compiles a stub `WasmPluginHost` that reports "unsupported"; see src/wasm.rs for the plan.
+wasm = []
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

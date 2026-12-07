@@ -1,0 +1,37 @@
+[
+ {
+  "code": 0,
+  "reason": "stopped",
+  "when": "SIGTERM, SIGINT (Ctrl-C) or service.stop: a normal stop"
+ },
+ {
+  "code": 1,
+  "reason": "failed",
+  "when": "any other failure before the service runs (runtime, endpoint, lock file I/O)"
+ },
+ {
+  "code": 2,
+  "reason": "usage",
+  "when": "the command line is not understood"
+ },
+ {
+  "code": 3,
+  "reason": "already_running",
+  "when": "another m80d holds the instance lock"
+ },
+ {
+  "code": 4,
+  "reason": "config_invalid",
+  "when": "config.toml cannot be read or is invalid (also an invalid --endpoint)"
+ },
+ {
+  "code": 5,
+  "reason": "socket",
+  "when": "the IPC socket or pipe cannot be created"
+ },
+ {
+  "code": 101,
+  "reason": "panic",
+  "when": "a panic on the main thread (the panic hook writes the record first)"
+ }
+]

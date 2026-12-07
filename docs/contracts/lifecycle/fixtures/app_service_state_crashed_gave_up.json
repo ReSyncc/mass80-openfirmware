@@ -1,0 +1,51 @@
+{
+ "args": null,
+ "result": {
+  "state": "crashed",
+  "since_ms": 1794528754000,
+  "managed": null,
+  "service": {
+   "version": "0.2.0",
+   "api_major": 1,
+   "pid": 52200,
+   "exe": "/Applications/MASS80 Manager.app/Contents/MacOS/m80d",
+   "started_by": "login_item",
+   "log_path": "/Users/me/Library/Logs/m80d.log",
+   "uptime_ms": 900
+  },
+  "app": {
+   "version": "0.2.0",
+   "api_major": 1,
+   "m80d": "/Applications/MASS80 Manager.app/Contents/MacOS/m80d",
+   "m80d_version": "0.2.0",
+   "platform": "macos"
+  },
+  "update": false,
+  "reason": {
+   "kind": "crashed",
+   "text": "The service crashed.",
+   "detail": null,
+   "file": null,
+   "line": null,
+   "exit": {
+    "signal": 11,
+    "name": "SIGSEGV"
+   },
+   "source": "launchd"
+  },
+  "incident": null,
+  "restarts": {
+   "recent": 3,
+   "limit": 3,
+   "window_s": 60,
+   "gave_up": true
+  },
+  "notice": null,
+  "stopping": false,
+  "actions": [
+   "start",
+   "open_logs",
+   "copy_details"
+  ]
+ }
+}

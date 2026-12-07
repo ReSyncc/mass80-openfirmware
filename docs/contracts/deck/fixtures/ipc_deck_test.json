@@ -1,0 +1,22 @@
+{
+ "params": {
+  "action": {
+   "type": "command",
+   "params": {
+    "program": "/usr/bin/open",
+    "args": [
+     "-a",
+     "Terminal"
+    ]
+   }
+  },
+  "button": "term"
+ },
+ "result": {
+  "ok": true,
+  "result": "ok",
+  "detail": "",
+  "ms": 35,
+  "log": ""
+ }
+}

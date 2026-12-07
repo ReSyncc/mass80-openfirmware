@@ -1,0 +1,23 @@
+/* The Sound panel (design/screens/desktop/appearance.md "Inside the Sound panel", components/desktop/panel.md,
+   list-and-table.md "Setting row"). Tokens only: no colour literal belongs in this folder. */
+.fixed {
+  display: inline-flex; align-items: center; gap: var(--m80-space-2);
+  box-sizing: border-box; min-height: var(--m80-size-desktop-control);
+  padding: 0 var(--m80-space-3);
+  border: 1px solid var(--m80-line); border-radius: var(--m80-radius-desktop-control);
+  background: transparent; color: var(--m80-text);
+  font-size: var(--m80-type-desktop-body-size); line-height: var(--m80-type-desktop-body-line);
+  font-weight: var(--m80-weight-medium); white-space: nowrap; max-width: 240px;
+}
+.fixed span { overflow: hidden; text-overflow: ellipsis; }
+.fixed:focus-visible { outline: var(--m80-size-desktop-focus-ring) solid var(--m80-accent); outline-offset: var(--m80-size-desktop-focus-gap); }
+
+.loading { margin: 0; color: var(--m80-muted); }
+.retry { display: grid; gap: var(--m80-space-2); justify-items: start; }
+.retry p { margin: 0; color: var(--m80-error); }
+
+/* The capability value: 16 px glyphs 8 apart, then the words, all `text-2`. */
+.capability { display: inline-flex; align-items: center; gap: var(--m80-space-2); color: var(--m80-text-2); min-width: 0; text-align: right; }
+.glyphs { display: inline-flex; gap: var(--m80-space-2); flex: none; }
+.glyphs > span { display: inline-flex; }
+.words { min-width: 0; }

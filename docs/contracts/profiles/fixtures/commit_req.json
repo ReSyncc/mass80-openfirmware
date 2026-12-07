@@ -1,0 +1,11 @@
+{
+ "chan": 7,
+ "kind": 0,
+ "method": 3,
+ "payload": {
+  "rev": "ba334df4ccf02199",
+  "manifest": {
+   "theme.cbor": "a12c37c2c7b0b265451b9570445f79382d2497c647b546f8b67a9ec1189bf9dc"
+  }
+ }
+}

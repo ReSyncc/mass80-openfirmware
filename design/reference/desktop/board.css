@@ -1,0 +1,20 @@
+/*
+ * Review board chrome around one desktop page (index.html?page=<id>&theme=<id>&board=1). Not part of the app and
+ * not a component: a neutral page for showing one 1200 x 760 window to the owner as a 2x PNG, with 32 px of dark
+ * margin and a caption line under the window. Its colours are fixed on purpose (the same surround as the keyboard
+ * boards in ../keyboard/board.css), so every theme is judged against the same background.
+ */
+
+html.board-page, body.board-page { margin: 0; background: #0c0d10; }
+.dboard { box-sizing: border-box; width: 1264px; padding: 32px; }
+.dboard .win { border-radius: 12px; outline: 1px solid rgba(255, 255, 255, 0.14); }
+.dboard figcaption {
+  margin-top: 12px;
+  font: 500 15px/20px system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  color: #8a90a0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.dboard figcaption b { font-weight: 600; color: #f1f2f4; }
+.dboard { margin: 0; }

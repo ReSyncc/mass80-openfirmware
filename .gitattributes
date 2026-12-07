@@ -1,0 +1,7 @@
+# Append-only feature registries (one line per feature, see docs/EXTENDING.md): parallel feature branches each
+# add a line at the same place, so merge them with git's built-in union driver instead of reporting a conflict.
+host/crates/m80d/src/features/mod.rs    merge=union
+host/crates/m80-ipc/src/api/mod.rs      merge=union
+host/crates/m80ctl/src/cmd/mod.rs       merge=union
+host/crates/m80-proto/src/chan/mod.rs   merge=union
+host/crates/m80-sim/src/chan/mod.rs     merge=union

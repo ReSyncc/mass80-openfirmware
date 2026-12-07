@@ -1,0 +1,25 @@
+{
+ "named_functions": 3903,
+ "by_method": {
+  "bytes": 2495,
+  "entry": 1,
+  "callgraph": 1239,
+  "string": 45,
+  "order": 119,
+  "funcstr": 4
+ },
+ "function_starts_in_firmware_estimate": 4190,
+ "call_target_starts_in_firmware": 3413,
+ "call_target_starts_named": 3231,
+ "flash_text_bytes": 690808,
+ "flash_text_bytes_named": 599882,
+ "all_code_region_bytes": 781456,
+ "named_bytes": 689442,
+ "data_symbols": 1208,
+ "conflicts": 0,
+ "conflict_list": [],
+ "refs": [
+  "build/ref/smartKeyboard.elf",
+  "build/ref/smartKeyboard_fat.elf"
+ ]
+}

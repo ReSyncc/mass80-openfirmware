@@ -1,0 +1,8 @@
+{
+ "chan": 1,
+ "kind": 0,
+ "method": 2,
+ "payload": {
+  "interval_ms": 2000
+ }
+}

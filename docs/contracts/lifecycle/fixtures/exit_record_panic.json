@@ -1,0 +1,13 @@
+{
+ "v": 1,
+ "pid": 4245,
+ "version": "0.2.0",
+ "started_ms": 1794528614000,
+ "ended_ms": 1794532214000,
+ "code": 101,
+ "reason": "panic",
+ "message": "panic: index out of bounds: the len is 0 but the index is 0 at crates/m80d/src/features/stats/source/gpu.rs:211:17",
+ "file": null,
+ "line": null,
+ "holder_pid": null
+}

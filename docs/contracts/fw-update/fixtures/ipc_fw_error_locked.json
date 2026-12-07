@@ -1,0 +1,19 @@
+{
+ "method": "fw.start",
+ "params": {
+  "source": {
+   "kind": "bundled"
+  },
+  "confirm": {
+   "sha256": "04dacefa1bff0d84289c49e2a12d75640bc65964e9b320cbbd0de33654f2a060",
+   "device_id": "a1b2c3d4e5f6"
+  }
+ },
+ "error": {
+  "code": -32010,
+  "message": "The computer is locked.",
+  "data": {
+   "kind": "locked"
+  }
+ }
+}

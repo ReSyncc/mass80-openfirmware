@@ -1,0 +1,12 @@
+{
+ "argv": [
+  "start",
+  "--json"
+ ],
+ "exit_code": 0,
+ "stdout_json": {
+  "how": "session",
+  "pid": null,
+  "repaired": false
+ }
+}

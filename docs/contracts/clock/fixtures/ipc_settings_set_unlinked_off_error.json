@@ -1,0 +1,15 @@
+{
+ "params": {
+  "key": "power.unlinked_off_s",
+  "value": 90
+ },
+ "error": {
+  "code": -32001,
+  "message": "device error: power.unlinked_off_s (bad payload (2))",
+  "data": {
+   "device_code": 2,
+   "device_error": "bad payload",
+   "device_msg": "power.unlinked_off_s"
+  }
+ }
+}

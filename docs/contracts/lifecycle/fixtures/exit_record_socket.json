@@ -1,0 +1,13 @@
+{
+ "v": 1,
+ "pid": 4244,
+ "version": "0.2.0",
+ "started_ms": 1794528614000,
+ "ended_ms": 1794528614030,
+ "code": 5,
+ "reason": "socket",
+ "message": "cannot listen on /Users/me/Library/Application Support/dev.m80.m80d/m80d.sock: Permission denied (os error 13)",
+ "file": null,
+ "line": null,
+ "holder_pid": null
+}

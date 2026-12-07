@@ -1,0 +1,7 @@
+{
+ "code": -32602,
+ "message": "remote: path must not contain '..'",
+ "data": {
+  "key": "remote"
+ }
+}

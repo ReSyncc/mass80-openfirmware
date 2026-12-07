@@ -1,0 +1,3 @@
+.icon { flex: none; display: block; }
+/* closed parts of the transport glyphs (play, pause, previous, next) */
+.icon :global(.f) { fill: currentColor; }

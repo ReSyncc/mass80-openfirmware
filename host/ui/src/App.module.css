@@ -1,0 +1,13 @@
+/* design/components/desktop/app-shell.md: a fixed 236 px sidebar and one vertically scrolling content area. */
+.shell { position: relative; display: flex; height: 100%; background: var(--m80-bg-app); }
+/* The content's top 24 px drag the window (app-shell.md); the page header starts under it. */
+.dragBand { position: absolute; top: 0; left: var(--m80-size-desktop-sidebar); right: 0; height: 24px; }
+.main {
+  flex: 1;
+  min-width: 0;
+  padding: var(--m80-space-6) var(--m80-space-8);
+  overflow-y: auto;
+  overflow-x: hidden;
+  outline: none;
+  background: var(--m80-bg-app);
+}

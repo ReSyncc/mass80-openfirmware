@@ -1,0 +1,3 @@
+# Vendored fonts stay byte-for-byte (Alexandria OFL.txt has CRLF); hashes are tested.
+*.ttf     binary
+*/OFL.txt -text

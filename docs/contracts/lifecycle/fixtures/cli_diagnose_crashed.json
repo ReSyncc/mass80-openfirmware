@@ -1,0 +1,67 @@
+{
+ "argv": [
+  "diagnose",
+  "--json",
+  "--log-lines",
+  "20"
+ ],
+ "exit_code": 0,
+ "stdout_json": {
+  "v": 1,
+  "version": "0.2.0",
+  "exe": "/Applications/MASS80 Manager.app/Contents/MacOS/m80d",
+  "endpoint": "/Users/me/Library/Application Support/dev.m80.m80d/m80d.sock",
+  "answering": false,
+  "pid": null,
+  "lock": {
+   "path": "/Users/me/Library/Application Support/dev.m80.m80d/m80d.lock",
+   "pid": 51515,
+   "alive": false
+  },
+  "launchd": {
+   "label": "dev.m80.m80d",
+   "loaded": true,
+   "pid": null,
+   "last_exit": {
+    "signal": 11
+   }
+  },
+  "exit_record": {
+   "v": 1,
+   "pid": 4246,
+   "version": "0.2.0",
+   "started_ms": 1794528614000,
+   "ended_ms": 1794535814000,
+   "code": 0,
+   "reason": "stopped",
+   "message": "stopped on request (service.stop)",
+   "file": null,
+   "line": null,
+   "holder_pid": null
+  },
+  "config": {
+   "path": "/Users/me/Library/Application Support/dev.m80.m80d/config.toml",
+   "ok": true,
+   "error": null,
+   "line": null
+  },
+  "log": {
+   "path": "/Users/me/Library/Logs/m80d.log",
+   "exists": true,
+   "lines": [
+    "2026-11-14T10:01:00.112Z  INFO m80d: m80d starting version=\"0.2.0\"",
+    "2026-11-14T10:01:00.420Z  INFO m80_link::supervisor: linked generation=1",
+    "2026-11-14T10:02:00.010Z ERROR m80d::features::lifecycle: panic: index out of bounds"
+   ],
+   "truncated": false
+  },
+  "login_item": {
+   "supported": true,
+   "enabled": true,
+   "path": "/Users/me/Library/LaunchAgents/dev.m80.m80d.plist",
+   "program": "/Applications/MASS80 Manager.app/Contents/MacOS/m80d",
+   "health": "ok",
+   "mechanism": "launch_agent"
+  }
+ }
+}

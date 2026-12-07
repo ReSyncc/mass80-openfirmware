@@ -1,0 +1,134 @@
+{
+ "label": "dev.m80.m80d",
+ "list": [
+  {
+   "name": "running",
+   "stdout": "PID\tStatus\tLabel\n-\t0\tcom.apple.SafariHistoryServiceAgent\n51515\t0\tdev.m80.m80d\n",
+   "parsed": {
+    "label": "dev.m80.m80d",
+    "loaded": true,
+    "pid": 51515,
+    "last_exit": {
+     "code": 0
+    }
+   }
+  },
+  {
+   "name": "running_after_crash",
+   "stdout": "PID\tStatus\tLabel\n51990\t-11\tdev.m80.m80d\n",
+   "parsed": {
+    "label": "dev.m80.m80d",
+    "loaded": true,
+    "pid": 51990,
+    "last_exit": {
+     "signal": 11
+    }
+   }
+  },
+  {
+   "name": "exited_config",
+   "stdout": "PID\tStatus\tLabel\n-\t4\tdev.m80.m80d\n",
+   "parsed": {
+    "label": "dev.m80.m80d",
+    "loaded": true,
+    "pid": null,
+    "last_exit": {
+     "code": 4
+    }
+   }
+  },
+  {
+   "name": "crashed_segv",
+   "stdout": "PID\tStatus\tLabel\n-\t-11\tdev.m80.m80d\n",
+   "parsed": {
+    "label": "dev.m80.m80d",
+    "loaded": true,
+    "pid": null,
+    "last_exit": {
+     "signal": 11
+    }
+   }
+  },
+  {
+   "name": "killed",
+   "stdout": "PID\tStatus\tLabel\n-\t-9\tdev.m80.m80d\n",
+   "parsed": {
+    "label": "dev.m80.m80d",
+    "loaded": true,
+    "pid": null,
+    "last_exit": {
+     "signal": 9
+    }
+   }
+  },
+  {
+   "name": "program_missing",
+   "stdout": "PID\tStatus\tLabel\n-\t78\tdev.m80.m80d\n",
+   "parsed": {
+    "label": "dev.m80.m80d",
+    "loaded": true,
+    "pid": null,
+    "last_exit": {
+     "code": 78
+    }
+   }
+  },
+  {
+   "name": "never_ran",
+   "stdout": "PID\tStatus\tLabel\n-\t-\tdev.m80.m80d\n",
+   "parsed": {
+    "label": "dev.m80.m80d",
+    "loaded": true,
+    "pid": null,
+    "last_exit": null
+   }
+  },
+  {
+   "name": "not_loaded",
+   "stdout": "PID\tStatus\tLabel\n-\t0\tcom.apple.SafariHistoryServiceAgent\n",
+   "parsed": {
+    "label": "dev.m80.m80d",
+    "loaded": false,
+    "pid": null,
+    "last_exit": null
+   }
+  },
+  {
+   "name": "similar_label_only",
+   "stdout": "PID\tStatus\tLabel\n600\t0\tdev.m80.m80d.helper\n",
+   "parsed": {
+    "label": "dev.m80.m80d",
+    "loaded": false,
+    "pid": null,
+    "last_exit": null
+   }
+  }
+ ],
+ "print_disabled": [
+  {
+   "name": "enabled_word",
+   "stdout": "disabled services = {\n\t\"com.apple.ScreenReaderUIServer\" => disabled\n\t\"dev.m80.m80d\" => enabled\n}\n\nlogin item associations = {\n}\n",
+   "disabled": false
+  },
+  {
+   "name": "disabled_word",
+   "stdout": "disabled services = {\n\t\"dev.m80.m80d\" => disabled\n}\n",
+   "disabled": true
+  },
+  {
+   "name": "disabled_true",
+   "stdout": "disabled services = {\n\t\"dev.m80.m80d\" => true\n}\n",
+   "disabled": true
+  },
+  {
+   "name": "enabled_false",
+   "stdout": "disabled services = {\n\t\"dev.m80.m80d\" => false\n}\n",
+   "disabled": false
+  },
+  {
+   "name": "absent",
+   "stdout": "disabled services = {\n\t\"com.apple.ScreenReaderUIServer\" => disabled\n}\n",
+   "disabled": false
+  }
+ ]
+}

@@ -1,0 +1,101 @@
+{
+ "register": {
+  "feature": "fw",
+  "ids": [
+   "fw.recovery",
+   "fw.unconfirmed"
+  ]
+ },
+ "examples": {
+  "fw.recovery": {
+   "id": "fw.recovery",
+   "severity": "error",
+   "title": "The keyboard’s firmware needs to be written again",
+   "detail": "An update was interrupted while writing. The keyboard cannot start until the firmware is written again. Nothing else on it was changed.",
+   "since_ms": 1794736828100,
+   "feature": "fw",
+   "action": {
+    "kind": "open",
+    "target": "device",
+    "label": "Open Device"
+   }
+  },
+  "fw.unconfirmed": {
+   "id": "fw.unconfirmed",
+   "severity": "warning",
+   "title": "The new firmware did not finish starting",
+   "detail": "m80fw 0.3.0 restarted by itself. You can put back m80fw 0.2.0 on the Device page.",
+   "since_ms": 1794736861000,
+   "feature": "fw",
+   "action": {
+    "kind": "open",
+    "target": "device",
+    "label": "Open Device"
+   }
+  }
+ },
+ "details": {
+  "fw.unconfirmed": {
+   "unconfirmed": "m80fw {version} restarted by itself. You can put back m80fw {previous} on the Device page.",
+   "unconfirmed_no_previous": "m80fw {version} restarted by itself. Unplug the keyboard and plug it in. If it keeps restarting, write the firmware again on the Device page.",
+   "not_started": "The keyboard did not start m80fw {version} after the update. Write it again or put back the previous firmware on the Device page."
+  }
+ },
+ "cases": [
+  {
+   "event": "a job ends write_interrupted (any kind)",
+   "set": [
+    "fw.recovery"
+   ],
+   "cleared": []
+  },
+  {
+   "event": "the service starts with a journal at writing or verifying, or an unresolved write_interrupted result",
+   "set": [
+    "fw.recovery"
+   ],
+   "cleared": []
+  },
+  {
+   "event": "a later job to that keyboard ends verifying with a match",
+   "set": [],
+   "cleared": [
+    "fw.recovery"
+   ]
+  },
+  {
+   "event": "that keyboard links running m80fw",
+   "set": [],
+   "cleared": [
+    "fw.recovery"
+   ]
+  },
+  {
+   "event": "a job ends stopped / unconfirmed, unconfirmed_no_previous or not_started",
+   "set": [
+    "fw.unconfirmed"
+   ],
+   "cleared": []
+  },
+  {
+   "event": "a job ends stopped / other_build or not_confirmed_after_restart",
+   "set": [],
+   "cleared": []
+  },
+  {
+   "event": "the keyboard links and INFO boot_count is 0",
+   "set": [],
+   "cleared": [
+    "fw.unconfirmed"
+   ]
+  },
+  {
+   "event": "a later job to that keyboard reaches writing (one that ends before it changes nothing)",
+   "set": [],
+   "cleared": [
+    "fw.unconfirmed"
+   ]
+  }
+ ],
+ "note": "a keyboard that links clears fw.recovery at once, fw.unconfirmed only once INFO shows boot_count 0"
+}

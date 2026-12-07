@@ -1,0 +1,61 @@
+/* Tile looks: design/components/keyboard/tile.md "States" and design/components/desktop/icon-tile.md. Every
+   colour is a theme variable; the person's own `bg`/`fg` arrive as inline styles. */
+.tile {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  border: 1px solid var(--edge, var(--m80-line));
+  border-radius: var(--m80-radius-tile);
+  background: var(--fill, var(--m80-surface));
+  color: var(--hue, var(--m80-text-2));
+  --label: var(--m80-text-2);
+  overflow: hidden;
+}
+:global([data-tile="glyph"]) .tile.idle {
+  background: var(--m80-surface);
+  border-color: var(--m80-line);
+}
+.on {
+  background: var(--hue);
+  border-color: var(--hue);
+  color: var(--on);
+  --label: currentColor;
+}
+.off {
+  background: var(--m80-surface);
+  border-color: var(--m80-line);
+  color: var(--m80-off);
+  --label: var(--m80-muted);
+}
+.own { --label: currentColor; }
+.back {
+  background: var(--m80-surface-2);
+  border-color: var(--m80-line);
+  color: var(--m80-text-2);
+  --label: var(--m80-text-2);
+}
+.mini { width: 100%; height: 100%; }
+.mini40 { width: 40px; height: 40px; border-radius: calc(var(--m80-radius-tile) * 0.4); flex: none; }
+.mini28 { width: 28px; height: 28px; border-radius: calc(var(--m80-radius-tile) * 0.28); flex: none; }
+.art { display: block; background-color: currentColor; mask-size: contain; mask-repeat: no-repeat; mask-position: center; -webkit-mask-size: contain; -webkit-mask-repeat: no-repeat; -webkit-mask-position: center; }
+.img { display: block; object-fit: cover; border-radius: 2px; }
+.fillImg { position: absolute; inset: 0; display: block; object-fit: cover; }
+.block { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.label {
+  display: block;
+  height: 20px;
+  line-height: 20px;
+  text-align: center;
+  color: var(--label);
+  font-family: var(--m80-type-mono-s-family);
+  font-weight: var(--m80-type-mono-s-weight);
+  font-size: var(--m80-type-mono-s-size);
+  letter-spacing: var(--m80-type-mono-s-tracking);
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

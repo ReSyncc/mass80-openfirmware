@@ -1,0 +1,41 @@
+{
+ "args": null,
+ "result": {
+  "state": "running",
+  "since_ms": 1794528615400,
+  "managed": "login_item",
+  "service": {
+   "version": "0.1.0",
+   "api_major": 1,
+   "pid": 51515,
+   "exe": "/Applications/MASS80 Manager.app/Contents/MacOS/m80d",
+   "started_by": "login_item",
+   "log_path": "/Users/me/Library/Logs/m80d.log",
+   "uptime_ms": 2507
+  },
+  "app": {
+   "version": "0.2.0",
+   "api_major": 1,
+   "m80d": "/Applications/MASS80 Manager.app/Contents/MacOS/m80d",
+   "m80d_version": "0.2.0",
+   "platform": "macos"
+  },
+  "update": true,
+  "reason": null,
+  "incident": null,
+  "restarts": {
+   "recent": 0,
+   "limit": 3,
+   "window_s": 60,
+   "gave_up": false
+  },
+  "notice": null,
+  "stopping": false,
+  "actions": [
+   "restart",
+   "stop",
+   "open_logs",
+   "copy_details"
+  ]
+ }
+}

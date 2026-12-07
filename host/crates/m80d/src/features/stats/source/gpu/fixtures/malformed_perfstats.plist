@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Hand-written: a PerformanceStatistics dictionary with every value type a driver could put
+     there instead of a number. Only the numbers survive conversion; the rest must be skipped. -->
+<plist version="1.0">
+<dict>
+	<key>Device Utilization %</key>
+	<string>47</string>
+	<key>GPU Activity(%)</key>
+	<real>-5.5</real>
+	<key>Temperature(C)</key>
+	<integer>255</integer>
+	<key>vramUsedBytes</key>
+	<integer>-1</integer>
+	<key>vramFreeBytes</key>
+	<integer>18446744073709551615</integer>
+	<key>In use system memory</key>
+	<dict>
+		<key>nested</key>
+		<integer>1</integer>
+	</dict>
+	<key>Alloc system memory</key>
+	<array>
+		<integer>1</integer>
+	</array>
+	<key>recoveryCount</key>
+	<true/>
+	<key>lastRecoveryTime</key>
+	<date>2026-11-12T20:00:00Z</date>
+	<key>TiledSceneBytes</key>
+	<data>AAEC</data>
+	<key>Fan Speed(%)</key>
+	<real>12.5</real>
+</dict>
+</plist>

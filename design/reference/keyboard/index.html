@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MASS80 keyboard reference</title>
+<!-- Fonts: the vendored files in design/assets/fonts/, declared with @font-face in kb.css. No network needed. -->
+<!-- Generated tokens (do not edit): every --m80-* variable the screens use. -->
+<link rel="stylesheet" href="../../../host/ui/src/styles/tokens.css">
+<link rel="stylesheet" href="kb.css">
+<link rel="stylesheet" href="board.css">
+<style>
+  html, body { margin: 0; padding: 0; }
+  .usage { font: 14px/20px system-ui, sans-serif; color: #c9cdd5; background: #0c0d10; padding: 16px; }
+  .usage code { color: #fff; }
+</style>
+</head>
+<body>
+<!-- Icons: the vendored Lucide subset (generated from design/assets/icons/map.json). -->
+<script src="../../assets/icons/lucide-icons.js"></script>
+<script src="screens.js"></script>
+<script>
+/*
+ * index.html?screen=<id>&theme=<id>   one 480 x 480 screen at the top left, no margin, page background = screen
+ * index.html?board=<name>&theme=<id>  a review board: four (or six) screens with captions
+ * index.html?manifest=1               the screen, board and theme lists as JSON (read by render.py)
+ */
+(function () {
+  const q = new URLSearchParams(location.search);
+  const theme = THEMES[q.get('theme')] ? q.get('theme') : 'graphite';
+  const root = document.documentElement;
+  try {
+    if (q.has('manifest')) {
+      // Board heights (CSS px) let render.py crop each board to its content exactly.
+      const m = MANIFEST(), box = document.createElement('div');
+      box.style.cssText = 'position:absolute;left:-20000px;top:0';
+      document.body.appendChild(box);
+      m.boardHeights = {};
+      for (const b of Object.keys(BOARDS)) { box.innerHTML = renderBoard(b, 'graphite'); m.boardHeights[b] = box.firstElementChild.offsetHeight; }
+      document.body.innerHTML = '<pre id="manifest"></pre>';
+      document.getElementById('manifest').textContent = JSON.stringify(m);
+      return;
+    }
+    if (q.has('board')) {
+      root.className = 'board-page';
+      document.body.className = 'board-page';
+      document.body.innerHTML = renderBoard(q.get('board'), theme);
+      return;
+    }
+    const id = q.get('screen') || 'home-idle';
+    document.body.innerHTML = renderScreen(id, theme);
+    const kb = document.body.firstElementChild;
+    // The root element carries the same switches as the screen.
+    for (const a of ['data-theme', 'data-tile', 'data-radius', 'data-bar', 'data-typeface']) root.setAttribute(a, kb.getAttribute(a));
+    const bg = getComputedStyle(kb).backgroundColor;
+    root.style.background = bg;
+    document.body.style.background = bg;
+  } catch (e) {
+    document.body.innerHTML = '<div class="usage"><p>' + String(e.message).replace(/</g, '&lt;') + '</p><p>Screens: <code>' +
+      Object.keys(SCREENS).join('</code> <code>') + '</code></p><p>Boards: <code>' + Object.keys(BOARDS).join('</code> <code>') +
+      '</code></p><p>Themes: <code>' + THEME_ORDER.join('</code> <code>') + '</code></p></div>';
+  }
+})();
+</script>
+</body>
+</html>

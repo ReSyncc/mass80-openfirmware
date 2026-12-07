@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "fw",
+  "description": "Firmware update from the app (docs/contracts/fw-update/README.md \"Who may start an update\"): the fw_* commands, for the main window only, local content only.",
+  "windows": ["main"],
+  "permissions": ["allow-fw-commands"]
+}

@@ -1,0 +1,44 @@
+{
+  "format": 1,
+  "id": "midnight",
+  "name": "Midnight",
+  "scheme": "dark",
+  "switches": {
+    "tile-style": "tinted",
+    "radius": "soft",
+    "bar-style": "segmented",
+    "typeface": "geist"
+  },
+  "neutrals": {
+    "bg": "#050812",
+    "bg-app": "#080c18",
+    "bg-side": "#0a0f1e",
+    "surface": "#0f1628",
+    "surface-2": "#172038",
+    "raise": "#26335a",
+    "line": "#232e4d",
+    "track": "#1c2742",
+    "text": "#eef2ff",
+    "text-2": "#c3cbe6",
+    "muted": "#8693b8",
+    "off": "#5e6b91"
+  },
+  "accent": "#5ab4ff",
+  "on-accent": "#04101f",
+  "status": {
+    "ok": "#3ddc84",
+    "warn": "#ffb02e",
+    "error": "#ff5f57"
+  },
+  "hues": {
+    "red": "#ff5f57",
+    "orange": "#ff9a3c",
+    "yellow": "#ffd23f",
+    "green": "#4cd97b",
+    "teal": "#36d6c3",
+    "blue": "#58a6ff",
+    "purple": "#b08cff",
+    "pink": "#ff76b4"
+  },
+  "default-wallpaper": "orbit"
+}

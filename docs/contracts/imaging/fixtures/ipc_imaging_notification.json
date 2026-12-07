@@ -1,0 +1,58 @@
+{
+  "scope": "global",
+  "slot": "global",
+  "wallpapers": [
+    {
+      "id": "c3530fdc473fe032",
+      "name": "Lake at dusk",
+      "starter": false,
+      "sha256": "c3530fdc473fe0327cd5224d8c9c9fd75d106067f81e572be573174033fcc834"
+    },
+    {
+      "id": "contour",
+      "name": "Contour",
+      "starter": true,
+      "sha256": "73e426d36eefafebb1b533c933172ce8a26e8b43c8686446db144d4a90ac4c39"
+    }
+  ],
+  "rotate_s": 600,
+  "default": false,
+  "starters": [
+    {
+      "id": "contour",
+      "name": "Contour",
+      "starter": true,
+      "sha256": "73e426d36eefafebb1b533c933172ce8a26e8b43c8686446db144d4a90ac4c39"
+    },
+    {
+      "id": "phase",
+      "name": "Phase",
+      "starter": true,
+      "sha256": "dc1360b0f8f98e5e6370528d6267215385d5c070b8b458de10f6978aa8640727"
+    },
+    {
+      "id": "orbit",
+      "name": "Orbit",
+      "starter": true,
+      "sha256": "9e552728e5e37188c1af6dd9584f394c0ac76ddd13a991d94c0f303ab9e69552"
+    },
+    {
+      "id": "tide",
+      "name": "Tide",
+      "starter": true,
+      "sha256": "61cdac4a8d5281deb28f25fdfe9d4c339a755219c183a298e71a54c38a8faf51"
+    },
+    {
+      "id": "fold",
+      "name": "Fold",
+      "starter": true,
+      "sha256": "80097ee890409cbd31c20f65f7a6a82121c308418e04534af2d1cba7a6b17a47"
+    },
+    {
+      "id": "lanes",
+      "name": "Lanes",
+      "starter": true,
+      "sha256": "97a980febd50f0cfda03e295bd0a26f2b28ccd660ae59f6cc662062f6624fa3f"
+    }
+  ]
+}

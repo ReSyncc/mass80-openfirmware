@@ -1,0 +1,545 @@
+{
+ "app_start_running": [
+  {
+   "t_s": 0,
+   "event": "boot",
+   "state": "checking",
+   "recent": 0,
+   "gave_up": false
+  },
+  {
+   "t_s": 0.2,
+   "event": "connected_ok",
+   "state": "running",
+   "recent": 0,
+   "gave_up": false
+  }
+ ],
+ "app_start_autostart": [
+  {
+   "t_s": 0,
+   "event": "boot",
+   "state": "checking",
+   "recent": 0,
+   "gave_up": false
+  },
+  {
+   "t_s": 1,
+   "event": "connect_failed",
+   "state": "starting",
+   "recent": 0,
+   "gave_up": false
+  },
+  {
+   "t_s": 1.6,
+   "event": "connected_ok",
+   "state": "running",
+   "recent": 0,
+   "gave_up": false
+  }
+ ],
+ "app_start_config_invalid": [
+  {
+   "t_s": 0,
+   "event": "boot",
+   "state": "checking",
+   "recent": 0,
+   "gave_up": false
+  },
+  {
+   "t_s": 1,
+   "event": "connect_failed",
+   "state": "starting",
+   "recent": 0,
+   "gave_up": false
+  },
+  {
+   "t_s": 1.2,
+   "event": "start_failed",
+   "state": "failed_to_start",
+   "recent": 1,
+   "gave_up": false
+  },
+  {
+   "t_s": 11.2,
+   "event": "ended_again",
+   "state": "failed_to_start",
+   "recent": 2,
+   "gave_up": false
+  },
+  {
+   "t_s": 21.2,
+   "event": "ended_again_limit",
+   "state": "failed_to_start",
+   "recent": 3,
+   "gave_up": true
+  },
+  {
+   "t_s": 40,
+   "event": "start_requested",
+   "state": "starting",
+   "recent": 0,
+   "gave_up": false
+  },
+  {
+   "t_s": 40.5,
+   "event": "connected_ok",
+   "state": "running",
+   "recent": 0,
+   "gave_up": false
+  }
+ ],
+ "crash_and_recover": [
+  {
+   "t_s": 0,
+   "event": "boot",
+   "state": "checking",
+   "recent": 0,
+   "gave_up": false
+  },
+  {
+   "t_s": 0.2,
+   "event": "connected_ok",
+   "state": "running",
+   "recent": 0,
+   "gave_up": false
+  },
+  {
+   "t_s": 60,
+   "event": "lost_own",
+   "state": "restarting",
+   "recent": 1,
+   "gave_up": false
+  },
+  {
+   "t_s": 61,
+   "event": "connected_ok",
+   "state": "running",
+   "recent": 1,
+   "gave_up": false
+  }
+ ],
+ "crash_loop": [
+  {
+   "t_s": 0,
+   "event": "boot",
+   "state": "checking",
+   "recent": 0,
+   "gave_up": false
+  },
+  {
+   "t_s": 0.2,
+   "event": "connected_ok",
+   "state": "running",
+   "recent": 0,
+   "gave_up": false
+  },
+  {
+   "t_s": 10,
+   "event": "lost_own",
+   "state": "restarting",
+   "recent": 1,
+   "gave_up": false
+  },
+  {
+   "t_s": 11,
+   "event": "connected_ok",
+   "state": "running",
+   "recent": 1,
+   "gave_up": false
+  },
+  {
+   "t_s": 30,
+   "event": "lost_own",
+   "state": "restarting",
+   "recent": 2,
+   "gave_up": false
+  },
+  {
+   "t_s": 31,
+   "event": "connected_ok",
+   "state": "running",
+   "recent": 2,
+   "gave_up": false
+  },
+  {
+   "t_s": 50,
+   "event": "lost_own_limit",
+   "state": "crashed",
+   "recent": 3,
+   "gave_up": true
+  },
+  {
+   "t_s": 120,
+   "event": "start_requested",
+   "state": "starting",
+   "recent": 0,
+   "gave_up": false
+  },
+  {
+   "t_s": 121,
+   "event": "connected_ok",
+   "state": "running",
+   "recent": 0,
+   "gave_up": false
+  }
+ ],
+ "crashes_far_apart": [
+  {
+   "t_s": 0,
+   "event": "boot",
+   "state": "checking",
+   "recent": 0,
+   "gave_up": false
+  },
+  {
+   "t_s": 0.2,
+   "event": "connected_ok",
+   "state": "running",
+   "recent": 0,
+   "gave_up": false
+  },
+  {
+   "t_s": 10,
+   "event": "lost_own",
+   "state": "restarting",
+   "recent": 1,
+   "gave_up": false
+  },
+  {
+   "t_s": 11,
+   "event": "connected_ok",
+   "state": "running",
+   "recent": 1,
+   "gave_up": false
+  },
+  {
+   "t_s": 50,
+   "event": "lost_own",
+   "state": "restarting",
+   "recent": 2,
+   "gave_up": false
+  },
+  {
+   "t_s": 51,
+   "event": "connected_ok",
+   "state": "running",
+   "recent": 2,
+   "gave_up": false
+  },
+  {
+   "t_s": 80,
+   "event": "lost_own",
+   "state": "restarting",
+   "recent": 2,
+   "gave_up": false
+  },
+  {
+   "t_s": 81,
+   "event": "connected_ok",
+   "state": "running",
+   "recent": 2,
+   "gave_up": false
+  }
+ ],
+ "stop_then_start": [
+  {
+   "t_s": 0,
+   "event": "boot",
+   "state": "checking",
+   "recent": 0,
+   "gave_up": false
+  },
+  {
+   "t_s": 0.2,
+   "event": "connected_ok",
+   "state": "running",
+   "recent": 0,
+   "gave_up": false
+  },
+  {
+   "t_s": 30,
+   "event": "stop_done",
+   "state": "stopped",
+   "recent": 0,
+   "gave_up": false
+  },
+  {
+   "t_s": 60,
+   "event": "start_requested",
+   "state": "starting",
+   "recent": 0,
+   "gave_up": false
+  },
+  {
+   "t_s": 61,
+   "event": "connected_ok",
+   "state": "running",
+   "recent": 0,
+   "gave_up": false
+  }
+ ],
+ "elsewhere_stopped_by_its_owner": [
+  {
+   "t_s": 0,
+   "event": "boot",
+   "state": "checking",
+   "recent": 0,
+   "gave_up": false
+  },
+  {
+   "t_s": 0.2,
+   "event": "connected_ok",
+   "state": "running",
+   "recent": 0,
+   "gave_up": false
+  },
+  {
+   "t_s": 30,
+   "event": "lost_stopped",
+   "state": "stopped",
+   "recent": 0,
+   "gave_up": false
+  }
+ ],
+ "elsewhere_crashed": [
+  {
+   "t_s": 0,
+   "event": "boot",
+   "state": "checking",
+   "recent": 0,
+   "gave_up": false
+  },
+  {
+   "t_s": 0.2,
+   "event": "connected_ok",
+   "state": "running",
+   "recent": 0,
+   "gave_up": false
+  },
+  {
+   "t_s": 30,
+   "event": "lost_elsewhere",
+   "state": "crashed",
+   "recent": 0,
+   "gave_up": false
+  }
+ ],
+ "wrong_version_own_restart": [
+  {
+   "t_s": 0,
+   "event": "boot",
+   "state": "checking",
+   "recent": 0,
+   "gave_up": false
+  },
+  {
+   "t_s": 0.2,
+   "event": "connected_other_api",
+   "state": "wrong_version",
+   "recent": 0,
+   "gave_up": false
+  },
+  {
+   "t_s": 5,
+   "event": "restart_requested",
+   "state": "restarting",
+   "recent": 0,
+   "gave_up": false
+  },
+  {
+   "t_s": 7,
+   "event": "connected_ok",
+   "state": "running",
+   "recent": 0,
+   "gave_up": false
+  }
+ ],
+ "wrong_version_elsewhere_goes_away": [
+  {
+   "t_s": 0,
+   "event": "boot",
+   "state": "checking",
+   "recent": 0,
+   "gave_up": false
+  },
+  {
+   "t_s": 0.2,
+   "event": "connected_other_api",
+   "state": "wrong_version",
+   "recent": 0,
+   "gave_up": false
+  },
+  {
+   "t_s": 40,
+   "event": "lost_any",
+   "state": "checking",
+   "recent": 0,
+   "gave_up": false
+  },
+  {
+   "t_s": 41,
+   "event": "connect_failed",
+   "state": "starting",
+   "recent": 0,
+   "gave_up": false
+  },
+  {
+   "t_s": 42,
+   "event": "connected_ok",
+   "state": "running",
+   "recent": 0,
+   "gave_up": false
+  }
+ ],
+ "not_responding_recovers": [
+  {
+   "t_s": 0,
+   "event": "boot",
+   "state": "checking",
+   "recent": 0,
+   "gave_up": false
+  },
+  {
+   "t_s": 0.2,
+   "event": "connected_ok",
+   "state": "running",
+   "recent": 0,
+   "gave_up": false
+  },
+  {
+   "t_s": 30,
+   "event": "probe_missed_twice",
+   "state": "not_responding",
+   "recent": 0,
+   "gave_up": false
+  },
+  {
+   "t_s": 35,
+   "event": "probe_ok",
+   "state": "running",
+   "recent": 0,
+   "gave_up": false
+  }
+ ],
+ "not_responding_restart": [
+  {
+   "t_s": 0,
+   "event": "boot",
+   "state": "checking",
+   "recent": 0,
+   "gave_up": false
+  },
+  {
+   "t_s": 0.2,
+   "event": "connected_ok",
+   "state": "running",
+   "recent": 0,
+   "gave_up": false
+  },
+  {
+   "t_s": 30,
+   "event": "probe_missed_twice",
+   "state": "not_responding",
+   "recent": 0,
+   "gave_up": false
+  },
+  {
+   "t_s": 40,
+   "event": "restart_requested",
+   "state": "restarting",
+   "recent": 0,
+   "gave_up": false
+  },
+  {
+   "t_s": 43,
+   "event": "connected_ok",
+   "state": "running",
+   "recent": 0,
+   "gave_up": false
+  }
+ ],
+ "restart_resets_the_count": [
+  {
+   "t_s": 0,
+   "event": "boot",
+   "state": "checking",
+   "recent": 0,
+   "gave_up": false
+  },
+  {
+   "t_s": 0.2,
+   "event": "connected_ok",
+   "state": "running",
+   "recent": 0,
+   "gave_up": false
+  },
+  {
+   "t_s": 10,
+   "event": "lost_own",
+   "state": "restarting",
+   "recent": 1,
+   "gave_up": false
+  },
+  {
+   "t_s": 11,
+   "event": "connected_ok",
+   "state": "running",
+   "recent": 1,
+   "gave_up": false
+  },
+  {
+   "t_s": 20,
+   "event": "restart_requested",
+   "state": "restarting",
+   "recent": 0,
+   "gave_up": false
+  },
+  {
+   "t_s": 21,
+   "event": "connected_ok",
+   "state": "running",
+   "recent": 0,
+   "gave_up": false
+  }
+ ],
+ "no_m80d": [
+  {
+   "t_s": 0,
+   "event": "boot",
+   "state": "checking",
+   "recent": 0,
+   "gave_up": false
+  },
+  {
+   "t_s": 1,
+   "event": "no_m80d",
+   "state": "failed_to_start",
+   "recent": 0,
+   "gave_up": false
+  }
+ ],
+ "no_answer": [
+  {
+   "t_s": 0,
+   "event": "boot",
+   "state": "checking",
+   "recent": 0,
+   "gave_up": false
+  },
+  {
+   "t_s": 1,
+   "event": "connect_failed",
+   "state": "starting",
+   "recent": 0,
+   "gave_up": false
+  },
+  {
+   "t_s": 11,
+   "event": "confirm_timeout",
+   "state": "failed_to_start",
+   "recent": 1,
+   "gave_up": false
+  }
+ ]
+}

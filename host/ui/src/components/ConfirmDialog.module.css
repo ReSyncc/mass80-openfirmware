@@ -1,0 +1,26 @@
+/* design/components/desktop/dialog.md: scrim over the whole window, 420 px box, padding 24, one float shadow. */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  background: var(--m80-desktop-scrim);
+  display: grid;
+  place-items: center;
+  z-index: 50;
+  animation: enter var(--m80-motion-desktop-panel) var(--m80-motion-desktop-ease-enter);
+}
+.dialog {
+  width: min(420px, calc(100vw - 32px));
+  max-height: calc(100vh - 96px);
+  overflow-y: auto;
+  background: var(--m80-surface);
+  color: var(--m80-text);
+  border: 1px solid var(--m80-line);
+  border-radius: var(--m80-radius-desktop-panel);
+  padding: var(--m80-space-6);
+  box-shadow: var(--m80-shadow-desktop-float);
+}
+.dialog h2 { margin: 0; }
+.body { margin: var(--m80-space-3) 0 var(--m80-space-6); color: var(--m80-text-2); }
+.body p:last-child { margin-bottom: 0; }
+.actions { display: flex; justify-content: flex-end; gap: var(--m80-space-3); }
+@keyframes enter { from { opacity: 0; } to { opacity: 1; } }

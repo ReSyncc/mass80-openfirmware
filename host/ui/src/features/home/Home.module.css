@@ -1,0 +1,57 @@
+/* The Home screen panel (design/screens/desktop/appearance.md "Inside the Home screen panel", components/desktop/panel.md,
+   field.md "select", list-and-table.md "Setting row"). Tokens only: no colour literal belongs in this folder. */
+.fixed {
+  display: inline-flex; align-items: center; gap: var(--m80-space-2);
+  box-sizing: border-box; min-height: var(--m80-size-desktop-control);
+  padding: 0 var(--m80-space-3);
+  border: 1px solid var(--m80-line); border-radius: var(--m80-radius-desktop-control);
+  background: transparent; color: var(--m80-text);
+  font-size: var(--m80-type-desktop-body-size); line-height: var(--m80-type-desktop-body-line);
+  font-weight: var(--m80-weight-medium); white-space: nowrap; max-width: 240px;
+}
+.fixed span { overflow: hidden; text-overflow: ellipsis; }
+.fixed:focus-visible, .keyboardPill:focus-visible { outline: var(--m80-size-desktop-focus-ring) solid var(--m80-accent); outline-offset: var(--m80-size-desktop-focus-gap); }
+
+.loading { margin: 0; color: var(--m80-muted); }
+.retry { display: grid; gap: var(--m80-space-2); justify-items: start; }
+.retry p { margin: 0; color: var(--m80-error); }
+
+/* "This keyboard": a plain status pill (no dot) before the segmented control. */
+.keyboardPill { flex: none; }
+
+/* Stats strips: a hairline, 12 of padding, the label, the rows, the Add strip row. */
+.strips { border-top: 1px solid var(--m80-line); padding-top: var(--m80-space-3); }
+.stripsLabel { display: block; margin-bottom: var(--m80-space-3); color: var(--m80-text); font-weight: var(--m80-weight-medium); }
+/* One grid, so the three columns line up across rows: each as wide as its widest value; when they do not fit beside the
+   buttons they share the width equally and a name is cut with an ellipsis. */
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, max-content)) 1fr auto; column-gap: var(--m80-space-2); row-gap: var(--m80-space-2); }
+.stripRow { display: contents; }
+.fill { min-width: 0; }
+.stripButtons { display: inline-flex; gap: var(--m80-space-1); }
+.stripButtons :global(.btn) { width: 28px; padding: 0; }
+
+.selectWrap { position: relative; display: block; min-width: 0; }
+.select {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--m80-space-2);
+  box-sizing: border-box; width: 100%; min-width: 0; min-height: var(--m80-size-desktop-control);
+  padding: 0 var(--m80-space-3);
+  background: var(--m80-surface-2); color: var(--m80-text);
+  border: 1px solid var(--m80-line); border-radius: var(--m80-radius-desktop-control);
+  font: inherit; cursor: pointer; text-align: left; white-space: nowrap;
+}
+.select:hover:not(:disabled) { border-color: var(--m80-text-2); }
+.select[aria-expanded="true"] { border-color: var(--m80-text-2); }
+.select:active:not(:disabled) { background: var(--m80-raise); }
+.select:focus-visible { outline: var(--m80-size-desktop-focus-ring) solid var(--m80-accent); outline-offset: var(--m80-size-desktop-focus-gap); }
+.selectError, .selectError:hover:not(:disabled) { border-color: var(--m80-error); }
+.selectValue { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.chev { color: var(--m80-muted); display: inline-flex; flex: none; }
+.menuSelect { top: calc(100% + var(--m80-space-1)); left: 0; width: max-content; min-width: max(100%, 160px); white-space: nowrap; }
+.keyLabel { color: var(--m80-muted); font-family: var(--m80-font-mono); font-size: var(--m80-type-desktop-caption-size); }
+
+.addRow { display: flex; align-items: center; gap: var(--m80-space-3); margin-top: var(--m80-space-3); }
+.grid + .addRow { margin-top: var(--m80-space-3); }
+.add { gap: var(--m80-space-2); }
+/* Refused (at three strips): keeps its tab stop and says why in a tooltip, so it is aria-disabled, not disabled. */
+.add[aria-disabled="true"], .add[aria-disabled="true"]:hover { background: var(--m80-surface); border-color: var(--m80-line); color: var(--m80-off); cursor: default; }
+.note { color: var(--m80-muted); font-size: var(--m80-type-desktop-caption-size); line-height: var(--m80-type-desktop-caption-line); }

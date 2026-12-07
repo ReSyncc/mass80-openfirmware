@@ -1,0 +1,452 @@
+{
+  "cases": [
+    {
+      "name": "the knob turns the volume up",
+      "previous": {
+        "on": true,
+        "hud": true,
+        "name": "MacBook Pro Speakers",
+        "vol": 50,
+        "muted": false,
+        "mic": true,
+        "mic_muted": false,
+        "mic_use": false
+      },
+      "state": {
+        "on": true,
+        "hud": true,
+        "name": "MacBook Pro Speakers",
+        "vol": 56,
+        "muted": false,
+        "mic": true,
+        "mic_muted": false,
+        "mic_use": false
+      },
+      "context": {
+        "panel_open": false,
+        "display": "on",
+        "pager_started": true
+      },
+      "level_bar": {
+        "glyph": "volu",
+        "bar": {
+          "level": 56,
+          "lit": "accent"
+        },
+        "value": "56%",
+        "hold_ms": 2000
+      }
+    },
+    {
+      "name": "the computer mutes",
+      "previous": {
+        "on": true,
+        "hud": true,
+        "name": "MacBook Pro Speakers",
+        "vol": 50,
+        "muted": false,
+        "mic": true,
+        "mic_muted": false,
+        "mic_use": false
+      },
+      "state": {
+        "on": true,
+        "hud": true,
+        "name": "MacBook Pro Speakers",
+        "vol": 50,
+        "muted": true,
+        "mic": true,
+        "mic_muted": false,
+        "mic_use": false
+      },
+      "context": {
+        "panel_open": false,
+        "display": "on",
+        "pager_started": true
+      },
+      "level_bar": {
+        "glyph": "volx",
+        "bar": {
+          "level": 50,
+          "lit": "off"
+        },
+        "value": "MUTED",
+        "hold_ms": 2000
+      }
+    },
+    {
+      "name": "the panel is open: the panel shows it instead",
+      "previous": {
+        "on": true,
+        "hud": true,
+        "name": "MacBook Pro Speakers",
+        "vol": 50,
+        "muted": false,
+        "mic": true,
+        "mic_muted": false,
+        "mic_use": false
+      },
+      "state": {
+        "on": true,
+        "hud": true,
+        "name": "MacBook Pro Speakers",
+        "vol": 56,
+        "muted": false,
+        "mic": true,
+        "mic_muted": false,
+        "mic_use": false
+      },
+      "context": {
+        "panel_open": true,
+        "display": "on",
+        "pager_started": true
+      },
+      "level_bar": null
+    },
+    {
+      "name": "display dimmed: shown, it does not wake anything",
+      "previous": {
+        "on": true,
+        "hud": true,
+        "name": "MacBook Pro Speakers",
+        "vol": 50,
+        "muted": false,
+        "mic": true,
+        "mic_muted": false,
+        "mic_use": false
+      },
+      "state": {
+        "on": true,
+        "hud": true,
+        "name": "MacBook Pro Speakers",
+        "vol": 56,
+        "muted": false,
+        "mic": true,
+        "mic_muted": false,
+        "mic_use": false
+      },
+      "context": {
+        "panel_open": false,
+        "display": "dim",
+        "pager_started": true
+      },
+      "level_bar": {
+        "glyph": "volu",
+        "bar": {
+          "level": 56,
+          "lit": "accent"
+        },
+        "value": "56%",
+        "hold_ms": 2000
+      }
+    },
+    {
+      "name": "display off: not shown",
+      "previous": {
+        "on": true,
+        "hud": true,
+        "name": "MacBook Pro Speakers",
+        "vol": 50,
+        "muted": false,
+        "mic": true,
+        "mic_muted": false,
+        "mic_use": false
+      },
+      "state": {
+        "on": true,
+        "hud": true,
+        "name": "MacBook Pro Speakers",
+        "vol": 56,
+        "muted": false,
+        "mic": true,
+        "mic_muted": false,
+        "mic_use": false
+      },
+      "context": {
+        "panel_open": false,
+        "display": "off",
+        "pager_started": true
+      },
+      "level_bar": null
+    },
+    {
+      "name": "ambient clock: not shown",
+      "previous": {
+        "on": true,
+        "hud": true,
+        "name": "MacBook Pro Speakers",
+        "vol": 50,
+        "muted": false,
+        "mic": true,
+        "mic_muted": false,
+        "mic_use": false
+      },
+      "state": {
+        "on": true,
+        "hud": true,
+        "name": "MacBook Pro Speakers",
+        "vol": 56,
+        "muted": false,
+        "mic": true,
+        "mic_muted": false,
+        "mic_use": false
+      },
+      "context": {
+        "panel_open": false,
+        "display": "ambient",
+        "pager_started": true
+      },
+      "level_bar": null
+    },
+    {
+      "name": "start-up screen still up: not shown",
+      "previous": {
+        "on": true,
+        "hud": true,
+        "name": "MacBook Pro Speakers",
+        "vol": 50,
+        "muted": false,
+        "mic": true,
+        "mic_muted": false,
+        "mic_use": false
+      },
+      "state": {
+        "on": true,
+        "hud": true,
+        "name": "MacBook Pro Speakers",
+        "vol": 56,
+        "muted": false,
+        "mic": true,
+        "mic_muted": false,
+        "mic_use": false
+      },
+      "context": {
+        "panel_open": false,
+        "display": "on",
+        "pager_started": false
+      },
+      "level_bar": null
+    },
+    {
+      "name": "level bar off for this computer",
+      "previous": {
+        "on": true,
+        "name": "MacBook Pro Speakers",
+        "vol": 50,
+        "muted": false,
+        "mic": true,
+        "mic_muted": false,
+        "mic_use": false
+      },
+      "state": {
+        "on": true,
+        "name": "MacBook Pro Speakers",
+        "vol": 56,
+        "muted": false,
+        "mic": true,
+        "mic_muted": false,
+        "mic_use": false
+      },
+      "context": {
+        "panel_open": false,
+        "display": "on",
+        "pager_started": true
+      },
+      "level_bar": null
+    },
+    {
+      "name": "the first STATE of a session never shows it",
+      "previous": null,
+      "state": {
+        "on": true,
+        "hud": true,
+        "name": "MacBook Pro Speakers",
+        "vol": 50,
+        "muted": false,
+        "mic": true,
+        "mic_muted": false,
+        "mic_use": false
+      },
+      "context": {
+        "panel_open": false,
+        "display": "on",
+        "pager_started": true
+      },
+      "level_bar": null
+    },
+    {
+      "name": "only the microphone changed",
+      "previous": {
+        "on": true,
+        "hud": true,
+        "name": "MacBook Pro Speakers",
+        "vol": 50,
+        "muted": false,
+        "mic": true,
+        "mic_muted": false,
+        "mic_use": false
+      },
+      "state": {
+        "on": true,
+        "hud": true,
+        "name": "MacBook Pro Speakers",
+        "vol": 50,
+        "muted": false,
+        "mic": true,
+        "mic_muted": false,
+        "mic_use": true
+      },
+      "context": {
+        "panel_open": false,
+        "display": "on",
+        "pager_started": true
+      },
+      "level_bar": null
+    },
+    {
+      "name": "only the name changed (another output at the same level)",
+      "previous": {
+        "on": true,
+        "hud": true,
+        "name": "MacBook Pro Speakers",
+        "vol": 50,
+        "muted": false,
+        "mic": true,
+        "mic_muted": false,
+        "mic_use": false
+      },
+      "state": {
+        "on": true,
+        "hud": true,
+        "name": "External Headphones",
+        "vol": 50,
+        "muted": false,
+        "mic": true,
+        "mic_muted": false,
+        "mic_use": false
+      },
+      "context": {
+        "panel_open": false,
+        "display": "on",
+        "pager_started": true
+      },
+      "level_bar": null
+    },
+    {
+      "name": "no volume control: a mute change shows \"MUTED\"",
+      "previous": {
+        "on": true,
+        "hud": true,
+        "name": "LG HDR 4K",
+        "mic": true,
+        "mic_muted": false,
+        "mic_use": false,
+        "muted": false
+      },
+      "state": {
+        "on": true,
+        "hud": true,
+        "name": "LG HDR 4K",
+        "mic": true,
+        "mic_muted": false,
+        "mic_use": false,
+        "muted": true
+      },
+      "context": {
+        "panel_open": false,
+        "display": "on",
+        "pager_started": true
+      },
+      "level_bar": {
+        "glyph": "volx",
+        "bar": null,
+        "value": "MUTED",
+        "hold_ms": 2000
+      }
+    },
+    {
+      "name": "another output with another level shows it",
+      "previous": {
+        "on": true,
+        "hud": true,
+        "name": "MacBook Pro Speakers",
+        "vol": 50,
+        "muted": false,
+        "mic": true,
+        "mic_muted": false,
+        "mic_use": false
+      },
+      "state": {
+        "on": true,
+        "hud": true,
+        "name": "External Headphones",
+        "vol": 30,
+        "muted": false,
+        "mic": false
+      },
+      "context": {
+        "panel_open": false,
+        "display": "on",
+        "pager_started": true
+      },
+      "level_bar": {
+        "glyph": "volu",
+        "bar": {
+          "level": 30,
+          "lit": "accent"
+        },
+        "value": "30%",
+        "hold_ms": 2000
+      }
+    },
+    {
+      "name": "volume and mute controls gone (an HDMI output): no bar",
+      "previous": {
+        "on": true,
+        "hud": true,
+        "name": "MacBook Pro Speakers",
+        "vol": 50,
+        "muted": false,
+        "mic": true,
+        "mic_muted": false,
+        "mic_use": false
+      },
+      "state": {
+        "on": true,
+        "hud": true,
+        "name": "LG HDR 4K",
+        "mic": true,
+        "mic_muted": false,
+        "mic_use": false
+      },
+      "context": {
+        "panel_open": false,
+        "display": "on",
+        "pager_started": true
+      },
+      "level_bar": null
+    },
+    {
+      "name": "sound turned off: no bar",
+      "previous": {
+        "on": true,
+        "hud": true,
+        "name": "MacBook Pro Speakers",
+        "vol": 50,
+        "muted": false,
+        "mic": true,
+        "mic_muted": false,
+        "mic_use": false
+      },
+      "state": {
+        "on": false
+      },
+      "context": {
+        "panel_open": false,
+        "display": "on",
+        "pager_started": true
+      },
+      "level_bar": null
+    }
+  ]
+}

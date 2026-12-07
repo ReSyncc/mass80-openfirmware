@@ -1,0 +1,13 @@
+{
+ "method": "fw.dismiss",
+ "params": {
+  "job_id": 99
+ },
+ "error": {
+  "code": -32010,
+  "message": "There is no such update.",
+  "data": {
+   "kind": "no_job"
+  }
+ }
+}

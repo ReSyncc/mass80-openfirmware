@@ -1,0 +1,22 @@
+{
+ "note": "the part of the status result this contract adds; every other member as gaps1/fixtures/ipc_status.json",
+ "params": null,
+ "result": {
+  "link": {
+   "device": {
+    "status": {
+     "reset_reason": "sw",
+     "extra": {
+      "fw_ver": "0.3.0",
+      "clock": {
+       "state": "synced",
+       "set_ms": 1794500000000,
+       "skew_ms": -1250,
+       "span_s": 86400
+      }
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,35 @@
+{
+  "params": null,
+  "result": {
+    "enabled": true,
+    "capability": {
+      "level": "full",
+      "reason": null,
+      "message": null,
+      "source": "macos"
+    },
+    "form": "full",
+    "why": null,
+    "now": {
+      "app_id": "com.apple.Music",
+      "app": "Music",
+      "source": "MUSIC",
+      "title": "Weightless",
+      "artist": "Marconi Union",
+      "album": "Weightless",
+      "playing": true,
+      "duration_ms": 480000,
+      "position_ms": 61000,
+      "at_ms": 1794500000000,
+      "rate": 1.0,
+      "artwork": {
+        "cover": "6ed0b01113e12d70378743fc2717867da1e7e76171f284bc1c57b303b1581ff2",
+        "background": "bfd8a2c7df18090648abed0d320f2c595b5f2510a4805e2f416e3ff5591f42a5"
+      }
+    },
+    "device": {
+      "form": "full",
+      "track": 7
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+ "args": null,
+ "result": {
+  "state": "checking",
+  "since_ms": 1794528614000,
+  "managed": null,
+  "service": null,
+  "app": {
+   "version": "0.2.0",
+   "api_major": 1,
+   "m80d": "/Applications/MASS80 Manager.app/Contents/MacOS/m80d",
+   "m80d_version": "0.2.0",
+   "platform": "macos"
+  },
+  "update": false,
+  "reason": null,
+  "incident": null,
+  "restarts": {
+   "recent": 0,
+   "limit": 3,
+   "window_s": 60,
+   "gave_up": false
+  },
+  "notice": null,
+  "stopping": false,
+  "actions": []
+ }
+}

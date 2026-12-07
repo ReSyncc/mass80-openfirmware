@@ -1,0 +1,11 @@
+{
+ "argv": [
+  "stop",
+  "--json"
+ ],
+ "exit_code": 0,
+ "stdout_json": {
+  "how": "ipc",
+  "pid": 51515
+ }
+}

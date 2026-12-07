@@ -1,0 +1,6 @@
+{
+ "args": null,
+ "result": {
+  "text": "MASS80 Manager 0.2.0 (app protocol 1) on macos\nService state: crashed since 1794528754000\nReason: The service crashed.\nExit: signal 11 (SIGSEGV)\nApp's m80d: /Applications/MASS80 Manager.app/Contents/MacOS/m80d (0.2.0)\nLast seen service: /Applications/MASS80 Manager.app/Contents/MacOS/m80d 0.2.0, protocol 1, pid 52200, started by login_item\nStart at login: ok (/Users/me/Library/LaunchAgents/dev.m80.m80d.plist -> /Applications/MASS80 Manager.app/Contents/MacOS/m80d)\nConfig: /Users/me/Library/Application Support/dev.m80.m80d/config.toml (ok)\nLog: /Users/me/Library/Logs/m80d.log, last 3 lines:\n  2026-11-14T10:01:00.112Z  INFO m80d: m80d starting version=\"0.2.0\"\n  2026-11-14T10:01:00.420Z  INFO m80_link::supervisor: linked generation=1\n  2026-11-14T10:02:00.010Z ERROR m80d::features::lifecycle: panic: index out of bounds\n"
+ }
+}

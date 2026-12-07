@@ -1,0 +1,15 @@
+{
+  "chan": 9,
+  "kind": 0,
+  "method": 1,
+  "payload": {
+    "on": true,
+    "hud": true,
+    "name": "MacBook Pro Speakers",
+    "vol": 50,
+    "muted": true,
+    "mic": true,
+    "mic_muted": false,
+    "mic_use": true
+  }
+}

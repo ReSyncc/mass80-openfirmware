@@ -1,0 +1,12 @@
+{
+ "argv": [
+  "start",
+  "--json"
+ ],
+ "exit_code": 0,
+ "stdout_json": {
+  "how": "already_running",
+  "pid": 51515,
+  "repaired": false
+ }
+}

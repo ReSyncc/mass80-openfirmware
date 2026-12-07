@@ -1,0 +1,47 @@
+/* The firmware status in the Keyboard panel's head (design/screens/desktop/device.md "Firmware status"): a caption, at
+   most one small button, then "More"; 8 apart, vertically centred. Tokens only. */
+.group { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: var(--m80-space-2); min-width: 0; }
+.caption {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--m80-space-2);
+  font-size: var(--m80-type-desktop-caption-size);
+  line-height: var(--m80-type-desktop-caption-line);
+  color: var(--m80-text-2);
+}
+.caption.muted { color: var(--m80-muted); }
+.caption.text { color: var(--m80-text); }
+.caption .mono { font-family: var(--m80-font-mono); color: var(--m80-text); }
+.caption .ok { color: var(--m80-ok); }
+.caption .error { color: var(--m80-error); }
+.caption svg { flex: none; }
+
+.menuWrap { position: relative; display: inline-flex; }
+.menu {
+  position: absolute;
+  z-index: 40;
+  top: calc(100% + var(--m80-space-2));
+  right: 0;
+  min-width: 200px;
+  padding: var(--m80-space-1);
+  border-radius: var(--m80-radius-desktop-control);
+  background: var(--m80-surface-2);
+  box-shadow: inset 0 0 0 1px var(--m80-line), var(--m80-shadow-desktop-float);
+}
+.item {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 36px;
+  padding: 0 var(--m80-space-3);
+  border: 0;
+  border-radius: max(calc(var(--m80-radius-desktop-control) - 2px), 1px);
+  background: none;
+  color: var(--m80-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.itemTitle { font-weight: var(--m80-weight-medium); }
+.item:hover, .item:focus-visible { background: var(--m80-raise); }

@@ -1,0 +1,9 @@
+{
+ "chan": 0,
+ "kind": 3,
+ "method": 8,
+ "payload": {
+  "code": 1,
+  "msg": "unknown method"
+ }
+}

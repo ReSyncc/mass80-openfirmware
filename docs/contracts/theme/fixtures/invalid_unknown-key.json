@@ -1,0 +1,51 @@
+{
+  "source": {
+    "format": 1,
+    "id": "graphite",
+    "name": "Graphite",
+    "scheme": "dark",
+    "switches": {
+      "tile-style": "tinted",
+      "radius": "soft",
+      "bar-style": "segmented",
+      "typeface": "geist"
+    },
+    "neutrals": {
+      "bg": "#07080a",
+      "bg-app": "#0a0b0d",
+      "bg-side": "#101018",
+      "surface": "#131519",
+      "surface-2": "#1b1e24",
+      "raise": "#2c3039",
+      "line": "#2a2e37",
+      "track": "#262c32",
+      "text": "#f1f2f4",
+      "text-2": "#c9cdd5",
+      "muted": "#8c93a0",
+      "off": "#6c7380"
+    },
+    "accent": "#ffb02e",
+    "on-accent": "#161006",
+    "status": {
+      "ok": "#3ddc84",
+      "warn": "#ffb02e",
+      "error": "#ff5f57"
+    },
+    "hues": {
+      "red": "#ff5f57",
+      "orange": "#ff9a3c",
+      "yellow": "#ffd23f",
+      "green": "#4cd97b",
+      "teal": "#36d6c3",
+      "blue": "#58a6ff",
+      "purple": "#b08cff",
+      "pink": "#ff76b4"
+    },
+    "default-wallpaper": "contour",
+    "colour": "#ffffff"
+  },
+  "error": {
+    "key": "colour",
+    "message": "unknown key"
+  }
+}

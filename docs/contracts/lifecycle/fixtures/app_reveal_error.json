@@ -1,0 +1,9 @@
+{
+ "args": {
+  "what": "log"
+ },
+ "error": {
+  "kind": "internal",
+  "message": "the service writes no log file"
+ }
+}

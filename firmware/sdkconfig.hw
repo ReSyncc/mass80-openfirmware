@@ -1,0 +1,33 @@
+# Overlay for real hardware: host link over USB CDC-ACM instead of the emulator UART.
+#   idf.py -B build-hw -D SDKCONFIG=build-hw/sdkconfig -D "SDKCONFIG_DEFAULTS=sdkconfig.defaults;sdkconfig.hw" build
+# UNTESTED on hardware. Read README "Custom firmware" (flash dump first!) before flashing anything.
+CONFIG_M80_LINK_TRANSPORT_USB_CDC=y
+# Flash: 40 MHz, what the firmware running on the owner's unit uses (vendor 0.13.4: image header and SPI_MEM clock,
+# re/FINDINGS.md 10.2 (g), 10.3 row 12; the March build ran 80 MHz on the same flash). The emulator profile keeps the
+# default 80 MHz. (Never set CONFIG_BOOTLOADER_WDT_DISABLE_IN_USER_CODE: firmware/main/CMakeLists.txt refuses it.)
+CONFIG_ESPTOOLPY_FLASHFREQ_40M=y
+# USB_OTG11 on FSLS PHY 0 (GPIO24/25), as the stock firmware routes it -- inferred, unverified on hardware
+CONFIG_M80_BOARD_USB_PHY0=y
+# USB identity (VID/PID stay esp_tinyusb's 0x303A/0x4001): CONFIG_M80_LINK_USB_* defaults in components/m80link/Kconfig;
+# serial = "M80-" + factory MAC.
+# CDC FIFOs: frames are queued into the TX FIFO whole, so it holds two maximum-size frames (>= M80_MAX_WIRE + 1 is
+# enforced at compile time); unread RX data waits in the RX FIFO while the endpoint NAKs the host.
+CONFIG_TINYUSB_CDC_TX_BUFSIZE=8192
+CONFIG_TINYUSB_CDC_RX_BUFSIZE=2048
+
+# --- safe mode (docs/contracts/safemode, components/safemode) ------------------------------------------------------
+# Watchdogs: a hang becomes a reset the safe-mode boot counter sees. The task watchdog panics (the UI and link tasks
+# are subscribed by components/safemode; the idle tasks are watched by default), the interrupt watchdog is on, and
+# components/safemode arms and feeds the RTC watchdog (20 s, system reset) itself; panics print and reboot.
+CONFIG_ESP_TASK_WDT_EN=y
+CONFIG_ESP_TASK_WDT_INIT=y
+CONFIG_ESP_TASK_WDT_PANIC=y
+CONFIG_ESP_TASK_WDT_TIMEOUT_S=5
+CONFIG_ESP_INT_WDT=y
+CONFIG_ESP_INT_WDT_TIMEOUT_MS=300
+CONFIG_ESP_SYSTEM_PANIC_PRINT_REBOOT=y
+# USB-Serial-JTAG: the way back to the ROM downloader and safe mode's console. Keep the peripheral enabled (otherwise
+# ESP-IDF's startup turns its pad and clock off before app_main, esp_perip_clk_init()) and log to it as a secondary
+# console (after the normal start-up moves the connector to USB_OTG11 the output is dropped after one 50 ms stall).
+CONFIG_USJ_ENABLE_USB_SERIAL_JTAG=y
+CONFIG_ESP_CONSOLE_SECONDARY_USB_SERIAL_JTAG=y

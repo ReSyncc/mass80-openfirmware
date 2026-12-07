@@ -1,0 +1,13 @@
+{
+ "chan": 5,
+ "kind": 2,
+ "method": 2,
+ "payload": {
+  "button": "mute",
+  "label": null,
+  "icon": null,
+  "hue": null,
+  "badge": null,
+  "progress": null
+ }
+}

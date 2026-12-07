@@ -1,0 +1,136 @@
+{
+  "format": 1,
+  "themes": ["graphite", "slate", "midnight", "ember", "paper"],
+  "size": {
+    "canvas": 480,
+    "margin": 16,
+    "tile-gap": 12,
+    "touch-min": 56,
+    "text-min": 14,
+    "hairline": 1,
+    "ring": 3,
+    "ring-gap": 3,
+    "toast-shift": 16,
+    "boot-segment": 32,
+    "boot-gap": 8,
+    "boot-ring": 152
+  },
+  "size-desktop": {
+    "sidebar": 236,
+    "header": 56,
+    "control": 32,
+    "control-s": 28,
+    "row": 48,
+    "segment-gap": 3,
+    "focus-ring": 2,
+    "focus-gap": 2
+  },
+  "space": {"1": 4, "2": 8, "3": 12, "4": 16, "5": 20, "6": 24, "8": 32},
+  "radius": {
+    "sharp": {"tile": 4, "card": 4, "frame": 4, "control": 3, "badge": 2},
+    "soft": {"tile": 18, "card": 16, "frame": 22, "control": 10, "badge": 6},
+    "round": {"tile": 28, "card": 24, "frame": 30, "control": 14, "badge": 8}
+  },
+  "radius-desktop": {
+    "sharp": {"control": 3, "panel": 4},
+    "soft": {"control": 8, "panel": 12},
+    "round": {"control": 12, "panel": 18}
+  },
+  "families": {
+    "Geist": "system-ui, sans-serif",
+    "Geist Mono": "ui-monospace, monospace",
+    "Alexandria": "system-ui, sans-serif"
+  },
+  "typeface": {
+    "geist": {},
+    "alexandria": {"Geist": "Alexandria"}
+  },
+  "glyph-sets": {
+    "latin1": "U+0020-007E,U+00A0-00FF",
+    "ascii": "U+0020-007E",
+    "ascii-plus": "U+0020-007E,U+00B0,U+00B7,U+2014",
+    "numeric": "U+0020,U+0025,U+002B-003A,U+00B0,U+2014",
+    "clock": "U+002D,U+0030-003A"
+  },
+  "type": {
+    "text-s": {"family": "Geist", "weight": 500, "size": 14, "line": 20, "tracking": 0, "glyphs": "latin1"},
+    "text-m": {"family": "Geist", "weight": 500, "size": 20, "line": 24, "tracking": 0, "glyphs": "latin1"},
+    "mono-s": {"family": "Geist Mono", "weight": 500, "size": 14, "line": 20, "tracking": 1, "glyphs": "ascii-plus"},
+    "mono-m": {"family": "Geist Mono", "weight": 500, "size": 20, "line": 24, "tracking": 0, "glyphs": "ascii-plus"},
+    "num-m": {"family": "Geist Mono", "weight": 500, "size": 28, "line": 36, "tracking": -1, "glyphs": "numeric"},
+    "num-l": {"family": "Geist Mono", "weight": 500, "size": 44, "line": 44, "tracking": -2, "glyphs": "numeric"},
+    "clock-l": {"family": "Geist", "weight": 600, "size": 136, "line": 136, "tracking": -6, "glyphs": "clock"},
+    "clock-s": {"family": "Geist", "weight": 600, "size": 78, "line": 78, "tracking": -3, "glyphs": "clock"}
+  },
+  "font-budget": {"target": 409600, "ceiling": 614400},
+  "type-desktop": {
+    "caption": {"size": 12, "line": 16},
+    "body": {"size": 13.5, "line": 20},
+    "emphasis": {"size": 16, "line": 24},
+    "title": {"size": 25, "line": 32, "tracking": -0.5}
+  },
+  "weight": {
+    "regular": 400,
+    "medium": 500,
+    "semibold": 600,
+    "bold": 700
+  },
+  "motion": {
+    "flash": {"ms": 300},
+    "toast": {"ms": 200, "easing": "ease-out"},
+    "boot-min": {"ms": 500},
+    "boot-hold": {"ms": 150},
+    "boot-pulse": {"ms": 500},
+    "boot-stage-hint": {"ms": 3000},
+    "boot-long": {"ms": 20000},
+    "boot-travel": {"ms": 1000},
+    "sound-close": {"ms": 6000},
+    "hud": {"ms": 2000},
+    "hold-cue": {"ms": 1000}
+  },
+  "motion-desktop": {
+    "hover": {"ms": 120},
+    "panel": {"ms": 200},
+    "ease-enter": {"curve": "cubic-bezier(0, 0, 0.2, 1)"},
+    "ease-leave": {"curve": "cubic-bezier(0.4, 0, 1, 1)"}
+  },
+  "image": {
+    "text": {"color": "#ffffff", "opacity": 100},
+    "text-2": {"color": "#e8eaee", "opacity": 100},
+    "muted": {"color": "#c4c7cd", "opacity": 100},
+    "panel": {"color": "#08090c", "opacity": 46},
+    "control": {"color": "#ffffff", "opacity": 13},
+    "line": {"color": "#ffffff", "opacity": 16},
+    "track": {"color": "#ffffff", "opacity": 24},
+    "hue-red": {"color": "#ff5f57", "opacity": 100},
+    "hue-orange": {"color": "#ff9a3c", "opacity": 100},
+    "hue-yellow": {"color": "#ffd23f", "opacity": 100},
+    "hue-green": {"color": "#4cd97b", "opacity": 100},
+    "hue-teal": {"color": "#36d6c3", "opacity": 100},
+    "hue-blue": {"color": "#58a6ff", "opacity": 100},
+    "hue-purple": {"color": "#b08cff", "opacity": 100},
+    "hue-pink": {"color": "#ff76b4", "opacity": 100}
+  },
+  "fixed": {
+    "bg": "#000000",
+    "text": "#ffffff",
+    "muted": "#8b93a1",
+    "ambient-clock": "#5b6270"
+  },
+  "hue-neutral": {"base": "text-2", "fill": "raise", "edge": "line", "on": "bg"},
+  "aliases": {"on-error": "bg"},
+  "shadow": {
+    "desktop-float": {"x": 0, "y": 12, "blur": 32, "color": "#000000", "opa": 34}
+  },
+  "desktop": {
+    "scrim": {"color": "bg", "opa": 72}
+  },
+  "validate": {
+    "text": 7.0,
+    "muted": 4.5,
+    "hue": 3.0,
+    "on": 4.5,
+    "surface-step": 1.5,
+    "line-step": 5.0
+  }
+}

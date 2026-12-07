@@ -1,0 +1,31 @@
+{
+ "transfers": [
+  {
+   "xfer_id": 7,
+   "dir": "push",
+   "local": "/Users/me/Pictures/cat.png",
+   "remote": "/wallpapers/cat.png",
+   "bytes": 48213,
+   "total": 48213,
+   "state": "done"
+  },
+  {
+   "xfer_id": 10,
+   "dir": "push",
+   "local": "/Users/me/Pictures/cat.png",
+   "remote": "/wallpapers/cat.png",
+   "bytes": 15360,
+   "total": 48213,
+   "state": "running"
+  },
+  {
+   "xfer_id": 11,
+   "dir": "pull",
+   "local": "/Users/me/Downloads/dog.jpg",
+   "remote": "/wallpapers/dog.jpg",
+   "bytes": 0,
+   "total": 0,
+   "state": "queued"
+  }
+ ]
+}

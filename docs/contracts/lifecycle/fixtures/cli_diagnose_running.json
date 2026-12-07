@@ -1,0 +1,51 @@
+{
+ "argv": [
+  "diagnose",
+  "--json",
+  "--log-lines",
+  "0"
+ ],
+ "exit_code": 0,
+ "stdout_json": {
+  "v": 1,
+  "version": "0.2.0",
+  "exe": "/Applications/MASS80 Manager.app/Contents/MacOS/m80d",
+  "endpoint": "/Users/me/Library/Application Support/dev.m80.m80d/m80d.sock",
+  "answering": true,
+  "pid": 51515,
+  "lock": {
+   "path": "/Users/me/Library/Application Support/dev.m80.m80d/m80d.lock",
+   "pid": 51515,
+   "alive": true
+  },
+  "launchd": {
+   "label": "dev.m80.m80d",
+   "loaded": true,
+   "pid": 51515,
+   "last_exit": {
+    "code": 0
+   }
+  },
+  "exit_record": null,
+  "config": {
+   "path": "/Users/me/Library/Application Support/dev.m80.m80d/config.toml",
+   "ok": true,
+   "error": null,
+   "line": null
+  },
+  "log": {
+   "path": "/Users/me/Library/Logs/m80d.log",
+   "exists": true,
+   "lines": [],
+   "truncated": true
+  },
+  "login_item": {
+   "supported": true,
+   "enabled": true,
+   "path": "/Users/me/Library/LaunchAgents/dev.m80.m80d.plist",
+   "program": "/Applications/MASS80 Manager.app/Contents/MacOS/m80d",
+   "health": "ok",
+   "mechanism": "launch_agent"
+  }
+ }
+}

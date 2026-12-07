@@ -1,0 +1,26 @@
+{
+ "params": {
+  "limit": 10,
+  "kinds": [
+   "transfer"
+  ]
+ },
+ "result": {
+  "entries": [
+   {
+    "id": 56,
+    "t_ms": 1794528690000,
+    "kind": "transfer",
+    "title": "Sent desk.jpg to the keyboard",
+    "detail": "2.4 MB to /wallpapers",
+    "data": {
+     "xfer_id": 3,
+     "dir": "push",
+     "remote": "/wallpapers/desk.jpg",
+     "bytes": 2400000,
+     "state": "done"
+    }
+   }
+  ]
+ }
+}

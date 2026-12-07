@@ -1,0 +1,13 @@
+{
+ "v": 1,
+ "pid": 4242,
+ "version": "0.2.0",
+ "started_ms": 1794528614000,
+ "ended_ms": 1794528614012,
+ "code": 4,
+ "reason": "config_invalid",
+ "message": "invalid config /Users/me/Library/Application Support/dev.m80.m80d/config.toml: TOML parse error at line 3, column 9\n  |\n3 | level = \n  |         ^\nstring values must be quoted, expected literal string",
+ "file": "/Users/me/Library/Application Support/dev.m80.m80d/config.toml",
+ "line": 3,
+ "holder_pid": null
+}

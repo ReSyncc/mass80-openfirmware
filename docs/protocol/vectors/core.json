@@ -1,0 +1,12 @@
+[
+ {
+  "name": "err_unknown_channel",
+  "chan": 42,
+  "kind": 3,
+  "seq": 5,
+  "method": 1,
+  "payload_hex": "a2636d73676f756e6b6e6f776e206368616e6e656c64636f646501",
+  "decoded_hex": "012a0305000100a2636d73676f756e6b6e6f776e206368616e6e656c64636f6465017bbe",
+  "wire_hex": "05012a030502011ea2636d73676f756e6b6e6f776e206368616e6e656c64636f6465017bbe00"
+ }
+]

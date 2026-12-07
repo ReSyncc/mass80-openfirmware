@@ -1,0 +1,13 @@
+{
+  "params": {
+    "volume": 50
+  },
+  "error": {
+    "code": -32602,
+    "message": "sound controls are off for this computer",
+    "data": {
+      "key": "volume",
+      "reason": "off"
+    }
+  }
+}

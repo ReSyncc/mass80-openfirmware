@@ -1,0 +1,20 @@
+{
+ "v": 1,
+ "project": "m80fw",
+ "version": "0.3.0",
+ "build": "1a2b3c4d5e6f7a8b-hw",
+ "sha256": "04dacefa1bff0d84289c49e2a12d75640bc65964e9b320cbbd0de33654f2a060",
+ "size": 1123456,
+ "chip_id": 18,
+ "rev_min": 0,
+ "rev_max": 199,
+ "flash": {
+  "size_mb": 8,
+  "mode": "dio",
+  "freq_mhz": 40
+ },
+ "proto": 1,
+ "idf": "v5.5.1",
+ "built": "Nov 14 2026 09:32:00",
+ "made_by": "tools/hw/preflight.sh"
+}

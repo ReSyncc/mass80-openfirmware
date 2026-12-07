@@ -1,0 +1,511 @@
+{
+  "cases": [
+    {
+      "name": "built-in speakers, microphone idle",
+      "context": {
+        "enabled": true,
+        "level_bar": true,
+        "capability": "full"
+      },
+      "snapshot": {
+        "output": {
+          "name": "MacBook Pro Speakers",
+          "transport": "built_in",
+          "volume": 0.5,
+          "volume_settable": true,
+          "muted": false,
+          "mute_settable": true
+        },
+        "input": {
+          "name": "MacBook Pro Microphone",
+          "muted": false,
+          "mute_settable": true
+        },
+        "mic_in_use": false
+      },
+      "state": {
+        "on": true,
+        "hud": true,
+        "name": "MacBook Pro Speakers",
+        "vol": 50,
+        "muted": false,
+        "mic": true,
+        "mic_muted": false,
+        "mic_use": false
+      }
+    },
+    {
+      "name": "sound off for this computer",
+      "context": {
+        "enabled": false,
+        "level_bar": true,
+        "capability": "full"
+      },
+      "snapshot": {
+        "output": {
+          "name": "MacBook Pro Speakers",
+          "transport": "built_in",
+          "volume": 0.5,
+          "volume_settable": true,
+          "muted": false,
+          "mute_settable": true
+        },
+        "input": {
+          "name": "MacBook Pro Microphone",
+          "muted": false,
+          "mute_settable": true
+        },
+        "mic_in_use": false
+      },
+      "state": {
+        "on": false
+      }
+    },
+    {
+      "name": "capability unavailable",
+      "context": {
+        "enabled": true,
+        "level_bar": true,
+        "capability": "unavailable"
+      },
+      "snapshot": {
+        "output": {
+          "name": "MacBook Pro Speakers",
+          "transport": "built_in",
+          "volume": 0.5,
+          "volume_settable": true,
+          "muted": false,
+          "mute_settable": true
+        },
+        "input": {
+          "name": "MacBook Pro Microphone",
+          "muted": false,
+          "mute_settable": true
+        },
+        "mic_in_use": false
+      },
+      "state": {
+        "on": false
+      }
+    },
+    {
+      "name": "level bar off: no hud",
+      "context": {
+        "enabled": true,
+        "level_bar": false,
+        "capability": "full"
+      },
+      "snapshot": {
+        "output": {
+          "name": "MacBook Pro Speakers",
+          "transport": "built_in",
+          "volume": 0.5,
+          "volume_settable": true,
+          "muted": false,
+          "mute_settable": true
+        },
+        "input": {
+          "name": "MacBook Pro Microphone",
+          "muted": false,
+          "mute_settable": true
+        },
+        "mic_in_use": false
+      },
+      "state": {
+        "on": true,
+        "name": "MacBook Pro Speakers",
+        "vol": 50,
+        "muted": false,
+        "mic": true,
+        "mic_muted": false,
+        "mic_use": false
+      }
+    },
+    {
+      "name": "microphone in use, output muted",
+      "context": {
+        "enabled": true,
+        "level_bar": true,
+        "capability": "full"
+      },
+      "snapshot": {
+        "output": {
+          "name": "MacBook Pro Speakers",
+          "transport": "built_in",
+          "volume": 0.5,
+          "volume_settable": true,
+          "muted": true,
+          "mute_settable": true
+        },
+        "input": {
+          "name": "MacBook Pro Microphone",
+          "muted": false,
+          "mute_settable": true
+        },
+        "mic_in_use": true
+      },
+      "state": {
+        "on": true,
+        "hud": true,
+        "name": "MacBook Pro Speakers",
+        "vol": 50,
+        "muted": true,
+        "mic": true,
+        "mic_muted": false,
+        "mic_use": true
+      }
+    },
+    {
+      "name": "microphone muted",
+      "context": {
+        "enabled": true,
+        "level_bar": true,
+        "capability": "full"
+      },
+      "snapshot": {
+        "output": {
+          "name": "MacBook Pro Speakers",
+          "transport": "built_in",
+          "volume": 0.5,
+          "volume_settable": true,
+          "muted": false,
+          "mute_settable": true
+        },
+        "input": {
+          "name": "MacBook Pro Microphone",
+          "muted": true,
+          "mute_settable": true
+        },
+        "mic_in_use": true
+      },
+      "state": {
+        "on": true,
+        "hud": true,
+        "name": "MacBook Pro Speakers",
+        "vol": 50,
+        "muted": false,
+        "mic": true,
+        "mic_muted": true,
+        "mic_use": true
+      }
+    },
+    {
+      "name": "volume 0.875 is 88",
+      "context": {
+        "enabled": true,
+        "level_bar": true,
+        "capability": "full"
+      },
+      "snapshot": {
+        "output": {
+          "name": "MacBook Pro Speakers",
+          "transport": "built_in",
+          "volume": 0.875,
+          "volume_settable": true,
+          "muted": false,
+          "mute_settable": true
+        },
+        "input": {
+          "name": "MacBook Pro Microphone",
+          "muted": false,
+          "mute_settable": true
+        },
+        "mic_in_use": false
+      },
+      "state": {
+        "on": true,
+        "hud": true,
+        "name": "MacBook Pro Speakers",
+        "vol": 88,
+        "muted": false,
+        "mic": true,
+        "mic_muted": false,
+        "mic_use": false
+      }
+    },
+    {
+      "name": "volume readable but not settable: no vol",
+      "context": {
+        "enabled": true,
+        "level_bar": true,
+        "capability": "full"
+      },
+      "snapshot": {
+        "output": {
+          "name": "MacBook Pro Speakers",
+          "transport": "built_in",
+          "volume": 0.5,
+          "volume_settable": false,
+          "muted": false,
+          "mute_settable": true
+        },
+        "input": {
+          "name": "MacBook Pro Microphone",
+          "muted": false,
+          "mute_settable": true
+        },
+        "mic_in_use": false
+      },
+      "state": {
+        "on": true,
+        "hud": true,
+        "name": "MacBook Pro Speakers",
+        "muted": false,
+        "mic": true,
+        "mic_muted": false,
+        "mic_use": false
+      }
+    },
+    {
+      "name": "mute not settable: no muted",
+      "context": {
+        "enabled": true,
+        "level_bar": true,
+        "capability": "full"
+      },
+      "snapshot": {
+        "output": {
+          "name": "MacBook Pro Speakers",
+          "transport": "built_in",
+          "volume": 0.5,
+          "volume_settable": true,
+          "muted": false,
+          "mute_settable": false
+        },
+        "input": {
+          "name": "MacBook Pro Microphone",
+          "muted": false,
+          "mute_settable": true
+        },
+        "mic_in_use": false
+      },
+      "state": {
+        "on": true,
+        "hud": true,
+        "name": "MacBook Pro Speakers",
+        "vol": 50,
+        "mic": true,
+        "mic_muted": false,
+        "mic_use": false
+      }
+    },
+    {
+      "name": "HDMI: no volume, no mute",
+      "context": {
+        "enabled": true,
+        "level_bar": true,
+        "capability": "full"
+      },
+      "snapshot": {
+        "output": {
+          "name": "LG HDR 4K",
+          "transport": "hdmi",
+          "volume": null,
+          "volume_settable": false,
+          "muted": null,
+          "mute_settable": false
+        },
+        "input": {
+          "name": "MacBook Pro Microphone",
+          "muted": false,
+          "mute_settable": true
+        },
+        "mic_in_use": false
+      },
+      "state": {
+        "on": true,
+        "hud": true,
+        "name": "LG HDR 4K",
+        "mic": true,
+        "mic_muted": false,
+        "mic_use": false
+      }
+    },
+    {
+      "name": "no output device",
+      "context": {
+        "enabled": true,
+        "level_bar": true,
+        "capability": "full"
+      },
+      "snapshot": {
+        "output": null,
+        "input": {
+          "name": "MacBook Pro Microphone",
+          "muted": false,
+          "mute_settable": true
+        },
+        "mic_in_use": false
+      },
+      "state": {
+        "on": true,
+        "hud": true,
+        "mic": true,
+        "mic_muted": false,
+        "mic_use": false
+      }
+    },
+    {
+      "name": "no input device: mic false, no mic keys",
+      "context": {
+        "enabled": true,
+        "level_bar": true,
+        "capability": "full"
+      },
+      "snapshot": {
+        "output": {
+          "name": "MacBook Pro Speakers",
+          "transport": "built_in",
+          "volume": 0.5,
+          "volume_settable": true,
+          "muted": false,
+          "mute_settable": true
+        },
+        "input": null,
+        "mic_in_use": true
+      },
+      "state": {
+        "on": true,
+        "hud": true,
+        "name": "MacBook Pro Speakers",
+        "vol": 50,
+        "muted": false,
+        "mic": false
+      }
+    },
+    {
+      "name": "in use unknown: no mic_use",
+      "context": {
+        "enabled": true,
+        "level_bar": true,
+        "capability": "full"
+      },
+      "snapshot": {
+        "output": {
+          "name": "MacBook Pro Speakers",
+          "transport": "built_in",
+          "volume": 0.5,
+          "volume_settable": true,
+          "muted": false,
+          "mute_settable": true
+        },
+        "input": {
+          "name": "MacBook Pro Microphone",
+          "muted": false,
+          "mute_settable": true
+        },
+        "mic_in_use": null
+      },
+      "state": {
+        "on": true,
+        "hud": true,
+        "name": "MacBook Pro Speakers",
+        "vol": 50,
+        "muted": false,
+        "mic": true,
+        "mic_muted": false
+      }
+    },
+    {
+      "name": "microphone without a mute control",
+      "context": {
+        "enabled": true,
+        "level_bar": true,
+        "capability": "full"
+      },
+      "snapshot": {
+        "output": {
+          "name": "MacBook Pro Speakers",
+          "transport": "built_in",
+          "volume": 0.5,
+          "volume_settable": true,
+          "muted": false,
+          "mute_settable": true
+        },
+        "input": {
+          "name": "MacBook Pro Microphone",
+          "muted": null,
+          "mute_settable": false
+        },
+        "mic_in_use": false
+      },
+      "state": {
+        "on": true,
+        "hud": true,
+        "name": "MacBook Pro Speakers",
+        "vol": 50,
+        "muted": false,
+        "mic": true,
+        "mic_use": false
+      }
+    },
+    {
+      "name": "ASCII name of 70 bytes cut to 64",
+      "context": {
+        "enabled": true,
+        "level_bar": true,
+        "capability": "full"
+      },
+      "snapshot": {
+        "output": {
+          "name": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+          "transport": "built_in",
+          "volume": 0.5,
+          "volume_settable": true,
+          "muted": false,
+          "mute_settable": true
+        },
+        "input": {
+          "name": "MacBook Pro Microphone",
+          "muted": false,
+          "mute_settable": true
+        },
+        "mic_in_use": false
+      },
+      "state": {
+        "on": true,
+        "hud": true,
+        "name": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "vol": 50,
+        "muted": false,
+        "mic": true,
+        "mic_muted": false,
+        "mic_use": false
+      }
+    },
+    {
+      "name": "name cut at a character boundary",
+      "context": {
+        "enabled": true,
+        "level_bar": true,
+        "capability": "full"
+      },
+      "snapshot": {
+        "output": {
+          "name": "xéééééééééééééééééééééééééééééééééééééééé",
+          "transport": "built_in",
+          "volume": 0.5,
+          "volume_settable": true,
+          "muted": false,
+          "mute_settable": true
+        },
+        "input": {
+          "name": "MacBook Pro Microphone",
+          "muted": false,
+          "mute_settable": true
+        },
+        "mic_in_use": false
+      },
+      "state": {
+        "on": true,
+        "hud": true,
+        "name": "xééééééééééééééééééééééééééééééé",
+        "vol": 50,
+        "muted": false,
+        "mic": true,
+        "mic_muted": false,
+        "mic_use": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,290 @@
+{
+ "path_macos": "/Users/me/Library/Application Support/dev.m80.manager/lifecycle.json",
+ "cases": [
+  {
+   "name": "first_run_enables",
+   "input": {
+    "state_file": "absent",
+    "write_ok": true,
+    "health": "off"
+   },
+   "commands": [
+    [
+     "login-item",
+     "status",
+     "--json"
+    ],
+    [
+     "login-item",
+     "on",
+     "--json"
+    ]
+   ],
+   "file_after": {
+    "v": 1,
+    "first_run_ms": 1794528614000,
+    "login_item_default": "enabled",
+    "notice": "login_item_enabled",
+    "incident_ack_pid": null
+   },
+   "writes_file": true,
+   "notice": "login_item_enabled"
+  },
+  {
+   "name": "first_run_already_on",
+   "input": {
+    "state_file": "absent",
+    "write_ok": true,
+    "health": "ok"
+   },
+   "commands": [
+    [
+     "login-item",
+     "status",
+     "--json"
+    ]
+   ],
+   "file_after": {
+    "v": 1,
+    "first_run_ms": 1794528614000,
+    "login_item_default": "already_on",
+    "notice": null,
+    "incident_ack_pid": null
+   },
+   "writes_file": true,
+   "notice": null
+  },
+  {
+   "name": "first_run_other_program",
+   "input": {
+    "state_file": "absent",
+    "write_ok": true,
+    "health": "other_program"
+   },
+   "commands": [
+    [
+     "login-item",
+     "status",
+     "--json"
+    ]
+   ],
+   "file_after": {
+    "v": 1,
+    "first_run_ms": 1794528614000,
+    "login_item_default": "already_on",
+    "notice": null,
+    "incident_ack_pid": null
+   },
+   "writes_file": true,
+   "notice": null
+  },
+  {
+   "name": "first_run_blocked",
+   "input": {
+    "state_file": "absent",
+    "write_ok": true,
+    "health": "blocked"
+   },
+   "commands": [
+    [
+     "login-item",
+     "status",
+     "--json"
+    ]
+   ],
+   "file_after": {
+    "v": 1,
+    "first_run_ms": 1794528614000,
+    "login_item_default": "blocked",
+    "notice": null,
+    "incident_ack_pid": null
+   },
+   "writes_file": true,
+   "notice": null
+  },
+  {
+   "name": "first_run_unsupported",
+   "input": {
+    "state_file": "absent",
+    "write_ok": true,
+    "health": "unsupported"
+   },
+   "commands": [
+    [
+     "login-item",
+     "status",
+     "--json"
+    ]
+   ],
+   "file_after": {
+    "v": 1,
+    "first_run_ms": 1794528614000,
+    "login_item_default": "unsupported",
+    "notice": null,
+    "incident_ack_pid": null
+   },
+   "writes_file": true,
+   "notice": null
+  },
+  {
+   "name": "first_run_on_fails",
+   "input": {
+    "state_file": "absent",
+    "write_ok": true,
+    "health": "off",
+    "on_ok": false
+   },
+   "commands": [
+    [
+     "login-item",
+     "status",
+     "--json"
+    ],
+    [
+     "login-item",
+     "on",
+     "--json"
+    ]
+   ],
+   "file_after": {
+    "v": 1,
+    "first_run_ms": 1794528614000,
+    "login_item_default": "failed",
+    "notice": null,
+    "incident_ack_pid": null
+   },
+   "writes_file": true,
+   "notice": null
+  },
+  {
+   "name": "first_run_cannot_write_marker",
+   "input": {
+    "state_file": "absent",
+    "write_ok": false,
+    "health": "off"
+   },
+   "commands": [],
+   "file_after": null,
+   "writes_file": false,
+   "notice": null
+  },
+  {
+   "name": "later_run_user_turned_off",
+   "input": {
+    "state_file": "valid",
+    "health": "off",
+    "file": {
+     "v": 1,
+     "first_run_ms": 1794442214000,
+     "login_item_default": "enabled",
+     "notice": null,
+     "incident_ack_pid": null
+    }
+   },
+   "commands": [
+    [
+     "login-item",
+     "status",
+     "--json"
+    ]
+   ],
+   "file_after": {
+    "v": 1,
+    "first_run_ms": 1794442214000,
+    "login_item_default": "enabled",
+    "notice": null,
+    "incident_ack_pid": null
+   },
+   "writes_file": false,
+   "notice": null
+  },
+  {
+   "name": "later_run_app_moved",
+   "input": {
+    "state_file": "valid",
+    "health": "missing_program",
+    "file": {
+     "v": 1,
+     "first_run_ms": 1794442214000,
+     "login_item_default": "enabled",
+     "notice": null,
+     "incident_ack_pid": null
+    }
+   },
+   "commands": [
+    [
+     "login-item",
+     "status",
+     "--json"
+    ],
+    [
+     "login-item",
+     "repair",
+     "--json"
+    ]
+   ],
+   "file_after": {
+    "v": 1,
+    "first_run_ms": 1794442214000,
+    "login_item_default": "enabled",
+    "notice": "login_item_repaired",
+    "incident_ack_pid": null
+   },
+   "writes_file": true,
+   "notice": "login_item_repaired"
+  },
+  {
+   "name": "later_run_notice_still_pending",
+   "input": {
+    "state_file": "valid",
+    "health": "ok",
+    "file": {
+     "v": 1,
+     "first_run_ms": 1794528554000,
+     "login_item_default": "enabled",
+     "notice": "login_item_enabled",
+     "incident_ack_pid": null
+    }
+   },
+   "commands": [
+    [
+     "login-item",
+     "status",
+     "--json"
+    ]
+   ],
+   "file_after": {
+    "v": 1,
+    "first_run_ms": 1794528554000,
+    "login_item_default": "enabled",
+    "notice": "login_item_enabled",
+    "incident_ack_pid": null
+   },
+   "writes_file": false,
+   "notice": "login_item_enabled"
+  },
+  {
+   "name": "malformed_file_never_reenables",
+   "input": {
+    "state_file": "malformed",
+    "health": "off"
+   },
+   "commands": [
+    [
+     "login-item",
+     "status",
+     "--json"
+    ]
+   ],
+   "file_after": {
+    "v": 1,
+    "first_run_ms": null,
+    "login_item_default": "unknown",
+    "notice": null,
+    "incident_ack_pid": null
+   },
+   "writes_file": true,
+   "notice": null
+  }
+ ]
+}

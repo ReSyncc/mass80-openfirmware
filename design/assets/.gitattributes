@@ -1,0 +1,6 @@
+# Vendored third-party files are kept byte-for-byte as fetched, so the SHA-256 sums in fonts/README.md and
+# icons/README.md stay true on every checkout (Alexandria's OFL.txt has CRLF line ends; core.autocrlf would
+# otherwise rewrite it).
+*.ttf             binary
+fonts/*/OFL.txt   -text
+icons/lucide/*    -text

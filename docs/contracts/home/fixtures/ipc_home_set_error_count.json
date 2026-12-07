@@ -1,0 +1,45 @@
+{
+  "params": {
+    "widgets": [
+      {
+        "kind": "stats",
+        "keys": [
+          "cpu",
+          "mem",
+          "cpu_temp"
+        ]
+      },
+      {
+        "kind": "stats",
+        "keys": [
+          "cpu",
+          "mem",
+          "cpu_temp"
+        ]
+      },
+      {
+        "kind": "stats",
+        "keys": [
+          "cpu",
+          "mem",
+          "cpu_temp"
+        ]
+      },
+      {
+        "kind": "stats",
+        "keys": [
+          "cpu",
+          "mem",
+          "cpu_temp"
+        ]
+      }
+    ]
+  },
+  "error": {
+    "code": -32602,
+    "message": "at most 3 widgets",
+    "data": {
+      "key": "widgets"
+    }
+  }
+}

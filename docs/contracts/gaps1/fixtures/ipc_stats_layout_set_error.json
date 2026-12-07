@@ -1,0 +1,18 @@
+{
+ "params": {
+  "shown": [
+   "cpu",
+   "gpu",
+   "mem",
+   "net",
+   "cpu_temp"
+  ]
+ },
+ "error": {
+  "code": -32602,
+  "message": "shown holds 1 to 4 different stats",
+  "data": {
+   "key": "shown"
+  }
+ }
+}

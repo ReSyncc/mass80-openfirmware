@@ -1,0 +1,140 @@
+{
+ "params": {
+  "source": {
+   "format": 1,
+   "id": "my-graphite",
+   "name": "My Graphite",
+   "scheme": "dark",
+   "switches": {
+    "tile-style": "tinted",
+    "radius": "soft",
+    "bar-style": "segmented",
+    "typeface": "geist"
+   },
+   "neutrals": {
+    "bg": "#07080a",
+    "bg-app": "#0a0b0d",
+    "bg-side": "#101018",
+    "surface": "#131519",
+    "surface-2": "#1b1e24",
+    "raise": "#2c3039",
+    "line": "#2a2e37",
+    "track": "#262c32",
+    "text": "#f1f2f4",
+    "text-2": "#c9cdd5",
+    "muted": "#131519",
+    "off": "#6c7380"
+   },
+   "accent": "#ffb02e",
+   "on-accent": "#161006",
+   "status": {
+    "ok": "#3ddc84",
+    "warn": "#ffb02e",
+    "error": "#ff5f57"
+   },
+   "hues": {
+    "red": "#ff5f57",
+    "orange": "#ff9a3c",
+    "yellow": "#ffd23f",
+    "green": "#4cd97b",
+    "teal": "#36d6c3",
+    "blue": "#58a6ff",
+    "purple": "#b08cff",
+    "pink": "#ff76b4"
+   }
+  }
+ },
+ "result": {
+  "valid": false,
+  "errors": [
+   {
+    "rule": "muted-contrast",
+    "keys": [
+     "muted",
+     "bg"
+    ],
+    "message": "muted-contrast: muted on bg is 1.08:1, needs 4.5:1"
+   },
+   {
+    "rule": "muted-contrast",
+    "keys": [
+     "muted",
+     "surface"
+    ],
+    "message": "muted-contrast: muted on surface is 1.00:1, needs 4.5:1"
+   },
+   {
+    "rule": "muted-contrast",
+    "keys": [
+     "muted",
+     "surface-2"
+    ],
+    "message": "muted-contrast: muted on surface-2 is 1.08:1, needs 4.5:1"
+   }
+  ],
+  "theme": {
+   "format": 1,
+   "id": "my-graphite",
+   "name": "My Graphite",
+   "scheme": "dark",
+   "switches": {
+    "tile-style": "tinted",
+    "radius": "soft",
+    "bar-style": "segmented",
+    "typeface": "geist"
+   },
+   "colors": {
+    "bg": "#080808",
+    "bg-app": "#080c10",
+    "bg-side": "#101018",
+    "surface": "#101418",
+    "surface-2": "#181c21",
+    "raise": "#293039",
+    "line": "#292c39",
+    "track": "#292c31",
+    "text": "#eff3f7",
+    "text-2": "#c6cfd6",
+    "muted": "#101418",
+    "off": "#6b7184",
+    "accent": "#ffae31",
+    "on-accent": "#181008",
+    "ok": "#39db84",
+    "warn": "#ffae31",
+    "error": "#ff5d5a",
+    "hue-red": "#ff5d5a",
+    "hue-red-fill": "#422421",
+    "hue-red-edge": "#6b3031",
+    "hue-red-on": "#080808",
+    "hue-orange": "#ff9a39",
+    "hue-orange-fill": "#422c21",
+    "hue-orange-edge": "#6b4529",
+    "hue-orange-on": "#080808",
+    "hue-yellow": "#ffd342",
+    "hue-yellow-fill": "#423821",
+    "hue-yellow-edge": "#6b5929",
+    "hue-yellow-on": "#080808",
+    "hue-green": "#4adb7b",
+    "hue-green-fill": "#213829",
+    "hue-green-edge": "#295d39",
+    "hue-green-on": "#080808",
+    "hue-teal": "#39d7c6",
+    "hue-teal-fill": "#183839",
+    "hue-teal-edge": "#215952",
+    "hue-teal-on": "#080808",
+    "hue-blue": "#5aa6ff",
+    "hue-blue-fill": "#213042",
+    "hue-blue-edge": "#29496b",
+    "hue-blue-on": "#080808",
+    "hue-purple": "#ad8eff",
+    "hue-purple-fill": "#312c42",
+    "hue-purple-edge": "#4a416b",
+    "hue-purple-on": "#080808",
+    "hue-pink": "#ff75b5",
+    "hue-pink-fill": "#422839",
+    "hue-pink-edge": "#6b3852",
+    "hue-pink-on": "#080808"
+   },
+   "default-wallpaper": null
+  }
+ }
+}

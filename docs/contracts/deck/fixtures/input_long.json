@@ -1,0 +1,12 @@
+{
+ "chan": 5,
+ "kind": 2,
+ "method": 3,
+ "payload": {
+  "page": "main",
+  "button": "term",
+  "ev": "long",
+  "t_ms": 1500,
+  "press": 12
+ }
+}

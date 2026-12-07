@@ -1,0 +1,47 @@
+# The app's own commands (`src/lib.rs` `invoke_handler`), as two permissions the capabilities grant
+# (`capabilities/default.json`, `capabilities/fw.json`). Defining any app permission makes Tauri check every app
+# command against the capabilities, so every command registered in `lib.rs` is in exactly one of the two lists below
+# (`tests/fw_capabilities.rs` checks it), and a command in neither is refused.
+
+[[permission]]
+identifier = "allow-app-commands"
+description = "The bridge's commands: the service lifecycle (docs/contracts/lifecycle/ipc.md section 3), the generic passthrough (`rpc`, which refuses `fw.*`) and topics, and the pre-existing IPC calls."
+commands.allow = [
+  "service_state",
+  "start_service",
+  "stop_service",
+  "restart_service",
+  "login_item",
+  "set_login_item",
+  "use_this_copy",
+  "service_log",
+  "reveal",
+  "service_details",
+  "ack_notice",
+  "dismiss_incident",
+  "connection_state",
+  "rpc",
+  "subscribe_topics",
+  "status",
+  "devices_list",
+  "time_sync",
+  "settings_get",
+  "settings_set",
+  "plugins_list",
+  "plugins_install",
+  "plugins_enable",
+  "plugins_disable",
+  "plugins_uninstall",
+]
+
+[[permission]]
+identifier = "allow-fw-commands"
+description = "Firmware update from the app (docs/contracts/fw-update/ipc.md section 3): the only way to `fw.*`. Granted to the main window only."
+commands.allow = [
+  "fw_status",
+  "fw_check",
+  "fw_start",
+  "fw_cancel",
+  "fw_retry",
+  "fw_dismiss",
+]

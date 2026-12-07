@@ -1,0 +1,13 @@
+{
+ "params": {
+  "device_id": "0a0b0c0d0e0f"
+ },
+ "error": {
+  "code": -32602,
+  "message": "the link endpoint is \"tcp://127.0.0.1:7880\", not \"auto\": there is no keyboard to choose",
+  "data": {
+   "key": "device_id",
+   "reason": "endpoint"
+  }
+ }
+}

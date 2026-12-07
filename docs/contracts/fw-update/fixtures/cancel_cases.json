@@ -1,0 +1,255 @@
+{
+ "rule": "fw.cancel: no_job for an unknown job_id; bad_state for a finished job; not_cancellable while the job runs with cancellable false; else the job ends not_flashed (cancelled_in_flash_mode in \"entering\": the console is not open yet, so no hard reset)",
+ "cases": [
+  {
+   "stage": "preparing",
+   "waiting_for": null,
+   "route": "command",
+   "console_open": false,
+   "cancellable": true,
+   "expected": {
+    "result": {
+     "outcome": "not_flashed",
+     "code": 4,
+     "written": "no",
+     "kind": "cancelled"
+    },
+    "hard_reset": false,
+    "hold_released": true,
+    "keyboard_after": "unchanged (running, unplugged, or as the catch left it)"
+   }
+  },
+  {
+   "stage": "entering",
+   "waiting_for": null,
+   "route": "command",
+   "console_open": false,
+   "cancellable": true,
+   "expected": {
+    "result": {
+     "outcome": "not_flashed",
+     "code": 4,
+     "written": "no",
+     "kind": "cancelled_in_flash_mode"
+    },
+    "hard_reset": false,
+    "hold_released": true,
+    "keyboard_after": "waits in flash or safe mode"
+   }
+  },
+  {
+   "stage": "entering",
+   "waiting_for": null,
+   "route": "console",
+   "console_open": false,
+   "cancellable": true,
+   "expected": {
+    "result": {
+     "outcome": "not_flashed",
+     "code": 4,
+     "written": "no",
+     "kind": "cancelled_in_flash_mode"
+    },
+    "hard_reset": false,
+    "hold_released": true,
+    "keyboard_after": "waits in flash or safe mode"
+   }
+  },
+  {
+   "stage": "catch",
+   "waiting_for": "unplug",
+   "route": "catch",
+   "console_open": false,
+   "cancellable": true,
+   "expected": {
+    "result": {
+     "outcome": "not_flashed",
+     "code": 4,
+     "written": "no",
+     "kind": "cancelled"
+    },
+    "hard_reset": false,
+    "hold_released": true,
+    "keyboard_after": "unchanged (running, unplugged, or as the catch left it)"
+   }
+  },
+  {
+   "stage": "catch",
+   "waiting_for": "plug_in",
+   "route": "catch",
+   "console_open": false,
+   "cancellable": true,
+   "expected": {
+    "result": {
+     "outcome": "not_flashed",
+     "code": 4,
+     "written": "no",
+     "kind": "cancelled"
+    },
+    "hard_reset": false,
+    "hold_released": true,
+    "keyboard_after": "unchanged (running, unplugged, or as the catch left it)"
+   }
+  },
+  {
+   "stage": "catch",
+   "waiting_for": "retry",
+   "route": "catch",
+   "console_open": false,
+   "cancellable": true,
+   "expected": {
+    "result": {
+     "outcome": "not_flashed",
+     "code": 4,
+     "written": "no",
+     "kind": "cancelled"
+    },
+    "hard_reset": false,
+    "hold_released": true,
+    "keyboard_after": "unchanged (running, unplugged, or as the catch left it)"
+   }
+  },
+  {
+   "stage": "connecting",
+   "waiting_for": null,
+   "route": "command",
+   "console_open": true,
+   "cancellable": true,
+   "expected": {
+    "result": {
+     "outcome": "not_flashed",
+     "code": 4,
+     "written": "no",
+     "kind": "cancelled"
+    },
+    "hard_reset": true,
+    "hold_released": true,
+    "keyboard_after": "restarts with its installed firmware"
+   }
+  },
+  {
+   "stage": "checking",
+   "waiting_for": null,
+   "route": "catch",
+   "console_open": true,
+   "cancellable": true,
+   "expected": {
+    "result": {
+     "outcome": "not_flashed",
+     "code": 4,
+     "written": "no",
+     "kind": "cancelled"
+    },
+    "hard_reset": true,
+    "hold_released": true,
+    "keyboard_after": "restarts with its installed firmware"
+   }
+  },
+  {
+   "stage": "writing",
+   "waiting_for": null,
+   "route": "command",
+   "console_open": true,
+   "cancellable": false,
+   "expected": {
+    "error": {
+     "code": -32010,
+     "data": {
+      "kind": "not_cancellable"
+     }
+    }
+   }
+  },
+  {
+   "stage": "verifying",
+   "waiting_for": null,
+   "route": "command",
+   "console_open": true,
+   "cancellable": false,
+   "expected": {
+    "error": {
+     "code": -32010,
+     "data": {
+      "kind": "not_cancellable"
+     }
+    }
+   }
+  },
+  {
+   "stage": "restarting",
+   "waiting_for": null,
+   "route": "command",
+   "console_open": false,
+   "cancellable": false,
+   "expected": {
+    "error": {
+     "code": -32010,
+     "data": {
+      "kind": "not_cancellable"
+     }
+    }
+   }
+  },
+  {
+   "stage": "restarting",
+   "waiting_for": "replug",
+   "route": "command",
+   "console_open": false,
+   "cancellable": false,
+   "expected": {
+    "error": {
+     "code": -32010,
+     "data": {
+      "kind": "not_cancellable"
+     }
+    }
+   }
+  },
+  {
+   "stage": "confirming",
+   "waiting_for": null,
+   "route": "command",
+   "console_open": false,
+   "cancellable": false,
+   "expected": {
+    "error": {
+     "code": -32010,
+     "data": {
+      "kind": "not_cancellable"
+     }
+    }
+   }
+  },
+  {
+   "stage": "finished",
+   "waiting_for": null,
+   "route": "command",
+   "console_open": false,
+   "cancellable": false,
+   "expected": {
+    "error": {
+     "code": -32010,
+     "data": {
+      "kind": "bad_state"
+     }
+    }
+   }
+  },
+  {
+   "stage": "writing",
+   "waiting_for": null,
+   "route": "command",
+   "console_open": true,
+   "cancellable": false,
+   "job_id": "another",
+   "expected": {
+    "error": {
+     "code": -32010,
+     "data": {
+      "kind": "no_job"
+     }
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,182 @@
+{
+ "order": [
+  "start",
+  "restart",
+  "stop",
+  "show_config",
+  "open_logs",
+  "copy_details"
+ ],
+ "rows": [
+  {
+   "state": "checking",
+   "managed": null,
+   "log": true,
+   "actions": []
+  },
+  {
+   "state": "starting",
+   "managed": null,
+   "log": true,
+   "actions": []
+  },
+  {
+   "state": "running",
+   "managed": "login_item",
+   "log": true,
+   "actions": [
+    "restart",
+    "stop",
+    "open_logs",
+    "copy_details"
+   ]
+  },
+  {
+   "state": "running",
+   "managed": "app",
+   "log": true,
+   "actions": [
+    "restart",
+    "stop",
+    "open_logs",
+    "copy_details"
+   ]
+  },
+  {
+   "state": "running",
+   "managed": "elsewhere",
+   "log": true,
+   "actions": [
+    "open_logs",
+    "copy_details"
+   ]
+  },
+  {
+   "state": "not_responding",
+   "managed": "login_item",
+   "log": true,
+   "actions": [
+    "restart",
+    "stop",
+    "open_logs",
+    "copy_details"
+   ]
+  },
+  {
+   "state": "not_responding",
+   "managed": "app",
+   "log": true,
+   "actions": [
+    "restart",
+    "stop",
+    "open_logs",
+    "copy_details"
+   ]
+  },
+  {
+   "state": "not_responding",
+   "managed": "elsewhere",
+   "log": true,
+   "actions": [
+    "open_logs",
+    "copy_details"
+   ]
+  },
+  {
+   "state": "stopped",
+   "managed": null,
+   "log": true,
+   "actions": [
+    "start",
+    "open_logs",
+    "copy_details"
+   ]
+  },
+  {
+   "state": "failed_to_start",
+   "managed": null,
+   "log": true,
+   "actions": [
+    "start",
+    "open_logs",
+    "copy_details"
+   ]
+  },
+  {
+   "state": "crashed",
+   "managed": null,
+   "log": true,
+   "actions": [
+    "start",
+    "open_logs",
+    "copy_details"
+   ]
+  },
+  {
+   "state": "restarting",
+   "managed": null,
+   "log": true,
+   "actions": []
+  },
+  {
+   "state": "wrong_version",
+   "managed": "login_item",
+   "log": true,
+   "actions": [
+    "restart",
+    "open_logs",
+    "copy_details"
+   ]
+  },
+  {
+   "state": "wrong_version",
+   "managed": "app",
+   "log": true,
+   "actions": [
+    "restart",
+    "open_logs",
+    "copy_details"
+   ]
+  },
+  {
+   "state": "wrong_version",
+   "managed": "elsewhere",
+   "log": true,
+   "actions": [
+    "open_logs",
+    "copy_details"
+   ]
+  },
+  {
+   "state": "failed_to_start",
+   "managed": null,
+   "reason": "config_invalid",
+   "log": true,
+   "actions": [
+    "start",
+    "show_config",
+    "open_logs",
+    "copy_details"
+   ]
+  },
+  {
+   "state": "stopped",
+   "managed": null,
+   "log": false,
+   "actions": [
+    "start",
+    "copy_details"
+   ]
+  },
+  {
+   "state": "running",
+   "managed": "login_item",
+   "log": true,
+   "stopping": true,
+   "actions": [
+    "open_logs",
+    "copy_details"
+   ]
+  }
+ ]
+}

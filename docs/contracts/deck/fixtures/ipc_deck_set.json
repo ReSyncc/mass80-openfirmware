@@ -1,0 +1,651 @@
+{
+ "params": {
+  "pages": [
+   {
+    "id": "main",
+    "name": "Main",
+    "cols": 4,
+    "rows": 4,
+    "buttons": [
+     {
+      "id": "mute",
+      "x": 0,
+      "y": 0,
+      "w": 1,
+      "h": 1,
+      "label": "Mute",
+      "hue": 1,
+      "bg": null,
+      "fg": null,
+      "kind": "push",
+      "target": null,
+      "action": {
+       "type": "hotkey",
+       "params": {
+        "keys": [
+         "shift",
+         "meta",
+         "m"
+        ]
+       }
+      },
+      "icon_src": "lib:lucide/mic-off",
+      "icon_fill": false
+     },
+     {
+      "id": "term",
+      "x": 1,
+      "y": 0,
+      "w": 1,
+      "h": 1,
+      "label": "Shell",
+      "hue": 6,
+      "bg": null,
+      "fg": null,
+      "kind": "push",
+      "target": null,
+      "action": {
+       "type": "command",
+       "params": {
+        "program": "/usr/bin/open",
+        "args": [
+         "-a",
+         "Terminal"
+        ]
+       }
+      },
+      "icon_src": "lib:lucide/square-terminal",
+      "icon_fill": false
+     },
+     {
+      "id": "lights",
+      "x": 2,
+      "y": 0,
+      "w": 1,
+      "h": 1,
+      "label": "Lights",
+      "hue": 3,
+      "bg": null,
+      "fg": null,
+      "kind": "toggle",
+      "target": null,
+      "action": {
+       "type": "command",
+       "params": {
+        "program": "/usr/local/bin/hue",
+        "args": [
+         "toggle",
+         "desk"
+        ]
+       }
+      },
+      "icon_src": "lib:lucide/lightbulb",
+      "icon_fill": false
+     },
+     {
+      "id": "lock",
+      "x": 3,
+      "y": 0,
+      "w": 1,
+      "h": 1,
+      "label": "Lock",
+      "hue": 0,
+      "bg": 2042423,
+      "fg": 16111470,
+      "kind": "push",
+      "target": null,
+      "action": {
+       "type": "hotkey",
+       "params": {
+        "keys": [
+         "ctrl",
+         "meta",
+         "q"
+        ]
+       }
+      },
+      "icon_src": "lib:lucide/lock",
+      "icon_fill": false
+     },
+     {
+      "id": "deploy",
+      "x": 0,
+      "y": 1,
+      "w": 2,
+      "h": 1,
+      "label": "Deploy",
+      "hue": 2,
+      "bg": null,
+      "fg": null,
+      "kind": "push",
+      "target": null,
+      "action": {
+       "type": "command",
+       "params": {
+        "program": "/Users/studio/bin/deploy.sh",
+        "args": [
+         "--prod"
+        ],
+        "cwd": "/Users/studio/site"
+       }
+      },
+      "icon_src": "lib:lucide/rocket",
+      "icon_fill": false
+     },
+     {
+      "id": "cover",
+      "x": 2,
+      "y": 1,
+      "w": 1,
+      "h": 1,
+      "label": "Site",
+      "hue": 0,
+      "bg": null,
+      "fg": null,
+      "kind": "push",
+      "target": null,
+      "action": {
+       "type": "open",
+       "params": {
+        "target": "https://studio.example"
+       }
+      },
+      "icon_src": "img:f495cc463dd0782339519816fe25eb0cd5e53fdddb865c676917ae14be96e783",
+      "icon_fill": false
+     },
+     {
+      "id": "more",
+      "x": 3,
+      "y": 3,
+      "w": 1,
+      "h": 1,
+      "label": "More",
+      "hue": 0,
+      "bg": null,
+      "fg": null,
+      "kind": "folder",
+      "target": "media",
+      "action": null,
+      "icon_src": "lib:lucide/folder",
+      "icon_fill": false
+     }
+    ]
+   },
+   {
+    "id": "media",
+    "name": "Media",
+    "cols": 4,
+    "rows": 4,
+    "buttons": [
+     {
+      "id": "play",
+      "x": 1,
+      "y": 0,
+      "w": 1,
+      "h": 1,
+      "label": "Play",
+      "hue": 5,
+      "bg": null,
+      "fg": null,
+      "kind": "push",
+      "target": null,
+      "action": {
+       "type": "media",
+       "params": {
+        "key": "play_pause"
+       }
+      },
+      "icon_src": "lib:lucide/play",
+      "icon_fill": false
+     },
+     {
+      "id": "louder",
+      "x": 2,
+      "y": 0,
+      "w": 1,
+      "h": 1,
+      "label": "",
+      "hue": 5,
+      "bg": null,
+      "fg": null,
+      "kind": "push",
+      "target": null,
+      "action": {
+       "type": "media",
+       "params": {
+        "key": "volume_up"
+       }
+      },
+      "icon_src": "lib:lucide/volume-2",
+      "icon_fill": false
+     },
+     {
+      "id": "signoff",
+      "x": 0,
+      "y": 1,
+      "w": 1,
+      "h": 1,
+      "label": "Sign-off",
+      "hue": 7,
+      "bg": null,
+      "fg": null,
+      "kind": "push",
+      "target": null,
+      "action": {
+       "type": "text",
+       "params": {
+        "text": "Best,\nSam"
+       }
+      },
+      "icon_src": null,
+      "icon_fill": false
+     },
+     {
+      "id": "standup",
+      "x": 1,
+      "y": 1,
+      "w": 1,
+      "h": 1,
+      "label": "Standup",
+      "hue": 4,
+      "bg": null,
+      "fg": null,
+      "kind": "push",
+      "target": null,
+      "action": {
+       "type": "multi",
+       "params": {
+        "steps": [
+         {
+          "type": "open",
+          "params": {
+           "target": "https://meet.example/standup"
+          }
+         },
+         {
+          "type": "hotkey",
+          "params": {
+           "keys": [
+            "meta",
+            "shift",
+            "a"
+           ]
+          }
+         }
+        ],
+        "delay_ms": 500
+       }
+      },
+      "icon_src": "lib:lucide/clock",
+      "icon_fill": false
+     },
+     {
+      "id": "main",
+      "x": 3,
+      "y": 3,
+      "w": 1,
+      "h": 1,
+      "label": "Main",
+      "hue": 0,
+      "bg": null,
+      "fg": null,
+      "kind": "push",
+      "target": null,
+      "action": {
+       "type": "page",
+       "params": {
+        "page": "main"
+       }
+      },
+      "icon_src": "lib:lucide/house",
+      "icon_fill": false
+     }
+    ]
+   }
+  ]
+ },
+ "result": {
+  "rev": 8,
+  "pages": [
+   {
+    "id": "main",
+    "name": "Main",
+    "cols": 4,
+    "rows": 4,
+    "buttons": [
+     {
+      "id": "mute",
+      "x": 0,
+      "y": 0,
+      "w": 1,
+      "h": 1,
+      "label": "Mute",
+      "hue": 1,
+      "bg": null,
+      "fg": null,
+      "kind": "push",
+      "target": null,
+      "action": {
+       "type": "hotkey",
+       "params": {
+        "keys": [
+         "shift",
+         "meta",
+         "m"
+        ]
+       }
+      },
+      "icon_src": "lib:lucide/mic-off",
+      "icon_fill": false,
+      "icon": "2964112a07e86f1f64cef778cc5716998477f15f79c611273d9868346472d496",
+      "imported": false,
+      "state": null
+     },
+     {
+      "id": "term",
+      "x": 1,
+      "y": 0,
+      "w": 1,
+      "h": 1,
+      "label": "Shell",
+      "hue": 6,
+      "bg": null,
+      "fg": null,
+      "kind": "push",
+      "target": null,
+      "action": {
+       "type": "command",
+       "params": {
+        "program": "/usr/bin/open",
+        "args": [
+         "-a",
+         "Terminal"
+        ]
+       }
+      },
+      "icon_src": "lib:lucide/square-terminal",
+      "icon_fill": false,
+      "icon": "0a1a68ab2204a42d2df4d6a2e789f46efd7ba2815566a7fe9aa81623cae017dd",
+      "imported": false,
+      "state": null
+     },
+     {
+      "id": "lights",
+      "x": 2,
+      "y": 0,
+      "w": 1,
+      "h": 1,
+      "label": "Lights",
+      "hue": 3,
+      "bg": null,
+      "fg": null,
+      "kind": "toggle",
+      "target": null,
+      "action": {
+       "type": "command",
+       "params": {
+        "program": "/usr/local/bin/hue",
+        "args": [
+         "toggle",
+         "desk"
+        ]
+       }
+      },
+      "icon_src": "lib:lucide/lightbulb",
+      "icon_fill": false,
+      "icon": "9dd9af6f17affe81838103642a3d084dd98a99b8b178b4d72457aed23d8e55b2",
+      "imported": false,
+      "state": {
+       "on": true
+      }
+     },
+     {
+      "id": "lock",
+      "x": 3,
+      "y": 0,
+      "w": 1,
+      "h": 1,
+      "label": "Lock",
+      "hue": 0,
+      "bg": 2042423,
+      "fg": 16111470,
+      "kind": "push",
+      "target": null,
+      "action": {
+       "type": "hotkey",
+       "params": {
+        "keys": [
+         "ctrl",
+         "meta",
+         "q"
+        ]
+       }
+      },
+      "icon_src": "lib:lucide/lock",
+      "icon_fill": false,
+      "icon": "854847e1658317dcc8bdb8b1d8e75862704a3bd122d2c35b495451f1d4fff2bf",
+      "imported": false,
+      "state": null
+     },
+     {
+      "id": "deploy",
+      "x": 0,
+      "y": 1,
+      "w": 2,
+      "h": 1,
+      "label": "Deploy",
+      "hue": 2,
+      "bg": null,
+      "fg": null,
+      "kind": "push",
+      "target": null,
+      "action": {
+       "type": "command",
+       "params": {
+        "program": "/Users/studio/bin/deploy.sh",
+        "args": [
+         "--prod"
+        ],
+        "cwd": "/Users/studio/site"
+       }
+      },
+      "icon_src": "lib:lucide/rocket",
+      "icon_fill": false,
+      "icon": "534e0df4ec2c873b14cbaad56ec835b6baf32dd1fa9d17cf1930a6fdfa9ad212",
+      "imported": false,
+      "state": null
+     },
+     {
+      "id": "cover",
+      "x": 2,
+      "y": 1,
+      "w": 1,
+      "h": 1,
+      "label": "Site",
+      "hue": 0,
+      "bg": null,
+      "fg": null,
+      "kind": "push",
+      "target": null,
+      "action": {
+       "type": "open",
+       "params": {
+        "target": "https://studio.example"
+       }
+      },
+      "icon_src": "img:f495cc463dd0782339519816fe25eb0cd5e53fdddb865c676917ae14be96e783",
+      "icon_fill": false,
+      "icon": "8eac0120dde936431da550aea991d9d968430e29c5e26a547f160494352cefa6",
+      "imported": false,
+      "state": null
+     },
+     {
+      "id": "more",
+      "x": 3,
+      "y": 3,
+      "w": 1,
+      "h": 1,
+      "label": "More",
+      "hue": 0,
+      "bg": null,
+      "fg": null,
+      "kind": "folder",
+      "target": "media",
+      "action": null,
+      "icon_src": "lib:lucide/folder",
+      "icon_fill": false,
+      "icon": "6f9bc78a976ba26c1251aff33e26c0926def396665790690388c0ff5189bf950",
+      "imported": false,
+      "state": null
+     }
+    ]
+   },
+   {
+    "id": "media",
+    "name": "Media",
+    "cols": 4,
+    "rows": 4,
+    "buttons": [
+     {
+      "id": "play",
+      "x": 1,
+      "y": 0,
+      "w": 1,
+      "h": 1,
+      "label": "Play",
+      "hue": 5,
+      "bg": null,
+      "fg": null,
+      "kind": "push",
+      "target": null,
+      "action": {
+       "type": "media",
+       "params": {
+        "key": "play_pause"
+       }
+      },
+      "icon_src": "lib:lucide/play",
+      "icon_fill": false,
+      "icon": "7a927512428dffa689789123a3e98c3c4ea02e18af8a3610b2e517a8607a5647",
+      "imported": false,
+      "state": null
+     },
+     {
+      "id": "louder",
+      "x": 2,
+      "y": 0,
+      "w": 1,
+      "h": 1,
+      "label": "",
+      "hue": 5,
+      "bg": null,
+      "fg": null,
+      "kind": "push",
+      "target": null,
+      "action": {
+       "type": "media",
+       "params": {
+        "key": "volume_up"
+       }
+      },
+      "icon_src": "lib:lucide/volume-2",
+      "icon_fill": false,
+      "icon": "b795d368695438f310a0c7161b8edc0f6e201c6f03010ea52372e4b86f1b7f96",
+      "imported": false,
+      "state": null
+     },
+     {
+      "id": "signoff",
+      "x": 0,
+      "y": 1,
+      "w": 1,
+      "h": 1,
+      "label": "Sign-off",
+      "hue": 7,
+      "bg": null,
+      "fg": null,
+      "kind": "push",
+      "target": null,
+      "action": {
+       "type": "text",
+       "params": {
+        "text": "Best,\nSam"
+       }
+      },
+      "icon_src": null,
+      "icon_fill": false,
+      "icon": null,
+      "imported": false,
+      "state": null
+     },
+     {
+      "id": "standup",
+      "x": 1,
+      "y": 1,
+      "w": 1,
+      "h": 1,
+      "label": "Standup",
+      "hue": 4,
+      "bg": null,
+      "fg": null,
+      "kind": "push",
+      "target": null,
+      "action": {
+       "type": "multi",
+       "params": {
+        "steps": [
+         {
+          "type": "open",
+          "params": {
+           "target": "https://meet.example/standup"
+          }
+         },
+         {
+          "type": "hotkey",
+          "params": {
+           "keys": [
+            "meta",
+            "shift",
+            "a"
+           ]
+          }
+         }
+        ],
+        "delay_ms": 500
+       }
+      },
+      "icon_src": "lib:lucide/clock",
+      "icon_fill": false,
+      "icon": "07adb749d2e089bae37c1e96a355dc5b27f89654c0e426e435da1ed5e08a04ce",
+      "imported": false,
+      "state": null
+     },
+     {
+      "id": "main",
+      "x": 3,
+      "y": 3,
+      "w": 1,
+      "h": 1,
+      "label": "Main",
+      "hue": 0,
+      "bg": null,
+      "fg": null,
+      "kind": "push",
+      "target": null,
+      "action": {
+       "type": "page",
+       "params": {
+        "page": "main"
+       }
+      },
+      "icon_src": "lib:lucide/house",
+      "icon_fill": false,
+      "icon": "69036f5c3514e7c9beaaffeac89a300d1aa924a0c8e282336c5f4cec9eb97553",
+      "imported": false,
+      "state": null
+     }
+    ]
+   }
+  ]
+ }
+}

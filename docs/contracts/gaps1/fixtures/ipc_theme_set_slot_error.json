@@ -1,0 +1,14 @@
+{
+ "params": {
+  "id": "paper",
+  "scope": "global",
+  "slot": "global"
+ },
+ "error": {
+  "code": -32602,
+  "message": "give either scope or slot, not both",
+  "data": {
+   "key": "slot"
+  }
+ }
+}

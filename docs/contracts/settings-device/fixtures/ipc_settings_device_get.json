@@ -1,0 +1,32 @@
+{
+ "params": null,
+ "result": {
+  "keys": [
+   "power.override",
+   "theme"
+  ],
+  "recent": [
+   {
+    "t_ms": 1794500030000,
+    "key": "brightness",
+    "value": 55,
+    "outcome": "unknown_key",
+    "reason": null
+   },
+   {
+    "t_ms": 1794500020000,
+    "key": "theme",
+    "value": "sunset",
+    "outcome": "rejected",
+    "reason": "unknown theme"
+   },
+   {
+    "t_ms": 1794500010000,
+    "key": "theme",
+    "value": "paper",
+    "outcome": "ok",
+    "reason": null
+   }
+  ]
+ }
+}

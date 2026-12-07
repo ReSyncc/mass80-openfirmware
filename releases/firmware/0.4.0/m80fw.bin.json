@@ -1,0 +1,26 @@
+{
+ "v": 1,
+ "project": "m80fw",
+ "version": "0.4.0",
+ "build": "7965f864c706b92b-hw",
+ "sha256": "e42372a1bd0b752ea3bed15a3ccc7f4327b684a627cd0e808be17753637db53c",
+ "size": 1391488,
+ "chip_id": 18,
+ "rev_min": 1,
+ "rev_max": 199,
+ "flash": {
+  "size_mb": 8,
+  "mode": "dio",
+  "freq_mhz": 40
+ },
+ "proto": 1,
+ "idf": "v5.5.1",
+ "built": "Dec  4 2026 03:20:51",
+ "made_by": "tools/hw/preflight.sh (scripts/release-firmware.sh)",
+ "source": {
+  "commit": "0e75b86a0688523a6f74139c95a13b9437798d80",
+  "proof": "checkout",
+  "note": "the checkout was clean at this commit and nothing under firmware/ or ref/components was newer than the image",
+  "proto_from": "the checkout's firmware/components/services/hello_codec.c (clean, older than the image)"
+ }
+}

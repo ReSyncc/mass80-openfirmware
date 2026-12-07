@@ -1,0 +1,13 @@
+/*
+ * Review board chrome around the keyboard screens (index.html?board=<name>&theme=<id>). Not part of the keyboard
+ * and not a component: a neutral page for showing four 480 x 480 screens to the owner as one PNG. Its colours are
+ * fixed on purpose so every theme is judged against the same surround.
+ */
+
+html.board-page, body.board-page { margin: 0; background: #0c0d10; }
+.board { box-sizing: border-box; width: 1040px; padding: 32px; color: #f1f2f4; font-family: system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif; }
+.board h1 { margin: 0 0 24px; font: 600 28px/36px system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif; letter-spacing: -0.01em; }
+.board-grid { display: grid; grid-template-columns: 480px 480px; gap: 16px; }
+.board figure { margin: 0; }
+.board .frame { width: 480px; height: 480px; overflow: hidden; border-radius: 10px; outline: 1px solid rgba(255, 255, 255, 0.12); }
+.board figcaption { margin-top: 8px; font: 500 14px/20px system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif; color: #8a90a0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

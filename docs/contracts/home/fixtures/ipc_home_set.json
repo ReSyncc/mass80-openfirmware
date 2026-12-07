@@ -1,0 +1,61 @@
+{
+  "params": {
+    "widgets": [
+      {
+        "kind": "stats",
+        "keys": [
+          "cpu",
+          "mem",
+          "cpu_temp"
+        ]
+      }
+    ]
+  },
+  "result": {
+    "media": true,
+    "widgets": [
+      {
+        "kind": "stats",
+        "keys": [
+          "cpu",
+          "mem",
+          "cpu_temp"
+        ]
+      }
+    ],
+    "sound": true,
+    "sound_level": true,
+    "stat_keys": [
+      {
+        "key": "cpu",
+        "label": "CPU",
+        "hue": 6
+      },
+      {
+        "key": "gpu",
+        "label": "GPU",
+        "hue": 7
+      },
+      {
+        "key": "mem",
+        "label": "MEM",
+        "hue": 4
+      },
+      {
+        "key": "gpu_mem",
+        "label": "GPU MEM",
+        "hue": 7
+      },
+      {
+        "key": "cpu_temp",
+        "label": "TEMP",
+        "hue": 1
+      },
+      {
+        "key": "gpu_temp",
+        "label": "GPU TEMP",
+        "hue": 1
+      }
+    ]
+  }
+}

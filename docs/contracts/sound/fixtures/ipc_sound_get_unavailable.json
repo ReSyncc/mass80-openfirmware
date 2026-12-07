@@ -1,0 +1,19 @@
+{
+  "params": null,
+  "result": {
+    "enabled": true,
+    "level_bar": true,
+    "capability": {
+      "level": "unavailable",
+      "reason": "not_supported",
+      "message": "Sound controls are not available on this system",
+      "source": "none",
+      "volume": null,
+      "mute": null,
+      "microphone": null
+    },
+    "output": null,
+    "input": null,
+    "device": null
+  }
+}

@@ -1,0 +1,37 @@
+/* design/components/desktop/panel.md and the setting row of list-and-table.md. Tokens only. */
+.panel {
+  box-sizing: border-box;
+  min-width: 0;
+  padding: var(--m80-space-5);
+  border-radius: var(--m80-radius-desktop-panel);
+  background: var(--m80-surface);
+  border: 1px solid var(--m80-line);
+  color: var(--m80-text);
+}
+.head { display: flex; align-items: center; gap: var(--m80-space-3); min-height: 24px; }
+.head h2 { flex: 1 1 auto; min-width: 0; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--m80-type-desktop-emphasis-size); line-height: var(--m80-type-desktop-emphasis-line); font-weight: var(--m80-weight-semibold); }
+.right { display: flex; align-items: center; justify-content: flex-end; flex: none; gap: var(--m80-space-2); color: var(--m80-muted); font-size: var(--m80-type-desktop-caption-size); line-height: var(--m80-type-desktop-caption-line); }
+.head.keepTitle h2 { flex: none; }
+.head.keepTitle .right { flex: 0 1 auto; min-width: 0; }
+.description { margin: var(--m80-space-2) 0 0; color: var(--m80-muted); }
+.body { margin-top: var(--m80-space-4); }
+.description + .body { margin-top: var(--m80-space-4); }
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  gap: var(--m80-space-2) var(--m80-space-4);
+  min-height: var(--m80-size-desktop-row);
+  padding: var(--m80-space-2) 0;
+}
+.row + .row { border-top: 1px solid var(--m80-line); }
+.text { display: flex; flex-direction: column; flex: 1 1 160px; min-width: 0; }
+.label { color: var(--m80-text); font-weight: var(--m80-weight-medium); }
+.caption { color: var(--m80-muted); font-size: var(--m80-type-desktop-caption-size); line-height: var(--m80-type-desktop-caption-line); font-weight: var(--m80-weight-regular); }
+.captionError { color: var(--m80-error); }
+.control { display: flex; align-items: center; justify-content: flex-end; flex: none; gap: var(--m80-space-2); max-width: 100%; }
+.disabled .label { color: var(--m80-muted); }
+label.row { cursor: pointer; }

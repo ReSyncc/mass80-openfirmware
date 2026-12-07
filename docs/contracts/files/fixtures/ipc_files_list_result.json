@@ -1,0 +1,23 @@
+{
+ "entries": [
+  {
+   "name": "archive",
+   "size": 0,
+   "dir": true,
+   "mtime": 1794441600
+  },
+  {
+   "name": "cat.png",
+   "size": 48213,
+   "dir": false,
+   "mtime": 1794528617
+  },
+  {
+   "name": "dog.jpg",
+   "size": 1048576,
+   "dir": false,
+   "mtime": 1794529001
+  }
+ ],
+ "truncated": false
+}

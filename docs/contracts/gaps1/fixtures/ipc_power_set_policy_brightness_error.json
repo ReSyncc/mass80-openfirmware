@@ -1,0 +1,14 @@
+{
+ "params": {
+  "policy": {
+   "brightness": 101
+  }
+ },
+ "error": {
+  "code": -32602,
+  "message": "invalid value for \"brightness\"",
+  "data": {
+   "key": "brightness"
+  }
+ }
+}

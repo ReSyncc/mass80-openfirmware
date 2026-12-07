@@ -1,0 +1,7 @@
+# The managed components the target used are vendored (exact versions) in ../components:
+#   lvgl/lvgl 9.2.2, espressif/esp_lvgl_port 2.7.0, espressif/esp_tinyusb 1.7.6~2,
+#   espressif/tinyusb 0.19.0~2, espressif/esp_lcd_st7701 1.1.5,
+#   espressif/esp_lcd_touch_ft5x06 1.1.0, espressif/esp_lcd_touch 1.2.1, cmake_utilities 0.5.3
+# (the component manager re-resolved transitive deps to the newest lvgl/tinyusb otherwise).
+dependencies:
+  idf: ">=5.5"

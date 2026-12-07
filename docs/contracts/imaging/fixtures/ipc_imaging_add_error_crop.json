@@ -1,0 +1,18 @@
+{
+  "params": {
+    "path": "/Users/me/Pictures/field.jpg",
+    "crop": {
+      "x": 1200,
+      "y": 0,
+      "size": 3024
+    }
+  },
+  "error": {
+    "code": -32602,
+    "message": "the crop square leaves the picture (4032 x 3024)",
+    "data": {
+      "key": "crop",
+      "reason": "outside"
+    }
+  }
+}

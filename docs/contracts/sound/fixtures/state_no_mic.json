@@ -1,0 +1,13 @@
+{
+  "chan": 9,
+  "kind": 0,
+  "method": 1,
+  "payload": {
+    "on": true,
+    "hud": true,
+    "name": "External Headphones",
+    "vol": 30,
+    "muted": false,
+    "mic": false
+  }
+}

@@ -1,0 +1,7 @@
+{
+ "params": null,
+ "error": {
+  "code": -32003,
+  "message": "the keyboard's firmware cannot clear ghosting"
+ }
+}

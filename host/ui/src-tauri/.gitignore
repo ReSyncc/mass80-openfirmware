@@ -1,0 +1,4 @@
+# The sidecars scripts/bundle.mjs stages for a release build (binaries/<name>-<target triple>[.exe]).
+/binaries/
+# The keyboard firmware scripts/bundle.mjs --firmware stages for a release build (m80fw.bin and its manifest).
+/firmware/

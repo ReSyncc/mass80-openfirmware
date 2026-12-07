@@ -1,0 +1,20 @@
+.panel { display: flex; flex-direction: column; min-height: 0; height: 100%; padding: 0; overflow: hidden; }
+.body { flex: 1; min-height: 0; overflow: auto; padding: var(--m80-space-5); display: flex; flex-direction: column; gap: var(--m80-space-3); }
+.body :global(.field) { margin-bottom: 0; }
+.empty { flex: 1; display: flex; align-items: center; justify-content: center; text-align: center; padding: var(--m80-space-5); }
+.empty p { margin: 0; }
+.head { display: flex; align-items: center; gap: var(--m80-space-3); min-height: 40px; }
+.headText { flex: 1; min-width: 0; }
+.name { font-size: var(--m80-type-desktop-emphasis-size); line-height: var(--m80-type-desktop-emphasis-line); font-weight: var(--m80-weight-semibold); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.caption { font-size: var(--m80-type-desktop-caption-size); line-height: var(--m80-type-desktop-caption-line); color: var(--m80-muted); }
+.importedCaption { margin: calc(var(--m80-space-2) - var(--m80-space-3)) 0 0; font-size: var(--m80-type-desktop-caption-size); line-height: var(--m80-type-desktop-caption-line); color: var(--m80-text-2); }
+.fieldLabel { font-size: var(--m80-type-desktop-caption-size); line-height: var(--m80-type-desktop-caption-line); font-weight: var(--m80-weight-medium); color: var(--m80-muted); }
+.actions { flex: none; display: flex; align-items: center; gap: var(--m80-space-2); padding: var(--m80-space-3) var(--m80-space-5) var(--m80-space-5); border-top: 1px solid var(--m80-line); background: var(--m80-surface); }
+.spacer { flex: 1; }
+.result { padding: var(--m80-space-3); border-radius: var(--m80-radius-desktop-control); background: var(--m80-surface-2); }
+.resultLine { display: flex; align-items: center; gap: var(--m80-space-2); }
+.log { margin: var(--m80-space-2) 0 0; max-height: calc(6 * var(--m80-type-desktop-caption-line)); overflow: auto; font-family: var(--m80-font-mono); font-size: var(--m80-type-desktop-caption-size); line-height: var(--m80-type-desktop-caption-line); white-space: pre-wrap; color: var(--m80-text-2); }
+.glyphOk { color: var(--m80-ok); display: flex; }
+.glyphError { color: var(--m80-error); display: flex; }
+.glyphOff { color: var(--m80-off); display: flex; }
+.glyphMuted { color: var(--m80-muted); display: flex; }

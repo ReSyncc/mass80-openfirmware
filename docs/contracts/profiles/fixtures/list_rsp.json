@@ -1,0 +1,24 @@
+{
+ "chan": 7,
+ "kind": 1,
+ "method": 6,
+ "payload": {
+  "profiles": [
+   {
+    "host_id": "000102030405060708090a0b0c0d0e0f",
+    "name": "Work Mac",
+    "rev": "ba334df4ccf02199",
+    "bytes": 131,
+    "last_used": 1794500000
+   },
+   {
+    "host_id": "a0a1a2a3a4a5a6a7a8a9aaabacadaeaf",
+    "name": "Studio Mac",
+    "rev": "afeb709bae33cfc5",
+    "bytes": 131,
+    "last_used": 1794413600
+   }
+  ],
+  "more": false
+ }
+}

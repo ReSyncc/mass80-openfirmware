@@ -1,0 +1,67 @@
+# m80fw build configuration (ESP-IDF v5.5.1, ESP32-P4).
+# Where a choice affects hardware bring-up it mirrors the stock firmware as recovered in ref/sdkconfig.defaults,
+# because that is the configuration the emulator (emu/) is known to run.
+# Real-hardware overlay: sdkconfig.hw (USB CDC transport) -- see README "Custom firmware".
+
+# --- chip, flash, partitions --------------------------------------------------------------------------------
+CONFIG_IDF_TARGET="esp32p4"
+# 8 MB: the real unit's flash (re/FINDINGS.md section 9: manufacturer 0x85, device 0x2017); the stock image header
+# says 8 MB too. firmware/CMakeLists.txt refuses to build with anything else (a stale firmware/sdkconfig: delete it).
+CONFIG_ESPTOOLPY_FLASHSIZE_8MB=y
+# partitions.csv generates a table byte-identical to the vendor one (tests/test_flash_layout.py); ESP-IDF's
+# app_check_size step fails the build if m80fw.bin outgrows the factory slot (0x500000)
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
+CONFIG_PARTITION_TABLE_OFFSET=0x8000
+
+# --- build -------------------------------------------------------------------------------------------------
+# -Og like the stock image (keeps emulator traces readable, matches symbol-matching experience)
+CONFIG_COMPILER_OPTIMIZATION_DEBUG=y
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=8192
+
+# --- PSRAM: 32 MB HEX PSRAM at 200 MHz, as stock (200 MHz is an "experimental" option in v5.5) ---------------
+CONFIG_IDF_EXPERIMENTAL_FEATURES=y
+CONFIG_SPIRAM=y
+CONFIG_SPIRAM_SPEED_200M=y
+
+# --- console / time -------------------------------------------------------------------------------------------
+# UART0 console only; the default secondary USB-Serial-JTAG console is off (stock has none, emu/ has no model)
+CONFIG_ESP_CONSOLE_SECONDARY_NONE=y
+# gettimeofday() from esp_timer only (time comes from the host via TIME_SET; no RTC dependence, deterministic in emu/)
+CONFIG_LIBC_TIME_SYSCALL_USE_HRT=y
+# FreeRTOS tick 100 Hz (stock)
+CONFIG_FREERTOS_HZ=100
+
+# --- SD card (FAT) ----------------------------------------------------------------------------------------------
+# Long file names (heap buffer) and UTF-8 at the FatFs API: the files channel (components/files) stores and lists
+# names exactly as the host sends them. An existing firmware/sdkconfig keeps its old values: delete it to apply.
+CONFIG_FATFS_LFN_HEAP=y
+CONFIG_FATFS_MAX_LFN=255
+CONFIG_FATFS_API_ENCODING_UTF_8=y
+# --- drivers ----------------------------------------------------------------------------------------------------
+# touch uses the legacy I2C driver, like stock (the emulator's I2C model was validated against it)
+CONFIG_I2C_SKIP_LEGACY_CONFLICT_CHECK=y
+
+# --- LVGL 9.2.2 -------------------------------------------------------------------------------------------------
+CONFIG_LV_COLOR_DEPTH_16=y
+CONFIG_LV_OS_FREERTOS=y
+CONFIG_LV_USE_CLIB_MALLOC=y
+CONFIG_LV_DRAW_SW_DRAW_UNIT_CNT=2
+CONFIG_LV_THEME_DEFAULT_DARK=y
+# Fonts: the UI draws only its own generated Geist / Geist Mono / Alexandria fonts (components/ui/fonts, the type
+# roles of ui_type.h); none of LVGL's. LVGL still needs a default font (LV_FONT_DEFAULT, for text nobody styled):
+# UNSCII 8, the smallest built-in (about 1 KB). The ui theme gives every screen type.text-m, safe mode and the ambient
+# clock set their fonts explicitly, so it is never drawn. Montserrat 14 is on by LVGL's default: off explicitly.
+# An existing firmware/sdkconfig keeps its old font options (the ui component warns): delete it to apply.
+# CONFIG_LV_FONT_MONTSERRAT_14 is not set
+CONFIG_LV_FONT_DEFAULT_UNSCII_8=y
+CONFIG_LV_USE_SYSMON=n
+CONFIG_LV_USE_PERF_MONITOR=n
+
+# --- host link --------------------------------------------------------------------------------------------------
+# UART1 transport by default (emulator). sdkconfig.hw switches to USB CDC for real hardware.
+CONFIG_M80_LINK_TRANSPORT_UART=y
+# Always build TinyUSB CDC so the USB backend is compile-checked in every build (it stays uninitialised here).
+CONFIG_TINYUSB_CDC_ENABLED=y
+# stock uses the full-speed OTG port
+CONFIG_TINYUSB_RHPORT_FS=y

@@ -1,0 +1,42 @@
+{
+ "params": {
+  "job_id": 7
+ },
+ "result": {
+  "v": 1,
+  "job": null,
+  "recovery": null,
+  "bundled": {
+   "source": "bundled",
+   "project": "m80fw",
+   "version": "0.3.0",
+   "build": "1a2b3c4d5e6f7a8b-hw",
+   "sha256": "04dacefa1bff0d84289c49e2a12d75640bc65964e9b320cbbd0de33654f2a060",
+   "size": 1123456,
+   "idf": "v5.5.1",
+   "built": "Nov 14 2026 09:32:00",
+   "path": null
+  },
+  "previous": {
+   "source": "previous",
+   "project": "m80fw",
+   "version": "0.2.0",
+   "build": "e82efec393f8f089-hw",
+   "sha256": "26f9028eeb6b1062c6d9b512f9782ffac22a2fb4c12cb8191680ff1cbd24011b",
+   "size": 1098752,
+   "idf": "v5.5.1",
+   "built": "Nov 13 2026 18:05:12",
+   "path": null
+  },
+  "keyboard": {
+   "device_id": "a1b2c3d4e5f6",
+   "linked": true,
+   "fw": "m80fw",
+   "fw_ver": "0.3.0",
+   "build": "1a2b3c4d5e6f7a8b-hw",
+   "console": false,
+   "recorded": true
+  },
+  "offer": "up_to_date"
+ }
+}

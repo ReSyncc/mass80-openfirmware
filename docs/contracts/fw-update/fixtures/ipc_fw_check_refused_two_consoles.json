@@ -1,0 +1,35 @@
+{
+ "params": {
+  "source": {
+   "kind": "bundled"
+  }
+ },
+ "result": {
+  "source": {
+   "kind": "bundled"
+  },
+  "image": {
+   "source": "bundled",
+   "project": "m80fw",
+   "version": "0.3.0",
+   "build": "1a2b3c4d5e6f7a8b-hw",
+   "sha256": "04dacefa1bff0d84289c49e2a12d75640bc65964e9b320cbbd0de33654f2a060",
+   "size": 1123456,
+   "idf": "v5.5.1",
+   "built": "Nov 14 2026 09:32:00",
+   "path": null
+  },
+  "keyboard": null,
+  "verdict": "refused",
+  "route": null,
+  "refusals": [
+   {
+    "kind": "two_consoles",
+    "text": "Another Espressif device is connected.",
+    "next": "Unplug it, then update.",
+    "detail": "/dev/cu.usbmodem21401, /dev/cu.usbmodem1101"
+   }
+  ],
+  "notes": []
+ }
+}

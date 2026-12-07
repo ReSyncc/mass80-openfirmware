@@ -1,0 +1,303 @@
+{
+ "before": [
+  "/pictures/",
+  "/pictures/desk.jpg",
+  "/pictures/Lamp.png",
+  "/wallpapers/",
+  "/notes.txt",
+  "/m80tmp/"
+ ],
+ "cases": [
+  {
+   "name": "move_file",
+   "from": "/pictures/desk.jpg",
+   "to": "/wallpapers/desk.jpg",
+   "result": "ok",
+   "after": [
+    "/pictures/",
+    "/pictures/Lamp.png",
+    "/wallpapers/",
+    "/wallpapers/desk.jpg",
+    "/notes.txt",
+    "/m80tmp/"
+   ]
+  },
+  {
+   "name": "rename_in_place",
+   "from": "/notes.txt",
+   "to": "/todo.txt",
+   "result": "ok",
+   "after": [
+    "/pictures/",
+    "/pictures/desk.jpg",
+    "/pictures/Lamp.png",
+    "/wallpapers/",
+    "/todo.txt",
+    "/m80tmp/"
+   ]
+  },
+  {
+   "name": "move_directory",
+   "from": "/pictures",
+   "to": "/wallpapers/pictures",
+   "result": "ok",
+   "after": [
+    "/wallpapers/",
+    "/wallpapers/pictures/",
+    "/wallpapers/pictures/desk.jpg",
+    "/wallpapers/pictures/Lamp.png",
+    "/notes.txt",
+    "/m80tmp/"
+   ]
+  },
+  {
+   "name": "case_only",
+   "from": "/pictures/Lamp.png",
+   "to": "/pictures/lamp.png",
+   "result": "ok",
+   "after": [
+    "/pictures/",
+    "/pictures/desk.jpg",
+    "/pictures/lamp.png",
+    "/wallpapers/",
+    "/notes.txt",
+    "/m80tmp/"
+   ]
+  },
+  {
+   "name": "same_path",
+   "from": "/notes.txt",
+   "to": "/notes.txt",
+   "result": "ok",
+   "after": [
+    "/pictures/",
+    "/pictures/desk.jpg",
+    "/pictures/Lamp.png",
+    "/wallpapers/",
+    "/notes.txt",
+    "/m80tmp/"
+   ]
+  },
+  {
+   "name": "missing_from",
+   "from": "/nope.txt",
+   "to": "/yes.txt",
+   "result": {
+    "code": 4,
+    "msg": "not found"
+   },
+   "after": [
+    "/pictures/",
+    "/pictures/desk.jpg",
+    "/pictures/Lamp.png",
+    "/wallpapers/",
+    "/notes.txt",
+    "/m80tmp/"
+   ]
+  },
+  {
+   "name": "to_exists",
+   "from": "/notes.txt",
+   "to": "/pictures/desk.jpg",
+   "result": {
+    "code": 2,
+    "msg": "to: already exists"
+   },
+   "after": [
+    "/pictures/",
+    "/pictures/desk.jpg",
+    "/pictures/Lamp.png",
+    "/wallpapers/",
+    "/notes.txt",
+    "/m80tmp/"
+   ]
+  },
+  {
+   "name": "to_exists_other_case",
+   "from": "/notes.txt",
+   "to": "/pictures/DESK.JPG",
+   "result": {
+    "code": 2,
+    "msg": "to: already exists"
+   },
+   "after": [
+    "/pictures/",
+    "/pictures/desk.jpg",
+    "/pictures/Lamp.png",
+    "/wallpapers/",
+    "/notes.txt",
+    "/m80tmp/"
+   ]
+  },
+  {
+   "name": "to_exists_directory",
+   "from": "/notes.txt",
+   "to": "/wallpapers",
+   "result": {
+    "code": 2,
+    "msg": "to: already exists"
+   },
+   "after": [
+    "/pictures/",
+    "/pictures/desk.jpg",
+    "/pictures/Lamp.png",
+    "/wallpapers/",
+    "/notes.txt",
+    "/m80tmp/"
+   ]
+  },
+  {
+   "name": "no_parent",
+   "from": "/notes.txt",
+   "to": "/archive/notes.txt",
+   "result": {
+    "code": 4,
+    "msg": "parent directory does not exist"
+   },
+   "after": [
+    "/pictures/",
+    "/pictures/desk.jpg",
+    "/pictures/Lamp.png",
+    "/wallpapers/",
+    "/notes.txt",
+    "/m80tmp/"
+   ]
+  },
+  {
+   "name": "parent_is_file",
+   "from": "/pictures/desk.jpg",
+   "to": "/notes.txt/desk.jpg",
+   "result": {
+    "code": 2,
+    "msg": "to: parent is not a directory"
+   },
+   "after": [
+    "/pictures/",
+    "/pictures/desk.jpg",
+    "/pictures/Lamp.png",
+    "/wallpapers/",
+    "/notes.txt",
+    "/m80tmp/"
+   ]
+  },
+  {
+   "name": "into_itself",
+   "from": "/pictures",
+   "to": "/pictures/old/pictures",
+   "result": {
+    "code": 2,
+    "msg": "to: inside from"
+   },
+   "after": [
+    "/pictures/",
+    "/pictures/desk.jpg",
+    "/pictures/Lamp.png",
+    "/wallpapers/",
+    "/notes.txt",
+    "/m80tmp/"
+   ]
+  },
+  {
+   "name": "root_from",
+   "from": "/",
+   "to": "/x",
+   "result": {
+    "code": 5,
+    "msg": "cannot rename the root"
+   },
+   "after": [
+    "/pictures/",
+    "/pictures/desk.jpg",
+    "/pictures/Lamp.png",
+    "/wallpapers/",
+    "/notes.txt",
+    "/m80tmp/"
+   ]
+  },
+  {
+   "name": "root_to",
+   "from": "/notes.txt",
+   "to": "/",
+   "result": {
+    "code": 5,
+    "msg": "cannot rename the root"
+   },
+   "after": [
+    "/pictures/",
+    "/pictures/desk.jpg",
+    "/pictures/Lamp.png",
+    "/wallpapers/",
+    "/notes.txt",
+    "/m80tmp/"
+   ]
+  },
+  {
+   "name": "reserved_from",
+   "from": "/m80tmp",
+   "to": "/x",
+   "result": {
+    "code": 5,
+    "msg": "reserved path"
+   },
+   "after": [
+    "/pictures/",
+    "/pictures/desk.jpg",
+    "/pictures/Lamp.png",
+    "/wallpapers/",
+    "/notes.txt",
+    "/m80tmp/"
+   ]
+  },
+  {
+   "name": "reserved_to",
+   "from": "/notes.txt",
+   "to": "/M80TMP/notes.txt",
+   "result": {
+    "code": 5,
+    "msg": "reserved path"
+   },
+   "after": [
+    "/pictures/",
+    "/pictures/desk.jpg",
+    "/pictures/Lamp.png",
+    "/wallpapers/",
+    "/notes.txt",
+    "/m80tmp/"
+   ]
+  },
+  {
+   "name": "bad_to",
+   "from": "/notes.txt",
+   "to": "/notes?.txt",
+   "result": {
+    "code": 2,
+    "msg_prefix": "to: "
+   },
+   "after": [
+    "/pictures/",
+    "/pictures/desk.jpg",
+    "/pictures/Lamp.png",
+    "/wallpapers/",
+    "/notes.txt",
+    "/m80tmp/"
+   ]
+  },
+  {
+   "name": "bad_from",
+   "from": "notes.txt",
+   "to": "/x.txt",
+   "result": {
+    "code": 2,
+    "msg_prefix": "from: "
+   },
+   "after": [
+    "/pictures/",
+    "/pictures/desk.jpg",
+    "/pictures/Lamp.png",
+    "/wallpapers/",
+    "/notes.txt",
+    "/m80tmp/"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,33 @@
+{
+ "params": null,
+ "result": {
+  "service": {
+   "version": "0.2.0",
+   "pid": 51515,
+   "uptime_ms": 2507,
+   "ipc_path": "/Users/me/Library/Application Support/dev.m80.m80d/m80d.sock",
+   "config_path": "/Users/me/Library/Application Support/dev.m80.m80d/config.toml"
+  },
+  "link": {
+   "state": "waiting",
+   "endpoint": "auto (usb 303a:4001)",
+   "generation": 3,
+   "attempt": 4,
+   "retry_in_ms": 2000,
+   "last_error": "could not open /dev/cu.usbmodem1101: Resource busy (os error 16)"
+  },
+  "stats_stream": {
+   "active": false,
+   "interval_ms": 1000,
+   "keys": null
+  },
+  "last_stats": null
+ },
+ "decoded_defaults": {
+  "api_major": 1,
+  "exe": null,
+  "started_by": "other",
+  "log_path": null,
+  "problems": []
+ }
+}

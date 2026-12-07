@@ -1,0 +1,69 @@
+{
+ "argv": [
+  "diagnose",
+  "--json",
+  "--log-lines",
+  "20"
+ ],
+ "exit_code": 0,
+ "stdout_json": {
+  "v": 1,
+  "version": "0.2.0",
+  "exe": "/Applications/MASS80 Manager.app/Contents/MacOS/m80d",
+  "endpoint": "/Users/me/Library/Application Support/dev.m80.m80d/m80d.sock",
+  "answering": false,
+  "pid": null,
+  "lock": {
+   "path": "/Users/me/Library/Application Support/dev.m80.m80d/m80d.lock",
+   "pid": 4242,
+   "alive": false
+  },
+  "launchd": {
+   "label": "dev.m80.m80d",
+   "loaded": true,
+   "pid": null,
+   "last_exit": {
+    "code": 4
+   }
+  },
+  "exit_record": {
+   "v": 1,
+   "pid": 4242,
+   "version": "0.2.0",
+   "started_ms": 1794528614000,
+   "ended_ms": 1794528614012,
+   "code": 4,
+   "reason": "config_invalid",
+   "message": "invalid config /Users/me/Library/Application Support/dev.m80.m80d/config.toml: TOML parse error at line 3, column 9\n  |\n3 | level = \n  |         ^\nstring values must be quoted, expected literal string",
+   "file": "/Users/me/Library/Application Support/dev.m80.m80d/config.toml",
+   "line": 3,
+   "holder_pid": null
+  },
+  "config": {
+   "path": "/Users/me/Library/Application Support/dev.m80.m80d/config.toml",
+   "ok": false,
+   "error": "invalid config /Users/me/Library/Application Support/dev.m80.m80d/config.toml: TOML parse error at line 3, column 9\n  |\n3 | level = \n  |         ^\nstring values must be quoted, expected literal string",
+   "line": 3
+  },
+  "log": {
+   "path": "/Users/me/Library/Logs/m80d.log",
+   "exists": true,
+   "lines": [
+    "m80d: invalid config /Users/me/Library/Application Support/dev.m80.m80d/config.toml: TOML parse error at line 3, column 9",
+    "  |",
+    "3 | level = ",
+    "  |         ^",
+    "string values must be quoted, expected literal string"
+   ],
+   "truncated": false
+  },
+  "login_item": {
+   "supported": true,
+   "enabled": true,
+   "path": "/Users/me/Library/LaunchAgents/dev.m80.m80d.plist",
+   "program": "/Applications/MASS80 Manager.app/Contents/MacOS/m80d",
+   "health": "ok",
+   "mechanism": "launch_agent"
+  }
+ }
+}

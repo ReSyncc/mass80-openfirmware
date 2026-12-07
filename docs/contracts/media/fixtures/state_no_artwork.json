@@ -1,0 +1,14 @@
+{
+  "chan": 8,
+  "kind": 0,
+  "method": 1,
+  "payload": {
+    "form": "no_artwork",
+    "track": 8,
+    "playing": true,
+    "title": "Night radio – live",
+    "artist": "Radio Café",
+    "source": "CHROME",
+    "app": "Chrome"
+  }
+}

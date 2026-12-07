@@ -1,0 +1,23 @@
+{
+ "result": {
+  "t_ms": 1794648641000,
+  "button": "deploy",
+  "label": "Deploy",
+  "page": "main",
+  "action": {
+   "type": "command",
+   "params": {
+    "program": "/Users/studio/bin/deploy.sh",
+    "args": [
+     "--prod"
+    ],
+    "cwd": "/Users/studio/site"
+   }
+  },
+  "source": "press",
+  "ok": false,
+  "result": "failed",
+  "detail": "exit code 1",
+  "ms": 2310
+ }
+}

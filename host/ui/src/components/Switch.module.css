@@ -1,0 +1,76 @@
+/* design/components/desktop/switch.md. Track 36 x 20, padding 2, 1 px rim; knob 14 x 14, off at the left and on at the right
+   (a 16 px slide); hit area 44 x 32 around the track; checkbox box 16 x 16 and its label 8 after it. Tokens only. */
+.switch {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  box-sizing: border-box;
+  width: 36px;
+  height: 20px;
+  margin: 0;
+  padding: 2px;
+  border-radius: min(var(--m80-radius-desktop-control), 10px);
+  background: var(--m80-surface-2);
+  border: 1px solid var(--m80-line);
+  cursor: pointer;
+  appearance: none;
+  transition: background-color var(--m80-motion-desktop-hover) var(--m80-motion-desktop-ease-leave);
+}
+/* the hit area: 44 x 32 centred on the track */
+.switch::after { content: ""; position: absolute; left: -4px; right: -4px; top: -6px; bottom: -6px; }
+.knob {
+  display: block;
+  width: 14px;
+  height: 14px;
+  border-radius: max(calc(min(var(--m80-radius-desktop-control), 10px) - 3px), 1px);
+  background: var(--m80-off);
+  transition: transform var(--m80-motion-desktop-hover) var(--m80-motion-desktop-ease-enter);
+}
+.switch:hover:not(:disabled):not([aria-checked="true"]):not([aria-disabled="true"]),
+.switch:active:not(:disabled):not([aria-checked="true"]):not([aria-disabled="true"]) {
+  background: var(--m80-raise);
+  transition-timing-function: var(--m80-motion-desktop-ease-enter);
+}
+.switch[aria-checked="true"] { background: var(--m80-accent); border-color: var(--m80-accent); }
+.switch[aria-checked="true"] .knob { background: var(--m80-on-accent); transform: translateX(16px); }
+.switch:disabled, .switch[aria-disabled="true"] { background: var(--m80-surface); border-color: var(--m80-line); cursor: default; }
+.switch:disabled .knob, .switch[aria-disabled="true"] .knob { background: var(--m80-off); }
+
+.check {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--m80-space-2);
+  min-height: 28px;
+  color: var(--m80-text-2);
+  font-size: var(--m80-type-desktop-body-size);
+  line-height: var(--m80-type-desktop-body-line);
+  font-weight: var(--m80-weight-regular);
+  cursor: pointer;
+  transition: color var(--m80-motion-desktop-hover) var(--m80-motion-desktop-ease-leave);
+}
+.check:hover { color: var(--m80-text); }
+.box {
+  flex: none;
+  box-sizing: border-box;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  border-radius: max(calc(var(--m80-radius-desktop-control) - 4px), 0px);
+  background: var(--m80-surface-2);
+  border: 1px solid var(--m80-line);
+  appearance: none;
+  cursor: inherit;
+  transition: background-color var(--m80-motion-desktop-hover) var(--m80-motion-desktop-ease-leave);
+}
+.check:hover .box:not(:checked):not(:disabled), .box:active:not(:checked):not(:disabled) { background: var(--m80-raise); }
+.box:checked { background: var(--m80-accent); border-color: var(--m80-accent); }
+.box:disabled { background: var(--m80-surface); border-color: var(--m80-line); }
+/* the check glyph sits over the box */
+.glyph { position: absolute; left: 2px; top: 50%; display: none; width: 12px; height: 12px; margin-top: -6px; color: var(--m80-on-accent); }
+.glyph svg { display: block; }
+.box:checked + .glyph { display: block; }
+.box:checked:disabled + .glyph { color: var(--m80-off); }
+.checkOff { color: var(--m80-off); cursor: default; }
+.checkOff:hover { color: var(--m80-off); }

@@ -1,0 +1,9 @@
+{
+ "chan": 7,
+ "kind": 3,
+ "method": 3,
+ "payload": {
+  "code": 4,
+  "msg": "missing theme.cbor"
+ }
+}

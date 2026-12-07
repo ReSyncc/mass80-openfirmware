@@ -1,0 +1,42 @@
+/* design/components/desktop/slider.md. Row 32 high; the track area is 8 high at y 12 with the bar; the thumb is 12 x 26
+   (a 6 x 20 bar inside a 3 px ring in the panel colour) centred on the fill end; the readout is at least 40 wide with a
+   12 gap. The thumb never animates. Tokens only. */
+.row { display: flex; align-items: center; gap: var(--m80-space-3); height: var(--m80-size-desktop-control); }
+.track { position: relative; flex: 1 1 auto; min-width: 0; height: 8px; --bar-lit: var(--m80-accent); --bar-track: var(--m80-track); }
+.thumb {
+  position: absolute;
+  top: -9px;
+  width: 12px;
+  height: 26px;
+  margin-left: -6px;
+  box-sizing: border-box;
+  border: 3px solid var(--m80-surface);
+  border-radius: min(var(--m80-radius-badge), 5px);
+  background: var(--m80-text);
+  background-clip: padding-box;
+  pointer-events: none;
+}
+/* the invisible native control: the whole 32 px row of the track is its target, its own thumb has no width so the
+   value maps over the full track */
+.input {
+  position: absolute;
+  left: 0;
+  top: -12px;
+  width: 100%;
+  height: var(--m80-size-desktop-control);
+  margin: 0;
+  padding: 0;
+  opacity: 0;
+  cursor: pointer;
+  appearance: none;
+  background: transparent;
+}
+.input::-webkit-slider-thumb { appearance: none; width: 0; height: var(--m80-size-desktop-control); border: 0; background: transparent; }
+.input::-moz-range-thumb { width: 0; height: var(--m80-size-desktop-control); border: 0; background: transparent; }
+.input:focus-visible { outline: none; }
+.track:has(.input:focus-visible) .thumb { outline: var(--m80-size-desktop-focus-ring) solid var(--m80-accent); outline-offset: var(--m80-size-desktop-focus-gap); }
+.readout { flex: none; min-width: 40px; text-align: right; color: var(--m80-text); font-family: var(--m80-font-mono); font-size: var(--m80-type-desktop-body-size); line-height: var(--m80-type-desktop-body-line); }
+.disabled .track { --bar-lit: var(--m80-off); }
+.disabled .thumb { background: var(--m80-off); }
+.disabled .readout { color: var(--m80-muted); }
+.disabled .input { cursor: default; }

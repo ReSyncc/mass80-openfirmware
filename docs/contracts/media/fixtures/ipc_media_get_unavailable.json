@@ -1,0 +1,16 @@
+{
+  "params": null,
+  "result": {
+    "enabled": true,
+    "capability": {
+      "level": "unavailable",
+      "reason": "not_supported",
+      "message": "Now playing is not available on this system",
+      "source": "none"
+    },
+    "form": "absent",
+    "why": "unavailable",
+    "now": null,
+    "device": null
+  }
+}

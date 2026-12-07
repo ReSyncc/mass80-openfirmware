@@ -1,0 +1,11 @@
+{
+ "argv": [
+  "stop",
+  "--json"
+ ],
+ "exit_code": 0,
+ "stdout_json": {
+  "how": "not_running",
+  "pid": null
+ }
+}

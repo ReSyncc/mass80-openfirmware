@@ -1,0 +1,29 @@
+.row { display: flex; align-items: center; gap: var(--m80-space-1); min-width: 0; }
+.tabs { display: flex; gap: var(--m80-space-1); min-width: 0; overflow-x: auto; }
+.tab {
+  min-height: var(--m80-size-desktop-control); padding: 0 var(--m80-space-3); border: 0; border-radius: var(--m80-radius-desktop-control);
+  background: transparent; color: var(--m80-text-2); font: inherit; font-weight: var(--m80-weight-medium); cursor: pointer; white-space: nowrap;
+  transition: background-color var(--m80-motion-desktop-hover) var(--m80-motion-desktop-ease-leave);
+}
+.tab:hover { background: var(--m80-surface); color: var(--m80-text); }
+.tab:focus-visible { outline-offset: var(--m80-size-desktop-focus-gap); }
+.tabOn, .tabOn:hover { background: var(--m80-raise); color: var(--m80-text); }
+.rename { width: 112px; border-color: var(--m80-accent); }
+.iconBtn {
+  width: var(--m80-size-desktop-control); height: var(--m80-size-desktop-control); padding: 0; flex: none; border: 0; border-radius: var(--m80-radius-desktop-control);
+  background: transparent; color: var(--m80-muted); cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+}
+.iconBtn:hover { background: var(--m80-surface); color: var(--m80-text); }
+.iconBtn[aria-disabled="true"] { color: var(--m80-off); cursor: default; }
+.menuWrap { position: relative; }
+.menu {
+  position: absolute; top: calc(100% + 4px); left: 0; z-index: 10; min-width: 160px; padding: var(--m80-space-1);
+  background: var(--m80-surface-2); border: 1px solid var(--m80-line); border-radius: var(--m80-radius-desktop-control); box-shadow: var(--m80-shadow-desktop-float);
+  display: flex; flex-direction: column;
+}
+.item { text-align: left; min-height: 28px; padding: 0 var(--m80-space-3); border: 0; border-radius: max(calc(var(--m80-radius-desktop-control) - 2px), 0px); background: transparent; color: var(--m80-text); font: inherit; cursor: pointer; }
+.item:hover:not(:disabled), .item:focus-visible { background: var(--m80-raise); }
+.item:disabled { color: var(--m80-off); cursor: default; }
+.danger { color: var(--m80-error); }
+.options { color: var(--m80-text-2); }
+.options:hover, .options[aria-expanded="true"] { color: var(--m80-text); }

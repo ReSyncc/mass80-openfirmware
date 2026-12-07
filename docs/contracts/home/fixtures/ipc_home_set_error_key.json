@@ -1,0 +1,21 @@
+{
+  "params": {
+    "widgets": [
+      {
+        "kind": "stats",
+        "keys": [
+          "cpu",
+          "net_up",
+          "mem"
+        ]
+      }
+    ]
+  },
+  "error": {
+    "code": -32602,
+    "message": "unknown stat key \"net_up\"",
+    "data": {
+      "key": "widgets[0].keys[1]"
+    }
+  }
+}

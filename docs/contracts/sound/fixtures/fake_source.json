@@ -1,0 +1,22 @@
+{
+  "capability": {
+    "level": "full",
+    "reason": null
+  },
+  "output": {
+    "name": "MacBook Pro Speakers",
+    "transport": "built_in",
+    "volume": 0.5,
+    "volume_settable": true,
+    "muted": false,
+    "mute_settable": true
+  },
+  "input": {
+    "name": "MacBook Pro Microphone",
+    "muted": false,
+    "mute_settable": true
+  },
+  "mic_in_use": false,
+  "refuse": null,
+  "delay_ms": 0
+}

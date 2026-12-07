@@ -1,0 +1,38 @@
+[package]
+name = "m80-flash"
+description = "The firmware-update guard: the only code that talks to the keyboard's ROM downloader (docs/contracts/fw-update/ FU-S1)."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+# The fakes (FakeChip, FakeConnector, FakePorts, FakeClock, synthetic images, the pseudo-terminal console of the fake
+# ROM peer): m80d's tests enable it. Nothing behind it can reach a device.
+fake = []
+
+[dependencies]
+# The ROM downloader (espflash 4.7.0 as a library, decision A1) and the USB world (serialport 4.10.1).
+espflash.workspace = true
+serialport.workspace = true
+md-5.workspace = true
+sha2.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+# The log lines the owner's hardware checklist reads (FU-H1: the port, the reset latency, the stub, the checks).
+tracing.workspace = true
+# The USB device list (the key-matrix controller 4d57:0080 is not a serial port, and the catch's "unplugged" rule
+# needs it): the IOKit registry on macOS, sysfs on Linux, SetupAPI on Windows; it never opens a device and needs no
+# privilege. Apache-2.0 OR MIT (host/ui/THIRD-PARTY-NOTICES.md).
+nusb = { version = "=0.2.9", default-features = false }
+
+[dev-dependencies]
+m80-flash = { path = ".", features = ["fake"] }
+tempfile.workspace = true
+# The fake ROM peer's FLASH_DEFL_DATA (zlib, as the stub receives it); already in the lock through espflash.
+flate2 = "1"

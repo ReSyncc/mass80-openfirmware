@@ -1,0 +1,10 @@
+{
+ "chan": 7,
+ "kind": 2,
+ "method": 4,
+ "payload": {
+  "host_id": "000102030405060708090a0b0c0d0e0f",
+  "rev": "ba334df4ccf02199",
+  "source": "sync"
+ }
+}

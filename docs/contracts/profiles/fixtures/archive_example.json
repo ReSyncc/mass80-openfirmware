@@ -1,0 +1,57 @@
+{
+ "format": 1,
+ "kind": "m80profile",
+ "name": "Work Mac",
+ "exported_ms": 1794500000000,
+ "parts": {
+  "theme": {
+   "scope": "this_computer",
+   "this_computer": "dusk",
+   "user_themes": [
+    {
+     "format": 1,
+     "id": "dusk",
+     "name": "Dusk",
+     "scheme": "dark",
+     "switches": {
+      "tile-style": "tinted",
+      "radius": "round",
+      "bar-style": "solid",
+      "typeface": "geist"
+     },
+     "neutrals": {
+      "bg": "#050812",
+      "bg-app": "#080c18",
+      "bg-side": "#0a0f1e",
+      "surface": "#0f1628",
+      "surface-2": "#172038",
+      "raise": "#26335a",
+      "line": "#232e4d",
+      "track": "#1c2742",
+      "text": "#eef2ff",
+      "text-2": "#c3cbe6",
+      "muted": "#8693b8",
+      "off": "#5e6b91"
+     },
+     "accent": "#36d6c3",
+     "on-accent": "#061412",
+     "status": {
+      "ok": "#3ddc84",
+      "warn": "#ffb02e",
+      "error": "#ff5f57"
+     },
+     "hues": {
+      "red": "#ff5f57",
+      "orange": "#ff9a3c",
+      "yellow": "#ffd23f",
+      "green": "#4cd97b",
+      "teal": "#36d6c3",
+      "blue": "#58a6ff",
+      "purple": "#b08cff",
+      "pink": "#ff76b4"
+     }
+    }
+   ]
+  }
+ }
+}

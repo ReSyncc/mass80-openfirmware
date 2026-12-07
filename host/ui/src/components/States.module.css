@@ -1,0 +1,94 @@
+/* design/components/desktop/empty-state.md, page form (no keyboard) and states.md "USB port list": a centred column a
+   little above the middle; the wrapper's minimum height is set by the state (the space under the banners). */
+.page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  /* 32 extra px at the bottom: it sits a little above the middle */
+  padding-bottom: var(--m80-space-8);
+}
+.state {
+  width: 100%;
+  max-width: 440px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  color: var(--m80-text-2);
+}
+.state h2 { margin: var(--m80-space-4) 0 0; color: var(--m80-text); }
+.state > p { margin: var(--m80-space-2) 0 0; text-wrap: pretty; }
+.hero {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  background: var(--m80-surface-2);
+  border: 1px solid var(--m80-line);
+  border-radius: var(--m80-radius-desktop-panel);
+  color: var(--m80-text-2);
+}
+/* the checklist panel: 20 under the body, padding 16 20, steps 12 apart */
+.steps {
+  width: 100%;
+  margin: var(--m80-space-5) 0 0;
+  padding: var(--m80-space-4) var(--m80-space-5);
+  list-style: none;
+  display: grid;
+  gap: var(--m80-space-3);
+  text-align: left;
+  background: var(--m80-surface);
+  border: 1px solid var(--m80-line);
+  border-radius: var(--m80-radius-desktop-panel);
+}
+.steps li { display: flex; gap: var(--m80-space-3); color: var(--m80-text-2); text-wrap: pretty; }
+.num {
+  display: grid; place-items: center; flex: none; width: 24px; height: 24px; border-radius: 50%;
+  background: var(--m80-raise); color: var(--m80-text);
+  font-family: var(--m80-font-mono); font-size: var(--m80-type-desktop-caption-size); line-height: var(--m80-type-desktop-caption-line); font-weight: var(--m80-weight-semibold);
+}
+.actions { display: flex; justify-content: center; gap: var(--m80-space-3); margin-top: var(--m80-space-5); }
+.status {
+  margin-top: var(--m80-space-4);
+  font-family: var(--m80-font-mono);
+  font-size: var(--m80-type-desktop-caption-size);
+  line-height: var(--m80-type-desktop-caption-line);
+  color: var(--m80-muted);
+  overflow-wrap: anywhere;
+}
+.status p { margin: 0; }
+.error { margin: var(--m80-space-2) 0 0; font-size: var(--m80-type-desktop-caption-size); line-height: var(--m80-type-desktop-caption-line); color: var(--m80-error); }
+
+/* the USB port list: 440 wide, rows 56 high with hairlines, padding 0 20 */
+.ports {
+  width: 100%;
+  margin: var(--m80-space-4) 0 0;
+  padding: 0 var(--m80-space-5);
+  list-style: none;
+  text-align: left;
+  background: var(--m80-surface);
+  border: 1px solid var(--m80-line);
+  border-radius: var(--m80-radius-desktop-panel);
+}
+.port { display: flex; align-items: center; gap: var(--m80-space-3); min-height: 56px; border-top: 1px solid var(--m80-line); }
+.port:first-child { border-top: 0; }
+.portText { flex: 1; min-width: 0; }
+.portPath { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--m80-font-mono); color: var(--m80-text); }
+.portKind { display: flex; align-items: center; min-width: 0; font-size: var(--m80-type-desktop-caption-size); line-height: var(--m80-type-desktop-caption-line); }
+.dot { width: 8px; height: 8px; border-radius: 50%; flex: none; margin-right: var(--m80-space-2); }
+.dot.ok { background: var(--m80-ok); }
+.dot.warn { background: var(--m80-warn); }
+.dot.off { background: var(--m80-off); }
+.kind { color: var(--m80-text-2); white-space: nowrap; }
+.sep { color: var(--m80-muted); white-space: pre; }
+.detail { color: var(--m80-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mono { font-family: var(--m80-font-mono); }
+.pill {
+  display: inline-flex; align-items: center; flex: none; height: 24px; padding: 0 var(--m80-space-2);
+  border-radius: max(calc(var(--m80-radius-desktop-control) - 2px), 0px);
+  background: var(--m80-surface-2); border: 1px solid var(--m80-line);
+  font-size: var(--m80-type-desktop-caption-size); line-height: var(--m80-type-desktop-caption-line); font-weight: var(--m80-weight-medium); color: var(--m80-text-2);
+}
+.noPorts { margin: var(--m80-space-4) 0 0; color: var(--m80-muted); }
+.caption { margin: var(--m80-space-2) 0 0; font-size: var(--m80-type-desktop-caption-size); line-height: var(--m80-type-desktop-caption-line); color: var(--m80-muted); }

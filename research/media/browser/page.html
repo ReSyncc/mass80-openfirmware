@@ -1,0 +1,30 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>m80 media probe</title>
+<!-- A web "player": silent looping audio + the W3C Media Session API (metadata, artwork, position, action
+     handlers). Browsers forward this to the OS now-playing service. The page title mirrors its state so a
+     probe can see which commands reached the page. Files are expected next to it: silent.wav, art.jpg. -->
+<audio id="a" src="silent.wav" loop></audio>
+<script>
+const a = document.getElementById('a');
+let track = 1;
+const log = [];
+function meta(why) {
+  navigator.mediaSession.metadata = new MediaMetadata({
+    title: 'M80 Web Track ' + track, artist: 'Web Artist', album: 'Web Album',
+    artwork: [{src: 'art.jpg', sizes: '300x300', type: 'image/jpeg'}]});
+  navigator.mediaSession.playbackState = a.paused ? 'paused' : 'playing';
+  navigator.mediaSession.setPositionState({duration: 120, playbackRate: a.paused ? 0 : 1, position: a.currentTime % 120});
+  if (why) log.push(why);
+  document.title = 'track ' + track + (a.paused ? ' paused' : ' playing') + ' | ' + log.slice(-4).join(',');
+}
+for (const [act, fn] of Object.entries({
+  play: () => a.play(), pause: () => a.pause(),
+  nexttrack: () => { track++; }, previoustrack: () => { track = Math.max(1, track - 1); },
+  seekto: (d) => { a.currentTime = d.seekTime % 10; }})) {
+  navigator.mediaSession.setActionHandler(act, (d) => { fn(d); setTimeout(() => meta(act), 50); });
+}
+a.addEventListener('playing', () => meta());
+a.addEventListener('pause', () => meta());
+a.play().then(() => meta('autoplay')).catch(e => { document.title = 'autoplay blocked: ' + e.name; });
+</script>

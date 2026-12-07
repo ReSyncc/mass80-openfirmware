@@ -1,0 +1,192 @@
+[
+ {
+  "id": "command",
+  "name": "Run a command",
+  "plugin": null,
+  "state": "press",
+  "params": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "program"
+   ],
+   "properties": {
+    "program": {
+     "type": "string",
+     "title": "Program",
+     "minLength": 1,
+     "maxLength": 1024
+    },
+    "args": {
+     "type": "array",
+     "title": "Arguments",
+     "items": {
+      "type": "string",
+      "maxLength": 4096
+     },
+     "maxItems": 64
+    },
+    "cwd": {
+     "type": "string",
+     "title": "Working folder",
+     "minLength": 1,
+     "maxLength": 1024
+    },
+    "env": {
+     "type": "object",
+     "title": "Environment",
+     "maxProperties": 32,
+     "additionalProperties": {
+      "type": "string",
+      "maxLength": 4096
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "open",
+  "name": "Open a file, app or link",
+  "plugin": null,
+  "state": "press",
+  "params": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "target"
+   ],
+   "properties": {
+    "target": {
+     "type": "string",
+     "title": "Target",
+     "minLength": 1,
+     "maxLength": 2048
+    }
+   }
+  }
+ },
+ {
+  "id": "hotkey",
+  "name": "Press a hotkey",
+  "plugin": null,
+  "state": "press",
+  "params": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "keys"
+   ],
+   "properties": {
+    "keys": {
+     "type": "array",
+     "title": "Keys",
+     "items": {
+      "type": "string"
+     },
+     "minItems": 1,
+     "maxItems": 5
+    }
+   }
+  }
+ },
+ {
+  "id": "media",
+  "name": "Press a media key",
+  "plugin": null,
+  "state": "press",
+  "params": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "key"
+   ],
+   "properties": {
+    "key": {
+     "type": "string",
+     "title": "Key",
+     "enum": [
+      "play_pause",
+      "next",
+      "previous",
+      "stop",
+      "volume_up",
+      "volume_down",
+      "mute"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "text",
+  "name": "Type text",
+  "plugin": null,
+  "state": "press",
+  "params": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "text"
+   ],
+   "properties": {
+    "text": {
+     "type": "string",
+     "title": "Text",
+     "minLength": 1,
+     "maxLength": 4096
+    }
+   }
+  }
+ },
+ {
+  "id": "page",
+  "name": "Go to a page",
+  "plugin": null,
+  "state": "press",
+  "params": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "page"
+   ],
+   "properties": {
+    "page": {
+     "type": "string",
+     "title": "Page",
+     "minLength": 1,
+     "maxLength": 32
+    }
+   }
+  }
+ },
+ {
+  "id": "multi",
+  "name": "Several steps",
+  "plugin": null,
+  "state": "press",
+  "params": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "steps"
+   ],
+   "properties": {
+    "steps": {
+     "type": "array",
+     "title": "Steps",
+     "items": {
+      "type": "object"
+     },
+     "minItems": 1,
+     "maxItems": 16
+    },
+    "delay_ms": {
+     "type": "integer",
+     "title": "Delay between steps",
+     "minimum": 0,
+     "maximum": 10000
+    }
+   }
+  }
+ }
+]

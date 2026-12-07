@@ -1,0 +1,83 @@
+/* The preview and the tile grid editor (design/components/desktop/{device-preview,tile-grid-editor}.md). The
+   screen is laid out at 480 x 480 and scaled once; hit areas, rings and drag marks are drawn at app scale. */
+.frame { position: relative; flex: none; }
+.box {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--m80-radius-desktop-control);
+  background: var(--m80-bg);
+  outline: 1px solid var(--m80-line);
+}
+.screen { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.tileAbs { position: absolute; }
+.glyph { position: absolute; display: block; }
+.labelAbs {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--label);
+  font-family: var(--m80-type-mono-s-family);
+  font-weight: var(--m80-type-mono-s-weight);
+  font-size: var(--m80-type-mono-s-size);
+  letter-spacing: var(--m80-type-mono-s-tracking);
+  line-height: 20px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.lifted { opacity: 0.4; }
+
+.hits { position: absolute; inset: 0; }
+.row { display: contents; }
+.cell, .back {
+  position: absolute;
+  border-radius: calc(var(--m80-radius-tile) * 0.85);
+  box-sizing: border-box;
+}
+.occupied { cursor: grab; }
+.occupied:hover:not(.selected) { box-shadow: 0 0 0 calc(var(--m80-size-ring-gap) * 0.85) var(--m80-bg), 0 0 0 calc((var(--m80-size-ring-gap) + var(--m80-size-ring)) * 0.85) var(--m80-muted); }
+.selected { box-shadow: 0 0 0 calc(var(--m80-size-ring-gap) * 0.85) var(--m80-bg), 0 0 0 calc((var(--m80-size-ring-gap) + var(--m80-size-ring)) * 0.85) var(--m80-text); }
+.cell:focus-visible { outline: var(--m80-size-desktop-focus-ring) solid var(--m80-accent); outline-offset: var(--m80-size-desktop-focus-gap); }
+.selected:focus-visible { outline-offset: 7.1px; }
+.source { opacity: 0; }
+.empty { cursor: pointer; display: flex; align-items: center; justify-content: center; color: transparent; }
+.empty:hover, .empty:focus-visible { outline: 1px dashed var(--m80-line); outline-offset: -2px; color: var(--m80-muted); }
+.empty:focus-visible { outline: var(--m80-size-desktop-focus-ring) solid var(--m80-accent); outline-offset: var(--m80-size-desktop-focus-gap); }
+.plus { font-size: 20px; line-height: 20px; }
+.back { cursor: default; }
+
+.target {
+  position: absolute;
+  pointer-events: none;
+  border: 2px dashed var(--m80-accent);
+  border-radius: calc(var(--m80-radius-tile) * 0.85);
+  box-sizing: border-box;
+  inset-inline-end: auto;
+}
+.invalid { border-color: var(--m80-off); }
+.ghost {
+  position: absolute;
+  pointer-events: none;
+  z-index: 2;
+  box-shadow: var(--m80-shadow-desktop-float);
+  border-radius: calc(var(--m80-radius-tile) * 0.85);
+}
+.live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.tip {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  padding: var(--m80-space-2) var(--m80-space-3);
+  border-radius: var(--m80-radius-desktop-control);
+  background: var(--m80-raise);
+  color: var(--m80-text);
+  box-shadow: var(--m80-shadow-desktop-float);
+  font-size: var(--m80-type-desktop-caption-size);
+  line-height: var(--m80-type-desktop-caption-line);
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tileAbs { transition: left var(--m80-motion-desktop-panel) var(--m80-motion-desktop-ease-enter), top var(--m80-motion-desktop-panel) var(--m80-motion-desktop-ease-enter); }
+}

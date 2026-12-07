@@ -1,0 +1,79 @@
+{
+  "to_percent": [
+    {
+      "scalar": 0.0,
+      "percent": 0
+    },
+    {
+      "scalar": 0.004,
+      "percent": 0
+    },
+    {
+      "scalar": 0.0625,
+      "percent": 6
+    },
+    {
+      "scalar": 0.125,
+      "percent": 13
+    },
+    {
+      "scalar": 0.3333,
+      "percent": 33
+    },
+    {
+      "scalar": 0.4431,
+      "percent": 44
+    },
+    {
+      "scalar": 0.875,
+      "percent": 88
+    },
+    {
+      "scalar": 0.9375,
+      "percent": 94
+    },
+    {
+      "scalar": 0.996,
+      "percent": 100
+    },
+    {
+      "scalar": 1.0,
+      "percent": 100
+    },
+    {
+      "scalar": 1.5,
+      "percent": 100
+    },
+    {
+      "scalar": -0.2,
+      "percent": 0
+    }
+  ],
+  "to_scalar": [
+    {
+      "percent": 0,
+      "scalar": 0.0
+    },
+    {
+      "percent": 1,
+      "scalar": 0.01
+    },
+    {
+      "percent": 35,
+      "scalar": 0.35
+    },
+    {
+      "percent": 50,
+      "scalar": 0.5
+    },
+    {
+      "percent": 99,
+      "scalar": 0.99
+    },
+    {
+      "percent": 100,
+      "scalar": 1.0
+    }
+  ],
+  "note": "to_scalar is percent / 100 as an f32 (compare within 1e-6); percent(to_scalar(p)) == p for every p in 0..=100"
+}

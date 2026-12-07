@@ -1,0 +1,13 @@
+{
+  "chan": 9,
+  "kind": 0,
+  "method": 1,
+  "payload": {
+    "on": true,
+    "name": "Speakers (Realtek(R) Audio)",
+    "vol": 64,
+    "muted": false,
+    "mic": true,
+    "mic_muted": false
+  }
+}

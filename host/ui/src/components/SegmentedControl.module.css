@@ -1,0 +1,46 @@
+/* design/components/desktop/segmented-control.md. Track 32 high, padding 2, 1 px rim; segments 26 high, equal widths (as
+   wide as the widest label), padding 0 12, gap 8; the selected one is `raise`; hover on an unselected one changes the
+   label only. Tokens only. */
+.track {
+  display: inline-grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  box-sizing: border-box;
+  height: var(--m80-size-desktop-control);
+  padding: 2px;
+  border-radius: var(--m80-radius-desktop-control);
+  background: var(--m80-surface-2);
+  border: 1px solid var(--m80-line);
+  vertical-align: middle;
+}
+.wide { display: grid; width: 100%; }
+.segment {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--m80-space-2);
+  box-sizing: border-box;
+  height: 26px;
+  margin: 0;
+  padding: 0 var(--m80-space-3);
+  border: 0;
+  border-radius: max(calc(var(--m80-radius-desktop-control) - 3px), 0px);
+  background: transparent;
+  color: var(--m80-text-2);
+  font: inherit;
+  font-size: var(--m80-type-desktop-body-size);
+  line-height: var(--m80-type-desktop-body-line);
+  font-weight: var(--m80-weight-medium);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color var(--m80-motion-desktop-hover) var(--m80-motion-desktop-ease-leave);
+}
+.segment:hover:not(:disabled):not([aria-disabled="true"]) { color: var(--m80-text); transition-timing-function: var(--m80-motion-desktop-ease-enter); }
+.segment:active:not(:disabled):not([aria-disabled="true"]) { background: var(--m80-raise); color: var(--m80-text); }
+/* the selected fill jumps; it never slides */
+.segment[aria-checked="true"] { background: var(--m80-raise); color: var(--m80-text); }
+.segment:focus-visible { outline: var(--m80-size-desktop-focus-ring) solid var(--m80-accent); outline-offset: var(--m80-size-desktop-focus-gap); }
+.disabled { background: var(--m80-surface); }
+.track[aria-disabled="true"] .segment { color: var(--m80-off); cursor: default; }
+.track[aria-disabled="true"] .segment[aria-checked="true"] { background: var(--m80-surface-2); }
+@media (prefers-reduced-motion: reduce) { .segment { transition: none; } }

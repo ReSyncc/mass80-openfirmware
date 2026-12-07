@@ -1,0 +1,4057 @@
+{
+"0x4000037c": {
+"name": "__esp_system_init_fn_init_flash",
+"method": "funcname",
+"conf": "medium",
+"old": "0x400004d8"
+},
+"0x40000888": {
+"name": "select_rtc_slow_clk",
+"method": "strings",
+"conf": "high",
+"old": "0x40000932"
+},
+"0x4000098c": {
+"name": "esp_clk_init",
+"method": "strings",
+"conf": "high",
+"old": "0x40000a16"
+},
+"0x400011fc": {
+"name": "esp_cache_err_get_panic_info",
+"method": "strings",
+"conf": "high",
+"old": "0x40001518"
+},
+"0x4000162c": {
+"name": "panic_restart",
+"method": "callgraph",
+"conf": "medium",
+"old": "0x40001968"
+},
+"0x40001638": {
+"name": "esp_ipc_isr_init",
+"method": "exact",
+"conf": "high",
+"old": "0x40001974"
+},
+"0x4000169e": {
+"name": "print_assist_debug_details",
+"method": "strings",
+"conf": "high",
+"old": "0x40001ae4"
+},
+"0x40001776": {
+"name": "print_cache_err_details",
+"method": "strings",
+"conf": "high",
+"old": "0x40001bbc"
+},
+"0x400018a6": {
+"name": "panic_soc_fill_info",
+"method": "strings",
+"conf": "high",
+"old": "0x40001c94"
+},
+"0x40001958": {
+"name": "panic_arch_fill_info",
+"method": "strings",
+"conf": "high",
+"old": "0x40001d38"
+},
+"0x400019d2": {
+"name": "panic_print_basic_backtrace",
+"method": "strings",
+"conf": "high",
+"old": "0x40001a52"
+},
+"0x40001bca": {
+"name": "esp_hw_stack_guard_get_bounds",
+"method": "callgraph",
+"conf": "medium",
+"old": "0x40001f4c"
+},
+"0x40001c00": {
+"name": "esp_hw_stack_guard_get_fired_cpu",
+"method": "callgraph",
+"conf": "high",
+"old": "0x40001f82"
+},
+"0x40001c2c": {
+"name": "esp_hw_stack_guard_get_pc",
+"method": "callgraph",
+"conf": "medium",
+"old": "0x40001fac"
+},
+"0x40001dda": {
+"name": "esp_log_cache_get_level",
+"method": "strings",
+"conf": "high",
+"old": "0x400021ac"
+},
+"0x400020e8": {
+"name": "heap_caps_get_allocated_size",
+"method": "strings",
+"conf": "high",
+"old": "0x4000247c"
+},
+"0x40002138": {
+"name": "heap_caps_aligned_calloc",
+"method": "callgraph",
+"conf": "high",
+"old": "0x400024d8"
+},
+"0x40002180": {
+"name": "register_heap",
+"method": "strings",
+"conf": "high",
+"old": "0x40002572"
+},
+"0x400021f0": {
+"name": "heap_caps_init",
+"method": "funcname",
+"conf": "medium",
+"old": "0x400025f2"
+},
+"0x400027b0": {
+"name": "s_prepare_reserved_regions",
+"method": "funcname",
+"conf": "medium",
+"old": "0x40002c04"
+},
+"0x40002b10": {
+"name": "is_vect_desc_usable",
+"method": "strings",
+"conf": "high",
+"old": "0x400030c0"
+},
+"0x40002cc2": {
+"name": "find_desc_for_source",
+"method": "funcname",
+"conf": "medium",
+"old": "0x4000303a"
+},
+"0x400033f0": {
+"name": "esp_intr_alloc",
+"method": "callgraph",
+"conf": "high",
+"old": "0x400037e4"
+},
+"0x40003400": {
+"name": "intr_free_for_current_cpu",
+"method": "funcname",
+"conf": "medium",
+"old": "0x400037fa"
+},
+"0x400034f8": {
+"name": "esp_intr_free",
+"method": "callgraph",
+"conf": "medium",
+"old": "0x4000391c"
+},
+"0x4000355a": {
+"name": "rtcio_ll_wakeup_is_enabled",
+"method": "strings",
+"conf": "high",
+"old": "0x400039ba"
+},
+"0x40003764": {
+"name": "pmu_hp_system_init",
+"method": "strings",
+"conf": "high",
+"old": "0x40003d50"
+},
+"0x40003dde": {
+"name": "pmu_hp_system_power_param_default",
+"method": "strings",
+"conf": "high",
+"old": "0x40006cec"
+},
+"0x40003e20": {
+"name": "pmu_hp_system_clock_param_default",
+"method": "strings",
+"conf": "high",
+"old": "0x40006d32"
+},
+"0x40003e5c": {
+"name": "pmu_hp_system_digital_param_default",
+"method": "strings",
+"conf": "high",
+"old": "0x40006d72"
+},
+"0x40003e98": {
+"name": "pmu_hp_system_analog_param_default",
+"method": "strings",
+"conf": "high",
+"old": "0x40006db2"
+},
+"0x40003eda": {
+"name": "pmu_hp_system_retention_param_default",
+"method": "strings",
+"conf": "high",
+"old": "0x40006df8"
+},
+"0x40003f16": {
+"name": "pmu_lp_system_power_param_default",
+"method": "strings",
+"conf": "high",
+"old": "0x40006e38"
+},
+"0x40003f58": {
+"name": "pmu_lp_system_analog_param_default",
+"method": "strings",
+"conf": "high",
+"old": "0x40006e7e"
+},
+"0x400040a6": {
+"name": "esp_clk_tree_lp_fast_get_freq_hz",
+"method": "strings",
+"conf": "high",
+"old": "0x4000457c"
+},
+"0x40004236": {
+"name": "sleep_retention_module_init",
+"method": "strings",
+"conf": "high",
+"old": "0x400053ba"
+},
+"0x400043f8": {
+"name": "sleep_retention_entries_get_destroy_context",
+"method": "funcname",
+"conf": "medium",
+"old": "0x4000482a"
+},
+"0x40004834": {
+"name": "sleep_retention_entries_try_create",
+"method": "strings",
+"conf": "high",
+"old": "0x40005040"
+},
+"0x40004b92": {
+"name": "sleep_retention_entries_create",
+"method": "strings",
+"conf": "high",
+"old": "0x400052be"
+},
+"0x40004dd8": {
+"name": "regdma_link_get_next",
+"method": "strings",
+"conf": "high",
+"old": "0x40005b8c"
+},
+"0x40004f3a": {
+"name": "regdma_link_get_instance",
+"method": "strings",
+"conf": "high",
+"old": "0x40005cbe"
+},
+"0x40004f98": {
+"name": "regdma_link_get_stats",
+"method": "strings",
+"conf": "high",
+"old": "0x40005d22"
+},
+"0x40005402": {
+"name": "regdma_link_init_addr_map",
+"method": "funcname",
+"conf": "medium",
+"old": "0x40005e56"
+},
+"0x40005be4": {
+"name": "regdma_link_init",
+"method": "funcname",
+"conf": "medium",
+"old": "0x4000691a"
+},
+"0x40005c98": {
+"name": "regdma_link_iterator",
+"method": "funcname",
+"conf": "medium",
+"old": "0x40005de6"
+},
+"0x40005f50": {
+"name": "regdma_link_update_next",
+"method": "strings",
+"conf": "high",
+"old": "0x40006988"
+},
+"0x40006044": {
+"name": "regdma_link_get_owner_bitmap",
+"method": "strings",
+"conf": "high",
+"old": "0x40006a6e"
+},
+"0x400060b2": {
+"name": "regdma_find_module_link_head",
+"method": "strings",
+"conf": "high",
+"old": "0x40006ade"
+},
+"0x40006130": {
+"name": "regdma_find_module_link_tail",
+"method": "strings",
+"conf": "high",
+"old": "0x40006b50"
+},
+"0x400061de": {
+"name": "regdma_find_next_module_link_head",
+"method": "strings",
+"conf": "high",
+"old": "0x40006be4"
+},
+"0x40006236": {
+"name": "regdma_find_prev_module_link_tail",
+"method": "strings",
+"conf": "high",
+"old": "0x40006c36"
+},
+"0x400062e8": {
+"name": "esp_libc_locks_init",
+"method": "funcname",
+"conf": "medium",
+"old": "0x40006f0a"
+},
+"0x400067c4": {
+"name": "esp_reent_init",
+"method": "callgraph",
+"conf": "medium",
+"old": "0x400073a2"
+},
+"0x4000698e": {
+"name": "pthread_cleanup_thread_specific_data_callback",
+"method": "strings",
+"conf": "high",
+"old": "0x4000752e"
+},
+"0x40006b7e": {
+"name": "esp_timer_impl_init_system_time",
+"method": "strings",
+"conf": "high",
+"old": "0x40007730"
+},
+"0x40006c14": {
+"name": "s_psram_chip_init",
+"method": "strings",
+"conf": "high",
+"old": "0x4000b13e"
+},
+"0x40006d0a": {
+"name": "s_test_psram",
+"method": "strings",
+"conf": "high",
+"old": "0x4000b040"
+},
+"0x40006e0a": {
+"name": "s_psram_mapping",
+"method": "funcname",
+"conf": "medium",
+"old": "0x4000b210"
+},
+"0x40006f52": {
+"name": "esp_psram_extram_add_to_heap_allocator",
+"method": "funcname",
+"conf": "medium",
+"old": "0x4000b37c"
+},
+"0x400070ae": {
+"name": "esp_psram_extram_reserve_dma_pool",
+"method": "strings",
+"conf": "high",
+"old": "0x4000b456"
+},
+"0x40007570": {
+"name": "uart_read",
+"method": "funcname",
+"conf": "medium",
+"old": "0x400087f6"
+},
+"0x400082f4": {
+"name": "uart_set_word_length",
+"method": "strings",
+"conf": "high",
+"old": "0x40008bbc"
+},
+"0x400083c8": {
+"name": "uart_get_word_length",
+"method": "strings",
+"conf": "high",
+"old": "0x40008c94"
+},
+"0x4000842a": {
+"name": "uart_set_stop_bits",
+"method": "strings",
+"conf": "high",
+"old": "0x40008cf4"
+},
+"0x400084fe": {
+"name": "uart_get_stop_bits",
+"method": "strings",
+"conf": "high",
+"old": "0x40008dcc"
+},
+"0x40008592": {
+"name": "uart_set_parity",
+"method": "strings",
+"conf": "high",
+"old": "0x40008e66"
+},
+"0x40008626": {
+"name": "uart_get_parity",
+"method": "strings",
+"conf": "high",
+"old": "0x40008f00"
+},
+"0x400086ba": {
+"name": "uart_set_baudrate",
+"method": "strings",
+"conf": "high",
+"old": "0x40008f9a"
+},
+"0x400089ee": {
+"name": "uart_get_baudrate",
+"method": "strings",
+"conf": "high",
+"old": "0x40009300"
+},
+"0x40008ae0": {
+"name": "uart_wait_tx_done",
+"method": "strings",
+"conf": "high",
+"old": "0x400093ec"
+},
+"0x40008d32": {
+"name": "uart_get_buffered_data_len",
+"method": "strings",
+"conf": "high",
+"old": "0x40009664"
+},
+"0x40008e08": {
+"name": "uart_flush",
+"method": "strings",
+"conf": "high",
+"old": "0x40009742"
+},
+"0x40009384": {
+"name": "translate_path",
+"method": "strings",
+"conf": "high",
+"old": "0x40009e92"
+},
+"0x4000a160": {
+"name": "esp_vfs_null_register",
+"method": "strings",
+"conf": "medium",
+"old": "0x4000b00e"
+},
+"0x4000a928": {
+"name": "esp_core_dump_get_user_ram_info",
+"method": "strings",
+"conf": "high",
+"old": "0x4000b5f8"
+},
+"0x4000aa02": {
+"name": "esp_core_dump_flash_custom_write",
+"method": "callgraph",
+"conf": "high",
+"old": "0x4000b8c2"
+},
+"0x4000aab4": {
+"name": "esp_core_dump_write_init",
+"method": "strings",
+"conf": "high",
+"old": "0x4000ba6a"
+},
+"0x4000ac7c": {
+"name": "esp_core_dump_write_prepare",
+"method": "strings",
+"conf": "high",
+"old": "0x4000bc2c"
+},
+"0x4000ada2": {
+"name": "esp_core_dump_write_end",
+"method": "strings",
+"conf": "high",
+"old": "0x4000bd50"
+},
+"0x4000af1c": {
+"name": "esp_core_dump_partition_and_size_get",
+"method": "strings",
+"conf": "high",
+"old": "0x4000bea4"
+},
+"0x4000b068": {
+"name": "esp_core_dump_image_check",
+"method": "strings",
+"conf": "high",
+"old": "0x4000bfbc"
+},
+"0x4000b3ea": {
+"name": "elf_write_note_header",
+"method": "strings",
+"conf": "high",
+"old": "0x4000c63c"
+},
+"0x4000b4be": {
+"name": "elf_add_note",
+"method": "funcname",
+"conf": "medium",
+"old": "0x4000c854"
+},
+"0x4000b63a": {
+"name": "elf_add_regs",
+"method": "strings",
+"conf": "high",
+"old": "0x4000c8d4"
+},
+"0x4000b696": {
+"name": "elf_add_segment",
+"method": "funcname",
+"conf": "medium",
+"old": "0x4000c2f0"
+},
+"0x4000b80c": {
+"name": "elf_save_task",
+"method": "funcname",
+"conf": "medium",
+"old": "0x4000cb8a"
+},
+"0x4000b958": {
+"name": "elf_process_note_segment",
+"method": "funcname",
+"conf": "medium",
+"old": "0x4000c24a"
+},
+"0x4000ba3c": {
+"name": "elf_process_tasks_regs",
+"method": "funcname",
+"conf": "medium",
+"old": "0x4000c930"
+},
+"0x4000c350": {
+"name": "esp_core_dump_store",
+"method": "strings",
+"conf": "high",
+"old": "0x4000d28c"
+},
+"0x4000c4f8": {
+"name": "esp_core_dump_print_checksum",
+"method": "strings",
+"conf": "high",
+"old": "0x4000d416"
+},
+"0x4000c550": {
+"name": "esp_core_dump_checksum_size",
+"method": "callgraph",
+"conf": "high",
+"old": "0x4000d470"
+},
+"0x4000c56a": {
+"name": "esp_core_dump_checksum_update",
+"method": "strings",
+"conf": "high",
+"old": "0x4000d48a"
+},
+"0x4000c6b8": {
+"name": "esp_core_dump_get_stack",
+"method": "strings",
+"conf": "high",
+"old": "0x4000d5fe"
+},
+"0x4000c712": {
+"name": "esp_core_dump_check_task",
+"method": "strings",
+"conf": "high",
+"old": "0x4000d660"
+},
+"0x4000c81e": {
+"name": "esp_core_dump_get_task_regs_dump",
+"method": "strings",
+"conf": "high",
+"old": "0x4000d746"
+},
+"0x4000c8ce": {
+"name": "esp_core_dump_get_extra_info",
+"method": "strings",
+"conf": "high",
+"old": "0x4000d7d4"
+},
+"0x4000d6da": {
+"name": "app_main",
+"method": "manual",
+"conf": "high"
+},
+"0x40015916": {
+"name": "vendor_pogopin_read_task",
+"method": "manual",
+"conf": "high"
+},
+"0x40016bf8": {
+"name": "vendor_pogopin_start",
+"note": "gpio_config(46-48 out; 45 in + pull-down) then task pogopin_read; no-op if running",
+"method": "manual",
+"conf": "high"
+},
+"0x4001c8dc": {
+"name": "vendor_sd_card_init",
+"note": "LDO4 3300 mV, esp_vfs_fat_sdmmc_mount('/sdcard')",
+"method": "manual",
+"conf": "high"
+},
+"0x4001d08c": {
+"name": "time",
+"method": "funcname",
+"conf": "medium",
+"old": "0x4009122c"
+},
+"0x4001ed72": {
+"name": "vendor_nvs_get_startmode",
+"method": "manual",
+"conf": "high"
+},
+"0x4001ee58": {
+"name": "vendor_nvs_set_startmode",
+"method": "manual",
+"conf": "high"
+},
+"0x4002ded4": {
+"name": "esp_lcd_new_panel_st7701",
+"method": "strings",
+"conf": "high",
+"old": "0x40024a44"
+},
+"0x4002dfda": {
+"name": "panel_st7701_disp_on_off",
+"method": "strings",
+"conf": "high",
+"old": "0x40024b38"
+},
+"0x4002e0b4": {
+"name": "panel_st7701_mirror",
+"method": "strings",
+"conf": "high",
+"old": "0x40024c20"
+},
+"0x4002e2b0": {
+"name": "panel_st7701_reset",
+"method": "strings",
+"conf": "high",
+"old": "0x40024e46"
+},
+"0x4002e3a2": {
+"name": "panel_st7701_send_init_cmds",
+"method": "strings",
+"conf": "high",
+"old": "0x40024f2e"
+},
+"0x4002e640": {
+"name": "panel_st7701_init",
+"method": "strings",
+"conf": "high",
+"old": "0x4002517a"
+},
+"0x4002e6e8": {
+"name": "panel_st7701_del",
+"method": "strings",
+"conf": "high",
+"old": "0x40025222"
+},
+"0x4002ebf8": {
+"name": "panel_st7701_disp_on_off",
+"method": "strings",
+"conf": "high",
+"old": "0x40025744"
+},
+"0x4002ec5a": {
+"name": "panel_st7701_invert_color",
+"method": "strings",
+"conf": "high",
+"old": "0x400257a6"
+},
+"0x4002ecbc": {
+"name": "panel_st7701_mirror",
+"method": "strings",
+"conf": "high",
+"old": "0x40025808"
+},
+"0x4002ee96": {
+"name": "panel_st7701_sleep",
+"method": "strings",
+"conf": "high",
+"old": "0x400259e2"
+},
+"0x4002ef04": {
+"name": "panel_st7701_reset",
+"method": "strings",
+"conf": "high",
+"old": "0x40025a4a"
+},
+"0x4002f332": {
+"name": "panel_st7701_del",
+"method": "strings",
+"conf": "high",
+"old": "0x40025e26"
+},
+"0x4002f404": {
+"name": "esp_lcd_new_panel_st7701_mipi",
+"method": "strings",
+"conf": "high",
+"old": "0x40025e90"
+},
+"0x4002f6cc": {
+"name": "esp_lcd_touch_ft5x06_get_track_id",
+"method": "strings",
+"conf": "high",
+"old": "0x400261a4"
+},
+"0x4002f7e0": {
+"name": "esp_lcd_touch_ft5x06_get_xy",
+"method": "strings",
+"conf": "high",
+"old": "0x400262b2"
+},
+"0x4002f9d2": {
+"name": "esp_lcd_touch_ft5x06_del",
+"method": "strings",
+"conf": "high",
+"old": "0x400268ca"
+},
+"0x4002fa5c": {
+"name": "esp_lcd_touch_ft5x06_read_data",
+"method": "strings",
+"conf": "high",
+"old": "0x40026510"
+},
+"0x4002fbe0": {
+"name": "esp_lcd_touch_new_i2c_ft5x06",
+"method": "funcname",
+"conf": "medium",
+"old": "0x40026948"
+},
+"0x400382a8": {
+"name": "esp_lcd_touch_read_data",
+"method": "strings",
+"conf": "high",
+"old": "0x4002822c"
+},
+"0x4003832c": {
+"name": "esp_lcd_touch_get_coordinates",
+"method": "strings",
+"conf": "high",
+"old": "0x400282b2"
+},
+"0x400385b8": {
+"name": "esp_lcd_touch_register_interrupt_callback",
+"method": "strings",
+"conf": "high",
+"old": "0x4002851e"
+},
+"0x4003877a": {
+"name": "esp_lcd_panel_io_rx_param",
+"method": "strings",
+"conf": "high",
+"old": "0x400286c2"
+},
+"0x400387fe": {
+"name": "esp_lcd_panel_io_tx_param",
+"method": "strings",
+"conf": "high",
+"old": "0x40028744"
+},
+"0x40038844": {
+"name": "esp_lcd_panel_io_del",
+"method": "strings",
+"conf": "high",
+"old": "0x4002878c"
+},
+"0x40038910": {
+"name": "esp_lcd_panel_reset",
+"method": "strings",
+"conf": "high",
+"old": "0x400287d6"
+},
+"0x40038994": {
+"name": "esp_lcd_panel_init",
+"method": "strings",
+"conf": "high",
+"old": "0x40028858"
+},
+"0x400389da": {
+"name": "esp_lcd_panel_draw_bitmap",
+"method": "strings",
+"conf": "high",
+"old": "0x400288a0"
+},
+"0x40038aa4": {
+"name": "esp_lcd_panel_disp_on_off",
+"method": "strings",
+"conf": "high",
+"old": "0x40028a78"
+},
+"0x40038c1c": {
+"name": "esp_async_fbcpy_install",
+"method": "strings",
+"conf": "high",
+"old": "0x4002d360"
+},
+"0x40038e26": {
+"name": "esp_async_fbcpy_uninstall",
+"method": "strings",
+"conf": "high",
+"old": "0x4002d54c"
+},
+"0x40039030": {
+"name": "esp_async_fbcpy",
+"method": "strings",
+"conf": "high",
+"old": "0x4002d596"
+},
+"0x400390a4": {
+"name": "panel_io_i2c_tx_buffer",
+"method": "funcname",
+"conf": "medium",
+"old": "0x40028b50"
+},
+"0x400393e6": {
+"name": "panel_io_i2c_rx_buffer",
+"method": "strings",
+"conf": "high",
+"old": "0x40028e4e"
+},
+"0x40039800": {
+"name": "esp_lcd_new_panel_io_i2c_v1",
+"method": "strings",
+"conf": "high",
+"old": "0x400291ba"
+},
+"0x40039a02": {
+"name": "rgb_panel_draw_bitmap",
+"method": "strings",
+"conf": "high",
+"old": "0x40029554"
+},
+"0x4003aa22": {
+"name": "esp_lcd_new_rgb_panel",
+"method": "funcname",
+"conf": "medium",
+"old": "0x4002af36"
+},
+"0x4003bad8": {
+"name": "esp_lcd_del_dsi_bus",
+"method": "funcname",
+"conf": "medium",
+"old": "0x4002b802"
+},
+"0x4003bb88": {
+"name": "esp_lcd_new_dsi_bus",
+"method": "funcname",
+"conf": "medium",
+"old": "0x4002b8c6"
+},
+"0x4003c1da": {
+"name": "esp_lcd_new_panel_io_dbi",
+"method": "funcname",
+"conf": "medium",
+"old": "0x4002bd86"
+},
+"0x4003c4d6": {
+"name": "jpeg_dec_transaction_on_picked",
+"method": "strings",
+"conf": "high",
+"old": "0x400221d6"
+},
+"0x4003c68e": {
+"name": "jpeg_decoder_get_info",
+"method": "strings",
+"conf": "high",
+"old": "0x40022902"
+},
+"0x4003daf6": {
+"name": "jpeg_del_decoder_engine",
+"method": "funcname",
+"conf": "medium",
+"old": "0x4002303c"
+},
+"0x4003dbe4": {
+"name": "jpeg_new_decoder_engine",
+"method": "strings",
+"conf": "high",
+"old": "0x40023120"
+},
+"0x4003e0d8": {
+"name": "jpeg_acquire_codec_handle",
+"method": "strings",
+"conf": "high",
+"old": "0x400235f2"
+},
+"0x4003e22c": {
+"name": "jpeg_release_codec_handle",
+"method": "callgraph",
+"conf": "medium",
+"old": "0x4002375c"
+},
+"0x4003e33c": {
+"name": "jpeg_isr_deregister",
+"method": "callgraph",
+"conf": "medium",
+"old": "0x40023888"
+},
+"0x4003e39a": {
+"name": "jpeg_check_intr_priority",
+"method": "strings",
+"conf": "high",
+"old": "0x400238de"
+},
+"0x4003e4a2": {
+"name": "jpeg_parse_appn_marker",
+"method": "funcname",
+"conf": "medium",
+"old": "0x400239aa"
+},
+"0x4003e5dc": {
+"name": "jpeg_parse_com_marker",
+"method": "funcname",
+"conf": "medium",
+"old": "0x400239dc"
+},
+"0x4003e714": {
+"name": "jpeg_parse_dqt_marker",
+"method": "funcname",
+"conf": "medium",
+"old": "0x40023a0e"
+},
+"0x4003edca": {
+"name": "jpeg_parse_dht_marker",
+"method": "funcname",
+"conf": "medium",
+"old": "0x40023c4a"
+},
+"0x4003f034": {
+"name": "jpeg_parse_dri_marker",
+"method": "strings",
+"conf": "high",
+"old": "0x40023cfc"
+},
+"0x4003f17a": {
+"name": "jpeg_parse_sos_marker",
+"method": "funcname",
+"conf": "medium",
+"old": "0x40023d6a"
+},
+"0x4003f1ee": {
+"name": "jpeg_parse_inv_marker",
+"method": "funcname",
+"conf": "medium",
+"old": "0x40023d80"
+},
+"0x4005005a": {
+"name": "draw_line_skew",
+"method": "strings",
+"conf": "high",
+"old": "0x4003cbee"
+},
+"0x400528f4": {
+"name": "read_label",
+"method": "callgraph",
+"conf": "medium",
+"old": "0x400401b4"
+},
+"0x40052a0c": {
+"name": "load_kern",
+"method": "strings",
+"conf": "medium",
+"old": "0x40040608"
+},
+"0x40057e0a": {
+"name": "lv_image_cache_init",
+"method": "strings",
+"conf": "medium",
+"old": "0x400450ae"
+},
+"0x40057f0a": {
+"name": "lv_image_header_cache_init",
+"method": "strings",
+"conf": "medium",
+"old": "0x40045200"
+},
+"0x4005807e": {
+"name": "lv_cache_create",
+"method": "callgraph",
+"conf": "medium",
+"old": "0x40044d18"
+},
+"0x4005829a": {
+"name": "lv_cache_set_name",
+"method": "callgraph",
+"conf": "medium",
+"old": "0x40044f52"
+},
+"0x400582f8": {
+"name": "lv_cache_entry_init",
+"method": "exact",
+"conf": "high",
+"old": "0x40044fec"
+},
+"0x4005d236": {
+"name": "lv_malloc",
+"method": "callgraph",
+"conf": "high",
+"old": "0x4004a2ce"
+},
+"0x4006452a": {
+"name": "my_constructor",
+"method": "strings",
+"conf": "high",
+"old": "0x400511a2"
+},
+"0x40065162": {
+"name": "lv_checkbox_constructor",
+"method": "strings",
+"conf": "medium",
+"old": "0x40052f52"
+},
+"0x40066606": {
+"name": "lv_dropdown_constructor",
+"method": "strings",
+"conf": "high",
+"old": "0x40053576"
+},
+"0x400670f4": {
+"name": "lv_dropdown_get_selected",
+"method": "strings",
+"conf": "medium",
+"old": "0x4005363e"
+},
+"0x400670fc": {
+"name": "lv_dropdown_get_selected_str",
+"method": "strings",
+"conf": "high",
+"old": "0x40053642"
+},
+"0x400689cc": {
+"name": "lv_keyboard_def_event_cb",
+"method": "strings",
+"conf": "high",
+"old": "0x40055046"
+},
+"0x40069b44": {
+"name": "lv_label_constructor",
+"method": "strings",
+"conf": "medium",
+"old": "0x40056088"
+},
+"0x40070c16": {
+"name": "lv_textarea_get_password_bullet",
+"method": "strings",
+"conf": "medium",
+"old": "0x4005c91e"
+},
+"0x40073f84": {
+"name": "lv_bin_decoder_init",
+"method": "strings",
+"conf": "medium",
+"old": "0x400676cc"
+},
+"0x40076230": {
+"name": "tinyusb_driver_install",
+"method": "strings",
+"conf": "high",
+"old": "0x4006950c"
+},
+"0x40076412": {
+"name": "tinyusb_driver_uninstall",
+"method": "strings",
+"conf": "high",
+"old": "0x400696e4"
+},
+"0x400764fe": {
+"name": "tusb_run_task",
+"method": "strings",
+"conf": "high",
+"old": "0x400697ca"
+},
+"0x400765ba": {
+"name": "tusb_stop_task",
+"method": "strings",
+"conf": "high",
+"old": "0x40069884"
+},
+"0x40076620": {
+"name": "tud_cdc_line_state_cb",
+"method": "strings",
+"conf": "high",
+"old": "0x4006992e"
+},
+"0x4007682e": {
+"name": "tinyusb_cdcacm_register_callback",
+"method": "strings",
+"conf": "high",
+"old": "0x40069ac8"
+},
+"0x40076958": {
+"name": "tinyusb_cdcacm_read",
+"method": "strings",
+"conf": "high",
+"old": "0x40069be4"
+},
+"0x40076a38": {
+"name": "tinyusb_cdcacm_write_flush",
+"method": "strings",
+"conf": "high",
+"old": "0x40069cae"
+},
+"0x40076b10": {
+"name": "tusb_cdc_acm_init",
+"method": "strings",
+"conf": "high",
+"old": "0x40069d60"
+},
+"0x400776a4": {
+"name": "tud_descriptor_device_cb",
+"method": "strings",
+"conf": "high",
+"old": "0x40069e3e"
+},
+"0x400776d8": {
+"name": "tud_descriptor_configuration_cb",
+"method": "strings",
+"conf": "high",
+"old": "0x40069e76"
+},
+"0x4007770c": {
+"name": "tud_descriptor_string_cb",
+"method": "strings",
+"conf": "high",
+"old": "0x40069eb0"
+},
+"0x40077828": {
+"name": "tinyusb_set_descriptors",
+"method": "funcname",
+"conf": "medium",
+"old": "0x40069fb2"
+},
+"0x40077a44": {
+"name": "tinyusb_free_descriptors",
+"method": "callgraph",
+"conf": "medium",
+"old": "0x4006a1f6"
+},
+"0x40077a46": {
+"name": "cdc_obj_check",
+"method": "strings",
+"conf": "high",
+"old": "0x4006a20e"
+},
+"0x40077b2c": {
+"name": "tinyusb_cdc_init",
+"method": "funcname",
+"conf": "medium",
+"old": "0x4006a4fc"
+},
+"0x40077d42": {
+"name": "tinyusb_cdc_deinit",
+"method": "funcname",
+"conf": "medium",
+"old": "0x4006a62e"
+},
+"0x40077efc": {
+"name": "ff_diskio_register",
+"method": "strings",
+"conf": "high",
+"old": "0x4006ad00"
+},
+"0x40079460": {
+"name": "create_name",
+"method": "strings",
+"conf": "high",
+"old": "0x4006c5b8"
+},
+"0x40079d16": {
+"name": "check_fs",
+"method": "strings",
+"conf": "medium",
+"old": "0x4006b258"
+},
+"0x4007c8b2": {
+"name": "ff_sdmmc_card_available",
+"method": "funcname",
+"conf": "medium",
+"old": "0x4006ee3c"
+},
+"0x4007cc78": {
+"name": "fresult_to_errno",
+"method": "funcname",
+"conf": "medium",
+"old": "0x4006f100"
+},
+"0x4007d0ec": {
+"name": "vfs_fat_readdir",
+"method": "funcname",
+"conf": "medium",
+"old": "0x4006fe1e"
+},
+"0x4007d732": {
+"name": "vfs_fat_closedir",
+"method": "funcname",
+"conf": "medium",
+"old": "0x4006fc1e"
+},
+"0x4007e722": {
+"name": "esp_vfs_fat_sdmmc_mount",
+"method": "strings",
+"conf": "high",
+"old": "0x4006aa94"
+},
+"0x4007e982": {
+"name": "phy_configure_pin_input",
+"method": "strings",
+"conf": "high",
+"old": "0x4007077e"
+},
+"0x4007ea34": {
+"name": "phy_configure_pin_output",
+"method": "strings",
+"conf": "high",
+"old": "0x40070834"
+},
+"0x4007eae2": {
+"name": "usb_phy_otg_set_mode",
+"method": "strings",
+"conf": "high",
+"old": "0x40070ae2"
+},
+"0x4007ecb4": {
+"name": "usb_del_phy",
+"method": "strings",
+"conf": "high",
+"old": "0x40070cee"
+},
+"0x4007edbc": {
+"name": "usb_phy_get_phy_status",
+"method": "funcname",
+"conf": "medium",
+"old": "0x40070da2"
+},
+"0x4007ee72": {
+"name": "usb_new_phy",
+"method": "funcname",
+"conf": "medium",
+"old": "0x40070e66"
+},
+"0x4007f4fe": {
+"name": "tud_cdc_n_write_flush",
+"method": "strings",
+"conf": "high",
+"old": "0x400714a4"
+},
+"0x4007f62a": {
+"name": "cdcd_init",
+"method": "strings",
+"conf": "high",
+"old": "0x40071626"
+},
+"0x4007f7d0": {
+"name": "cdcd_open",
+"method": "funcname",
+"conf": "medium",
+"old": "0x4007187a"
+},
+"0x400812b2": {
+"name": "tud_control_xfer",
+"method": "strings",
+"conf": "high",
+"old": "0x400725e6"
+},
+"0x400813b4": {
+"name": "usbd_control_reset",
+"method": "exact",
+"conf": "high",
+"old": "0x400726e8"
+},
+"0x4008142e": {
+"name": "usbd_control_xfer_cb",
+"method": "strings",
+"conf": "high",
+"old": "0x40072768"
+},
+"0x4008156e": {
+"name": "configuration_reset",
+"method": "strings",
+"conf": "high",
+"old": "0x400728c8"
+},
+"0x400816b6": {
+"name": "tud_rhport_init",
+"method": "strings",
+"conf": "high",
+"old": "0x40072d8e"
+},
+"0x4008198a": {
+"name": "process_set_config",
+"method": "funcname",
+"conf": "medium",
+"old": "0x400729ca"
+},
+"0x4008282c": {
+"name": "usbd_edpt_open",
+"method": "strings",
+"conf": "high",
+"old": "0x4007340a"
+},
+"0x400828b0": {
+"name": "usbd_open_edpt_pair",
+"method": "strings",
+"conf": "high",
+"old": "0x40073492"
+},
+"0x400829ca": {
+"name": "usbd_edpt_xfer",
+"method": "strings",
+"conf": "high",
+"old": "0x400735ae"
+},
+"0x40082ac8": {
+"name": "tusb_rhport_init",
+"method": "strings",
+"conf": "high",
+"old": "0x40073e3c"
+},
+"0x40082b90": {
+"name": "tusb_deinit",
+"method": "strings",
+"conf": "high",
+"old": "0x40073ef2"
+},
+"0x40082cc8": {
+"name": "tu_edpt_validate",
+"method": "strings",
+"conf": "high",
+"old": "0x40074030"
+},
+"0x4008303a": {
+"name": "dfifo_alloc",
+"method": "strings",
+"conf": "high",
+"old": "0x400744c6"
+},
+"0x400838e8": {
+"name": "dcd_init",
+"method": "strings",
+"conf": "high",
+"old": "0x400752ce"
+},
+"0x40083b00": {
+"name": "dcd_edpt_open",
+"method": "strings",
+"conf": "high",
+"old": "0x400753f8"
+},
+"0x4008435e": {
+"name": "dwc2_core_is_highspeed",
+"method": "exact",
+"conf": "high",
+"old": "0x400759e2"
+},
+"0x40084374": {
+"name": "check_dwc2",
+"method": "funcname",
+"conf": "medium",
+"old": "0x40075990"
+},
+"0x4008467a": {
+"name": "gpio_input_disable",
+"method": "strings",
+"conf": "high",
+"old": "0x40075ba6"
+},
+"0x400846f8": {
+"name": "gpio_pullup_en",
+"method": "strings",
+"conf": "high",
+"old": "0x40075c8a"
+},
+"0x400847b8": {
+"name": "gpio_pullup_dis",
+"method": "strings",
+"conf": "high",
+"old": "0x40075d48"
+},
+"0x400848be": {
+"name": "gpio_pulldown_en",
+"method": "strings",
+"conf": "high",
+"old": "0x40075e44"
+},
+"0x4008497e": {
+"name": "gpio_pulldown_dis",
+"method": "strings",
+"conf": "high",
+"old": "0x40075f02"
+},
+"0x40084a3e": {
+"name": "gpio_set_intr_type",
+"method": "strings",
+"conf": "high",
+"old": "0x40075fc0"
+},
+"0x40084ba0": {
+"name": "gpio_intr_enable",
+"method": "strings",
+"conf": "high",
+"old": "0x4007613a"
+},
+"0x40084c6e": {
+"name": "gpio_intr_disable",
+"method": "strings",
+"conf": "high",
+"old": "0x40076200"
+},
+"0x40084cf8": {
+"name": "gpio_input_enable",
+"method": "strings",
+"conf": "high",
+"old": "0x4007628a"
+},
+"0x40084d80": {
+"name": "gpio_output_disable",
+"method": "funcname",
+"conf": "medium",
+"old": "0x4007631e"
+},
+"0x40084ea4": {
+"name": "gpio_output_enable",
+"method": "strings",
+"conf": "high",
+"old": "0x400763f4"
+},
+"0x40084fc4": {
+"name": "gpio_od_disable",
+"method": "strings",
+"conf": "high",
+"old": "0x400764b8"
+},
+"0x40085048": {
+"name": "gpio_od_enable",
+"method": "strings",
+"conf": "high",
+"old": "0x4007654a"
+},
+"0x400850ce": {
+"name": "gpio_set_level",
+"method": "strings",
+"conf": "high",
+"old": "0x400765de"
+},
+"0x4008517c": {
+"name": "gpio_get_level",
+"method": "manual",
+"conf": "high"
+},
+"0x400851a6": {
+"name": "gpio_set_pull_mode",
+"method": "funcname",
+"conf": "medium",
+"old": "0x400766cc"
+},
+"0x400852da": {
+"name": "gpio_set_direction",
+"method": "strings",
+"conf": "high",
+"old": "0x40076826"
+},
+"0x400853c2": {
+"name": "gpio_config",
+"note": "takes gpio_config_t* {u64 mask, mode, pull_up, pull_down, intr, hys}",
+"method": "manual",
+"conf": "high"
+},
+"0x40085686": {
+"name": "gpio_reset_pin",
+"method": "strings",
+"conf": "high",
+"old": "0x40076af4"
+},
+"0x400857ce": {
+"name": "gpio_isr_handler_add",
+"method": "strings",
+"conf": "high",
+"old": "0x40076c2a"
+},
+"0x4008590a": {
+"name": "gpio_isr_handler_remove",
+"method": "strings",
+"conf": "high",
+"old": "0x40076d56"
+},
+"0x40085a84": {
+"name": "gpio_isr_register",
+"method": "strings",
+"conf": "high",
+"old": "0x40076ec6"
+},
+"0x40085b98": {
+"name": "gpio_install_isr_service",
+"method": "strings",
+"conf": "high",
+"old": "0x40076fd4"
+},
+"0x40085cac": {
+"name": "gpio_set_drive_capability",
+"method": "strings",
+"conf": "high",
+"old": "0x400770bc"
+},
+"0x40085dcc": {
+"name": "gpio_iomux_output",
+"method": "strings",
+"conf": "high",
+"old": "0x400771d0"
+},
+"0x40085e86": {
+"name": "gpio_sleep_sel_dis",
+"method": "strings",
+"conf": "high",
+"old": "0x40077286"
+},
+"0x40085f3e": {
+"name": "gpio_func_sel",
+"method": "strings",
+"conf": "high",
+"old": "0x4007733c"
+},
+"0x40086016": {
+"name": "rtc_gpio_is_valid_gpio",
+"method": "callgraph",
+"conf": "high",
+"old": "0x40077422"
+},
+"0x40086038": {
+"name": "rtc_gpio_deinit",
+"method": "strings",
+"conf": "high",
+"old": "0x40077458"
+},
+"0x400860e4": {
+"name": "esp_pm_lock_delete",
+"method": "callgraph",
+"conf": "high",
+"old": "0x400774e6"
+},
+"0x40086362": {
+"name": "esp_partition_next",
+"method": "strings",
+"conf": "high",
+"old": "0x400777d0"
+},
+"0x400864a4": {
+"name": "esp_partition_find_first",
+"method": "callgraph",
+"conf": "medium",
+"old": "0x400778fe"
+},
+"0x400864d8": {
+"name": "esp_partition_get",
+"method": "funcname",
+"conf": "medium",
+"old": "0x400778cc"
+},
+"0x4008664e": {
+"name": "esp_partition_erase_range",
+"method": "funcname",
+"conf": "medium",
+"old": "0x40077a78"
+},
+"0x400866ba": {
+"name": "esp_partition_mmap",
+"method": "funcname",
+"conf": "medium",
+"old": "0x40077af6"
+},
+"0x40086764": {
+"name": "esp_partition_read",
+"method": "funcname",
+"conf": "medium",
+"old": "0x40077b94"
+},
+"0x400868f8": {
+"name": "s_get_bus_mask",
+"method": "strings",
+"conf": "high",
+"old": "0x40077d8c"
+},
+"0x40086920": {
+"name": "esp_mmu_map_init",
+"method": "funcname",
+"conf": "medium",
+"old": "0x40077f40"
+},
+"0x40086c6c": {
+"name": "esp_mmu_map_get_max_consecutive_free_block_size",
+"method": "funcname",
+"conf": "medium",
+"old": "0x400781ec"
+},
+"0x40086d4c": {
+"name": "esp_mmu_map_reserve_block_with_caps",
+"method": "strings",
+"conf": "high",
+"old": "0x400782fa"
+},
+"0x40086e9a": {
+"name": "esp_mmu_map",
+"method": "funcname",
+"conf": "medium",
+"old": "0x40078456"
+},
+"0x400873e4": {
+"name": "esp_mmu_unmap",
+"method": "funcname",
+"conf": "medium",
+"old": "0x40078986"
+},
+"0x40087592": {
+"name": "esp_mmu_vaddr_to_paddr",
+"method": "strings",
+"conf": "high",
+"old": "0x40078b3c"
+},
+"0x400876a4": {
+"name": "spi_flash_init_lock",
+"method": "strings",
+"conf": "high",
+"old": "0x40078c42"
+},
+"0x400877d2": {
+"name": "spi_flash_munmap",
+"method": "strings",
+"conf": "high",
+"old": "0x40078d82"
+},
+"0x4008786e": {
+"name": "esp_mspi_get_io",
+"method": "strings",
+"conf": "high",
+"old": "0x40078e14"
+},
+"0x4008791a": {
+"name": "esp_flash_init_default_chip",
+"method": "strings",
+"conf": "high",
+"old": "0x40078f2e"
+},
+"0x40087d10": {
+"name": "esp_crosscore_int_init",
+"method": "strings",
+"conf": "high",
+"old": "0x40079324"
+},
+"0x40087db6": {
+"name": "esp_ipc_init",
+"method": "strings",
+"conf": "high",
+"old": "0x40079514"
+},
+"0x4008821c": {
+"name": "add_entry",
+"method": "funcname",
+"conf": "medium",
+"old": "0x400798a8"
+},
+"0x4008855e": {
+"name": "esp_task_wdt_add",
+"method": "strings",
+"conf": "high",
+"old": "0x40079c8a"
+},
+"0x400885c8": {
+"name": "subscribe_idle",
+"method": "strings",
+"conf": "high",
+"old": "0x40079cf0"
+},
+"0x4008868a": {
+"name": "esp_task_wdt_init",
+"method": "strings",
+"conf": "high",
+"old": "0x40079da2"
+},
+"0x400887f2": {
+"name": "esp_task_wdt_reset",
+"method": "strings",
+"conf": "high",
+"old": "0x40079ee6"
+},
+"0x40088a7a": {
+"name": "task_wdt_isr",
+"method": "funcname",
+"conf": "medium",
+"old": "0x4007a102"
+},
+"0x40088e5a": {
+"name": "color_hal_pixel_format_get_bit_depth",
+"method": "strings",
+"conf": "high",
+"old": "0x4007a3d0"
+},
+"0x40088f4e": {
+"name": "clk_hal_lp_slow_get_freq_hz",
+"method": "funcname",
+"conf": "medium",
+"old": "0x4007a7a0"
+},
+"0x40089266": {
+"name": "clk_hal_soc_root_get_freq_mhz",
+"method": "strings",
+"conf": "high",
+"old": "0x4007a7f6"
+},
+"0x400894e2": {
+"name": "uart_hal_get_sclk",
+"method": "callgraph",
+"conf": "medium",
+"old": "0x4007a9f2"
+},
+"0x400895b8": {
+"name": "uart_hal_get_baudrate",
+"method": "callgraph",
+"conf": "medium",
+"old": "0x4007aac6"
+},
+"0x40089696": {
+"name": "uart_hal_set_stop_bits",
+"method": "callgraph",
+"conf": "medium",
+"old": "0x4007abb0"
+},
+"0x400896bc": {
+"name": "uart_hal_get_stop_bits",
+"method": "callgraph",
+"conf": "medium",
+"old": "0x4007abd6"
+},
+"0x400896c8": {
+"name": "uart_hal_set_data_bit_num",
+"method": "callgraph",
+"conf": "medium",
+"old": "0x4007abe2"
+},
+"0x400896f8": {
+"name": "uart_hal_set_parity",
+"method": "callgraph",
+"conf": "medium",
+"old": "0x4007ac12"
+},
+"0x40089750": {
+"name": "lcd_hal_cal_pclk_freq",
+"method": "strings",
+"conf": "high",
+"old": "0x4007ac74"
+},
+"0x40089898": {
+"name": "mipi_dsi_hal_configure_phy_pll",
+"method": "funcname",
+"conf": "medium",
+"old": "0x4007aecc"
+},
+"0x40089f5c": {
+"name": "pau_hal_set_regdma_wait_timeout",
+"method": "strings",
+"conf": "high",
+"old": "0x4007b4be"
+},
+"0x4008a65a": {
+"name": "hal_utils_calc_clk_div_frac_fast",
+"method": "strings",
+"conf": "high",
+"old": "0x4007bc52"
+},
+"0x4008ab5e": {
+"name": "esp_gpio_reserve",
+"method": "callgraph",
+"conf": "medium",
+"old": "0x4007c112"
+},
+"0x4008ab88": {
+"name": "io_mux_force_disable_lp_io_clock",
+"method": "strings",
+"conf": "high",
+"old": "0x4007c150"
+},
+"0x4008ac34": {
+"name": "esp_ldo_acquire_channel",
+"method": "funcname",
+"conf": "medium",
+"old": "0x4007c3b0"
+},
+"0x4008b71e": {
+"name": "usb_serial_jtag_write_bytes",
+"method": "strings",
+"conf": "high",
+"old": "0x4007cee6"
+},
+"0x4008b82a": {
+"name": "usb_serial_jtag_driver_uninstall",
+"method": "strings",
+"conf": "high",
+"old": "0x4007cfec"
+},
+"0x4008b8e6": {
+"name": "usb_serial_jtag_driver_install",
+"method": "strings",
+"conf": "high",
+"old": "0x4007d0da"
+},
+"0x4008bc9c": {
+"name": "nvs_flash_init_partition",
+"method": "strings",
+"conf": "high",
+"old": "0x4007d570"
+},
+"0x4008d544": {
+"name": "_ZN3nvs4Page12setSeqNumberEm",
+"method": "exact",
+"conf": "high",
+"old": "0x4007db70"
+},
+"0x4008fbdc": {
+"name": "sdmmc_send_app_cmd",
+"method": "strings",
+"conf": "high",
+"old": "0x4008128c"
+},
+"0x4008fda8": {
+"name": "sdmmc_send_cmd_send_op_cond",
+"method": "strings",
+"conf": "high",
+"old": "0x400813fc"
+},
+"0x4008ff4e": {
+"name": "sdmmc_send_cmd_read_ocr",
+"method": "strings",
+"conf": "high",
+"old": "0x4008158c"
+},
+"0x4008ffc8": {
+"name": "sdmmc_send_cmd_all_send_cid",
+"method": "funcname",
+"conf": "medium",
+"old": "0x400815fa"
+},
+"0x40090052": {
+"name": "sdmmc_send_cmd_send_cid",
+"method": "strings",
+"conf": "high",
+"old": "0x4008167a"
+},
+"0x4009013e": {
+"name": "sdmmc_send_cmd_set_relative_addr",
+"method": "funcname",
+"conf": "medium",
+"old": "0x40081758"
+},
+"0x40090366": {
+"name": "sdmmc_send_cmd_send_scr",
+"method": "strings",
+"conf": "high",
+"old": "0x40081922"
+},
+"0x40090468": {
+"name": "sdmmc_send_cmd_crc_on_off",
+"method": "strings",
+"conf": "high",
+"old": "0x40081a2c"
+},
+"0x4009054e": {
+"name": "sdmmc_send_cmd_num_of_written_blocks",
+"method": "strings",
+"conf": "high",
+"old": "0x40081af8"
+},
+"0x4009065e": {
+"name": "sdmmc_write_sectors_dma",
+"method": "strings",
+"conf": "high",
+"old": "0x40081bfc"
+},
+"0x4009092c": {
+"name": "sdmmc_write_sectors",
+"method": "strings",
+"conf": "high",
+"old": "0x40081e8a"
+},
+"0x40090a30": {
+"name": "sdmmc_read_sectors_dma",
+"method": "strings",
+"conf": "high",
+"old": "0x40081f76"
+},
+"0x40090bbc": {
+"name": "sdmmc_read_sectors",
+"method": "strings",
+"conf": "high",
+"old": "0x400820d4"
+},
+"0x40090cc0": {
+"name": "sdmmc_erase_sectors",
+"method": "strings",
+"conf": "high",
+"old": "0x40082212"
+},
+"0x40091030": {
+"name": "sdmmc_init_ocr",
+"method": "strings",
+"conf": "high",
+"old": "0x400824cc"
+},
+"0x40091198": {
+"name": "sdmmc_init_cid",
+"method": "strings",
+"conf": "high",
+"old": "0x40082618"
+},
+"0x400912ac": {
+"name": "sdmmc_init_rca",
+"method": "strings",
+"conf": "high",
+"old": "0x4008270e"
+},
+"0x40091304": {
+"name": "sdmmc_init_mmc_decode_cid",
+"method": "strings",
+"conf": "high",
+"old": "0x4008275e"
+},
+"0x4009137a": {
+"name": "sdmmc_init_csd",
+"method": "strings",
+"conf": "high",
+"old": "0x400827ce"
+},
+"0x40091472": {
+"name": "sdmmc_init_select_card",
+"method": "strings",
+"conf": "high",
+"old": "0x400828b0"
+},
+"0x40091558": {
+"name": "sdmmc_init_host_bus_width",
+"method": "strings",
+"conf": "high",
+"old": "0x400829a6"
+},
+"0x400915ce": {
+"name": "sdmmc_init_host_frequency",
+"method": "strings",
+"conf": "high",
+"old": "0x40082a24"
+},
+"0x400917d8": {
+"name": "sdmmc_flip_byte_order",
+"method": "strings",
+"conf": "high",
+"old": "0x40082c1c"
+},
+"0x40091860": {
+"name": "sdmmc_card_print_info",
+"method": "strings",
+"conf": "high",
+"old": "0x40082cb8"
+},
+"0x40091b06": {
+"name": "sdmmc_fix_host_flags",
+"method": "strings",
+"conf": "high",
+"old": "0x40082f60"
+},
+"0x40091bd8": {
+"name": "sdmmc_allocate_aligned_buf",
+"method": "strings",
+"conf": "high",
+"old": "0x40083038"
+},
+"0x40091c78": {
+"name": "sdmmc_check_host_function_ptr_integrity",
+"method": "strings",
+"conf": "high",
+"old": "0x400830d6"
+},
+"0x40091cd2": {
+"name": "sdmmc_wait_for_idle",
+"method": "strings",
+"conf": "high",
+"old": "0x4008313c"
+},
+"0x40091de8": {
+"name": "sdmmc_card_init",
+"method": "strings",
+"conf": "high",
+"old": "0x40083248"
+},
+"0x40092190": {
+"name": "sdmmc_io_reset",
+"method": "strings",
+"conf": "high",
+"old": "0x40083602"
+},
+"0x4009223c": {
+"name": "sdmmc_io_init_read_card_cap",
+"method": "strings",
+"conf": "high",
+"old": "0x40083696"
+},
+"0x400922d0": {
+"name": "sdmmc_io_init_check_card_cap",
+"method": "strings",
+"conf": "high",
+"old": "0x400836ea"
+},
+"0x400923ae": {
+"name": "sdmmc_init_io_bus_width",
+"method": "strings",
+"conf": "high",
+"old": "0x4008379c"
+},
+"0x4009260a": {
+"name": "sdmmc_init_io",
+"method": "strings",
+"conf": "high",
+"old": "0x40083912"
+},
+"0x400926d2": {
+"name": "sdmmc_init_mmc_bus_width",
+"method": "strings",
+"conf": "high",
+"old": "0x40083e94"
+},
+"0x4009284c": {
+"name": "sdmmc_mmc_enable_hs_mode",
+"method": "strings",
+"conf": "high",
+"old": "0x40083f84"
+},
+"0x400929be": {
+"name": "sdmmc_mmc_decode_csd",
+"method": "strings",
+"conf": "high",
+"old": "0x40083ace"
+},
+"0x40092a78": {
+"name": "sdmmc_mmc_send_ext_csd_data",
+"method": "strings",
+"conf": "high",
+"old": "0x40083b7e"
+},
+"0x40092ae2": {
+"name": "sdmmc_init_mmc_read_ext_csd",
+"method": "strings",
+"conf": "high",
+"old": "0x40083bf2"
+},
+"0x40092d6a": {
+"name": "sdmmc_init_mmc_check_ext_csd",
+"method": "strings",
+"conf": "high",
+"old": "0x40083fe8"
+},
+"0x40092f7a": {
+"name": "sdmmc_send_cmd_switch_func",
+"method": "strings",
+"conf": "high",
+"old": "0x40084720"
+},
+"0x400930c2": {
+"name": "sdmmc_enter_higher_speed_mode",
+"method": "strings",
+"conf": "high",
+"old": "0x4008485a"
+},
+"0x40093282": {
+"name": "sdmmc_init_sd_if_cond",
+"method": "strings",
+"conf": "high",
+"old": "0x4008448c"
+},
+"0x40093306": {
+"name": "sdmmc_init_sd_blocklen",
+"method": "strings",
+"conf": "high",
+"old": "0x4008450c"
+},
+"0x40093362": {
+"name": "sdmmc_init_sd_scr",
+"method": "strings",
+"conf": "high",
+"old": "0x40084568"
+},
+"0x400933fa": {
+"name": "sdmmc_init_sd_bus_width",
+"method": "strings",
+"conf": "high",
+"old": "0x400845ec"
+},
+"0x40093464": {
+"name": "sdmmc_do_timing_tuning",
+"method": "funcname",
+"conf": "medium",
+"old": "0x400849e4"
+},
+"0x40093ae0": {
+"name": "sdmmc_enable_hs_mode_and_check",
+"method": "strings",
+"conf": "high",
+"old": "0x40084d02"
+},
+"0x40093c14": {
+"name": "sdmmc_select_current_limit",
+"method": "funcname",
+"conf": "medium",
+"old": "0x40084ebc"
+},
+"0x40093e32": {
+"name": "sdmmc_check_scr",
+"method": "strings",
+"conf": "high",
+"old": "0x4008502a"
+},
+"0x40093ed6": {
+"name": "sdmmc_init_spi_crc",
+"method": "strings",
+"conf": "high",
+"old": "0x400850c6"
+},
+"0x40093fae": {
+"name": "sdmmc_decode_csd",
+"method": "strings",
+"conf": "high",
+"old": "0x40085198"
+},
+"0x400941e2": {
+"name": "sdmmc_init_sd_ssr",
+"method": "funcname",
+"conf": "medium",
+"old": "0x40085402"
+},
+"0x4009438a": {
+"name": "sd_pwr_ctrl_set_io_voltage",
+"method": "funcname",
+"conf": "medium",
+"old": "0x400855d6"
+},
+"0x40094430": {
+"name": "process_command_response",
+"method": "strings",
+"conf": "high",
+"old": "0x4008586c"
+},
+"0x400944fe": {
+"name": "sdmmc_host_transaction_handler_init",
+"method": "strings",
+"conf": "high",
+"old": "0x40085bd4"
+},
+"0x40094558": {
+"name": "sdmmc_host_do_transaction",
+"method": "funcname",
+"conf": "medium",
+"old": "0x40085c78"
+},
+"0x40094ac4": {
+"name": "fill_dma_descriptors",
+"method": "strings",
+"conf": "high",
+"old": "0x400865e0"
+},
+"0x40094c86": {
+"name": "get_free_descriptors_count",
+"method": "strings",
+"conf": "high",
+"old": "0x40086542"
+},
+"0x40094dda": {
+"name": "sdmmc_host_calc_freq",
+"method": "strings",
+"conf": "high",
+"old": "0x4008620e"
+},
+"0x40094e3c": {
+"name": "configure_pin_gpio_matrix",
+"method": "funcname",
+"conf": "medium",
+"old": "0x40086860"
+},
+"0x40094f0a": {
+"name": "sdmmc_ll_select_clk_source",
+"method": "strings",
+"conf": "high",
+"old": "0x400862ee"
+},
+"0x400955b4": {
+"name": "sdmmc_host_set_input_delay",
+"method": "funcname",
+"conf": "medium",
+"old": "0x40086c96"
+},
+"0x40095d1e": {
+"name": "sdmmc_host_clock_update_command",
+"method": "strings",
+"conf": "high",
+"old": "0x40087006"
+},
+"0x40095d92": {
+"name": "sdmmc_host_init",
+"method": "funcname",
+"conf": "medium",
+"old": "0x40087288"
+},
+"0x4009625c": {
+"name": "sdmmc_host_init_slot",
+"method": "funcname",
+"conf": "medium",
+"old": "0x400876c2"
+},
+"0x40096ca2": {
+"name": "sdmmc_host_get_slot_width",
+"method": "funcname",
+"conf": "medium",
+"old": "0x400881d2"
+},
+"0x40097118": {
+"name": "sdmmc_host_io_int_wait",
+"method": "funcname",
+"conf": "medium",
+"old": "0x4008857a"
+},
+"0x40097222": {
+"name": "sdmmc_host_check_buffer_alignment",
+"method": "strings",
+"conf": "high",
+"old": "0x40088650"
+},
+"0x400972b2": {
+"name": "ledc_slow_clk_calibrate",
+"method": "strings",
+"conf": "high",
+"old": "0x40088bba"
+},
+"0x400973d4": {
+"name": "ledc_set_timer_params",
+"method": "strings",
+"conf": "high",
+"old": "0x4008874e"
+},
+"0x4009761e": {
+"name": "ledc_set_timer_div",
+"method": "funcname",
+"conf": "medium",
+"old": "0x40088d12"
+},
+"0x40097a40": {
+"name": "ledc_bind_channel_timer",
+"method": "strings",
+"conf": "high",
+"old": "0x400891de"
+},
+"0x40097c02": {
+"name": "ledc_timer_rst",
+"method": "strings",
+"conf": "high",
+"old": "0x400893b2"
+},
+"0x40097d36": {
+"name": "ledc_timer_resume",
+"method": "strings",
+"conf": "high",
+"old": "0x400894ee"
+},
+"0x40097e62": {
+"name": "ledc_timer_config",
+"method": "funcname",
+"conf": "medium",
+"old": "0x40089628"
+},
+"0x400980e0": {
+"name": "_ledc_set_pin",
+"method": "strings",
+"conf": "high",
+"old": "0x400897ac"
+},
+"0x40098194": {
+"name": "ledc_update_duty",
+"method": "strings",
+"conf": "high",
+"old": "0x40089862"
+},
+"0x40098302": {
+"name": "ledc_set_duty_with_hpoint",
+"method": "strings",
+"conf": "high",
+"old": "0x400899b6"
+},
+"0x40098492": {
+"name": "ledc_channel_config",
+"method": "funcname",
+"conf": "medium",
+"old": "0x40089b30"
+},
+"0x40098842": {
+"name": "ledc_set_duty",
+"method": "strings",
+"conf": "high",
+"old": "0x40089ed0"
+},
+"0x40098982": {
+"name": "ledc_get_duty",
+"method": "strings",
+"conf": "high",
+"old": "0x4008a000"
+},
+"0x40098b1c": {
+"name": "i2c_ll_set_source_clk",
+"method": "strings",
+"conf": "high",
+"old": "0x4008a204"
+},
+"0x40098b44": {
+"name": "s_get_src_clk_freq",
+"method": "strings",
+"conf": "high",
+"old": "0x4008a36e"
+},
+"0x40098bb4": {
+"name": "i2c_master_clear_bus",
+"method": "strings",
+"conf": "high",
+"old": "0x4008a530"
+},
+"0x40098c7c": {
+"name": "i2c_cmd_link_append",
+"method": "funcname",
+"conf": "medium",
+"old": "0x4008a448"
+},
+"0x40098e34": {
+"name": "i2c_driver_install",
+"method": "funcname",
+"conf": "medium",
+"old": "0x4008a63e"
+},
+"0x400992b8": {
+"name": "i2c_set_pin",
+"method": "funcname",
+"conf": "medium",
+"old": "0x4008ac2e"
+},
+"0x40099628": {
+"name": "i2c_param_config",
+"method": "funcname",
+"conf": "medium",
+"old": "0x4008af90"
+},
+"0x40099a1a": {
+"name": "i2c_master_start",
+"method": "strings",
+"conf": "high",
+"old": "0x4008b316"
+},
+"0x40099a74": {
+"name": "i2c_master_stop",
+"method": "strings",
+"conf": "high",
+"old": "0x4008b36e"
+},
+"0x40099ace": {
+"name": "i2c_master_write",
+"method": "strings",
+"conf": "high",
+"old": "0x4008b432"
+},
+"0x40099b9e": {
+"name": "i2c_master_write_byte",
+"method": "strings",
+"conf": "high",
+"old": "0x4008b3c6"
+},
+"0x40099c0a": {
+"name": "i2c_master_read",
+"method": "strings",
+"conf": "high",
+"old": "0x4008b5e8"
+},
+"0x40099db2": {
+"name": "i2c_master_cmd_begin",
+"method": "funcname",
+"conf": "medium",
+"old": "0x4008b72c"
+},
+"0x4009a354": {
+"name": "esp_ota_get_running_partition",
+"method": "strings",
+"conf": "high",
+"old": "0x4008bd6c"
+},
+"0x4009a62c": {
+"name": "i2c_ll_enable_controller_clock",
+"method": "strings",
+"conf": "high",
+"old": "0x4008c0a4"
+},
+"0x4009a6a6": {
+"name": "i2c_ll_master_cal_bus_clk",
+"method": "strings",
+"conf": "high",
+"old": "0x4008bfca"
+},
+"0x4009abf2": {
+"name": "__cxa_begin_catch",
+"method": "exact",
+"conf": "high",
+"old": "0x4008c510"
+},
+"0x4009ac62": {
+"name": "__cxa_end_catch",
+"method": "exact",
+"conf": "high",
+"old": "0x4008c580"
+},
+"0x4009acc8": {
+"name": "_ZL15eh_globals_dtorPv",
+"method": "exact",
+"conf": "high",
+"old": "0x4008c5e6"
+},
+"0x4009acf8": {
+"name": "__cxa_get_globals_fast",
+"method": "exact",
+"conf": "high",
+"old": "0x4008c616"
+},
+"0x4009ad22": {
+"name": "__cxa_get_globals",
+"method": "callgraph",
+"conf": "medium",
+"old": "0x4008c640"
+},
+"0x4009adce": {
+"name": "_ZSt9terminatev",
+"method": "callgraph",
+"conf": "high",
+"old": "0x4008c6ec"
+},
+"0x4009b164": {
+"name": "__truncdfsf2",
+"method": "exact",
+"conf": "high",
+"old": "0x4008ca80"
+},
+"0x4009b3bc": {
+"name": "sqrtf",
+"method": "exact",
+"conf": "high",
+"old": "0x4008cce0"
+},
+"0x4009b522": {
+"name": "__kernel_cosf",
+"method": "strings",
+"conf": "medium",
+"old": "0x4008cdde"
+},
+"0x4009c1e6": {
+"name": "floorf",
+"method": "strings",
+"conf": "medium",
+"old": "0x4008daae"
+},
+"0x4009c284": {
+"name": "scalbnf",
+"method": "strings",
+"conf": "high",
+"old": "0x4008db4c"
+},
+"0x4009d4b2": {
+"name": "_fclose_r",
+"method": "exact",
+"conf": "high",
+"old": "0x4008f0b8"
+},
+"0x4009d5a0": {
+"name": "__sflush_r",
+"method": "exact",
+"conf": "high",
+"old": "0x4008f1a4"
+},
+"0x4009d6ee": {
+"name": "std",
+"method": "callgraph",
+"conf": "medium",
+"old": "0x4008f38a"
+},
+"0x4009d7f6": {
+"name": "global_stdio_init.part.0",
+"method": "callgraph",
+"conf": "medium",
+"old": "0x4008f4dc"
+},
+"0x4009d83e": {
+"name": "__sfp_lock_acquire",
+"method": "callgraph",
+"conf": "high",
+"old": "0x4008f51e"
+},
+"0x4009d84e": {
+"name": "__sfp_lock_release",
+"method": "callgraph",
+"conf": "high",
+"old": "0x4008f52e"
+},
+"0x4009d85e": {
+"name": "__sfp",
+"method": "exact",
+"conf": "high",
+"old": "0x4008f53e"
+},
+"0x4009dc16": {
+"name": "__sfvwrite_r",
+"method": "exact",
+"conf": "high",
+"old": "0x4008f938"
+},
+"0x4009e072": {
+"name": "printf",
+"method": "exact",
+"conf": "high",
+"old": "0x4008fdb4"
+},
+"0x4009e0a4": {
+"name": "lflush",
+"method": "exact",
+"conf": "high",
+"old": "0x4008fde6"
+},
+"0x4009e1de": {
+"name": "snprintf",
+"method": "exact",
+"conf": "high",
+"old": "0x4008ff94"
+},
+"0x4009e260": {
+"name": "sprintf",
+"method": "exact",
+"conf": "high",
+"old": "0x40090054"
+},
+"0x4009e314": {
+"name": "__sread",
+"method": "exact",
+"conf": "high",
+"old": "0x4009016a"
+},
+"0x4009e34a": {
+"name": "__swrite",
+"method": "exact",
+"conf": "high",
+"old": "0x400901a0"
+},
+"0x4009e39c": {
+"name": "__sseek",
+"method": "exact",
+"conf": "high",
+"old": "0x400901f2"
+},
+"0x4009e76c": {
+"name": "_strerror_r",
+"method": "strings",
+"conf": "high",
+"old": "0x40090712"
+},
+"0x4009ec08": {
+"name": "localtime",
+"method": "strings",
+"conf": "high",
+"old": "0x40090aa6"
+},
+"0x4009ec5c": {
+"name": "localtime_r",
+"method": "exact",
+"conf": "high",
+"old": "0x40090afa"
+},
+"0x4009ee76": {
+"name": "validate_structure",
+"method": "exact",
+"conf": "high",
+"old": "0x40090d14"
+},
+"0x4009f3d4": {
+"name": "__tzcalc_limits",
+"method": "exact",
+"conf": "high",
+"old": "0x4009126e"
+},
+"0x4009f546": {
+"name": "__tz_lock",
+"method": "callgraph",
+"conf": "high",
+"old": "0x400913e0"
+},
+"0x4009f556": {
+"name": "__tz_unlock",
+"method": "callgraph",
+"conf": "medium",
+"old": "0x400913f0"
+},
+"0x4009f566": {
+"name": "_tzset_unlocked",
+"method": "callgraph",
+"conf": "medium",
+"old": "0x40091400"
+},
+"0x4009f578": {
+"name": "tzset",
+"method": "exact",
+"conf": "high",
+"old": "0x40091412"
+},
+"0x4009f592": {
+"name": "_tzset_unlocked_r",
+"method": "strings",
+"conf": "high",
+"old": "0x4009142c"
+},
+"0x4009fd2a": {
+"name": "rshift",
+"method": "exact",
+"conf": "high",
+"old": "0x40091c64"
+},
+"0x4009fdd4": {
+"name": "__hexdig_fun",
+"method": "exact",
+"conf": "high",
+"old": "0x40091d0e"
+},
+"0x4009fe16": {
+"name": "__gethex",
+"method": "strings",
+"conf": "high",
+"old": "0x40091d50"
+},
+"0x400a02d8": {
+"name": "L_shift",
+"method": "exact",
+"conf": "high",
+"old": "0x400921fc"
+},
+"0x400a0302": {
+"name": "__match",
+"method": "exact",
+"conf": "high",
+"old": "0x40092226"
+},
+"0x400a0332": {
+"name": "__hexnan",
+"method": "exact",
+"conf": "high",
+"old": "0x40092256"
+},
+"0x400a058e": {
+"name": "_Balloc",
+"method": "exact",
+"conf": "high",
+"old": "0x400924be"
+},
+"0x400a0640": {
+"name": "_Bfree",
+"method": "exact",
+"conf": "high",
+"old": "0x40092570"
+},
+"0x400a06a8": {
+"name": "__multadd",
+"method": "strings",
+"conf": "high",
+"old": "0x400925d8"
+},
+"0x400a076e": {
+"name": "__s2b",
+"method": "exact",
+"conf": "high",
+"old": "0x4009269a"
+},
+"0x400a0834": {
+"name": "__hi0bits",
+"method": "exact",
+"conf": "high",
+"old": "0x4009275a"
+},
+"0x400a087a": {
+"name": "__lo0bits",
+"method": "exact",
+"conf": "high",
+"old": "0x400927a0"
+},
+"0x400a08e4": {
+"name": "__i2b",
+"method": "exact",
+"conf": "high",
+"old": "0x4009280a"
+},
+"0x400a0920": {
+"name": "__multiply",
+"method": "exact",
+"conf": "high",
+"old": "0x40092844"
+},
+"0x400a0b8c": {
+"name": "__lshift",
+"method": "exact",
+"conf": "high",
+"old": "0x40092aa4"
+},
+"0x400a0c94": {
+"name": "__mcmp",
+"method": "exact",
+"conf": "high",
+"old": "0x40092ba8"
+},
+"0x400a0cca": {
+"name": "__mdiff",
+"method": "exact",
+"conf": "high",
+"old": "0x40092bde"
+},
+"0x400a0e42": {
+"name": "__ulp",
+"method": "exact",
+"conf": "high",
+"old": "0x40092d50"
+},
+"0x400a0e86": {
+"name": "__b2d",
+"method": "exact",
+"conf": "high",
+"old": "0x40092d94"
+},
+"0x400a0f4e": {
+"name": "__d2b",
+"method": "strings",
+"conf": "high",
+"old": "0x40092e5a"
+},
+"0x400a1032": {
+"name": "__ratio",
+"method": "exact",
+"conf": "high",
+"old": "0x40092f3a"
+},
+"0x400a10ba": {
+"name": "__copybits",
+"method": "exact",
+"conf": "high",
+"old": "0x40093028"
+},
+"0x400a1106": {
+"name": "__any_on",
+"method": "callgraph",
+"conf": "high",
+"old": "0x40093074"
+},
+"0x400a116c": {
+"name": "siscanf",
+"method": "callgraph",
+"conf": "high",
+"old": "0x400930e8"
+},
+"0x400a120c": {
+"name": "_sungetc_r",
+"method": "exact",
+"conf": "high",
+"old": "0x400931e8"
+},
+"0x400a12a4": {
+"name": "__ssrefill_r",
+"method": "exact",
+"conf": "high",
+"old": "0x40093280"
+},
+"0x400a12f0": {
+"name": "_sfread_r",
+"method": "exact",
+"conf": "high",
+"old": "0x400932cc"
+},
+"0x400a3244": {
+"name": "_vfprintf_r",
+"method": "strings",
+"conf": "high",
+"old": "0x40099ad0"
+},
+"0x400a7b0a": {
+"name": "nan",
+"method": "funcname",
+"conf": "medium",
+"old": "0x40091c2c"
+},
+"0x400aa02c": {
+"name": "__sprint_r",
+"method": "exact",
+"conf": "high",
+"old": "0x4009c454"
+},
+"0x400aa050": {
+"name": "__sflags",
+"method": "exact",
+"conf": "high",
+"old": "0x4009db06"
+},
+"0x400aa0ca": {
+"name": "__sccl",
+"method": "exact",
+"conf": "high",
+"old": "0x4009db80"
+},
+"0x400aa16e": {
+"name": "__submore",
+"method": "exact",
+"conf": "high",
+"old": "0x4009dc24"
+},
+"0x400aa206": {
+"name": "__gettzinfo",
+"method": "callgraph",
+"conf": "high",
+"old": "0x4009de14"
+},
+"0x400aa20c": {
+"name": "gmtime_r",
+"method": "exact",
+"conf": "high",
+"old": "0x4009de1a"
+},
+"0x400aa3b8": {
+"name": "frexp",
+"method": "exact",
+"conf": "high",
+"old": "0x4009dfde"
+},
+"0x400aa448": {
+"name": "quorem",
+"method": "exact",
+"conf": "high",
+"old": "0x4009e06e"
+},
+"0x400abb82": {
+"name": "dma2d_release_pool",
+"method": "funcname",
+"conf": "medium",
+"old": "0x400a1106"
+},
+"0x400abd40": {
+"name": "dma2d_acquire_pool",
+"method": "strings",
+"conf": "high",
+"old": "0x400a12f6"
+},
+"0x400ac1fe": {
+"name": "dma2d_connect",
+"method": "funcname",
+"conf": "medium",
+"old": "0x400a1816"
+},
+"0x400ac594": {
+"name": "dma2d_register_rx_event_callbacks",
+"method": "funcname",
+"conf": "medium",
+"old": "0x400a1eb0"
+},
+"0x400ac676": {
+"name": "dma2d_set_desc_addr",
+"method": "funcname",
+"conf": "medium",
+"old": "0x400a1fbc"
+},
+"0x400ac738": {
+"name": "dma2d_start",
+"method": "funcname",
+"conf": "medium",
+"old": "0x400a2088"
+},
+"0x400ac824": {
+"name": "dma2d_stop",
+"method": "funcname",
+"conf": "medium",
+"old": "0x400a21b0"
+},
+"0x400ac8a0": {
+"name": "dma2d_set_transfer_ability",
+"method": "strings",
+"conf": "high",
+"old": "0x400a223a"
+},
+"0x400aca98": {
+"name": "dma2d_configure_color_space_conversion",
+"method": "funcname",
+"conf": "medium",
+"old": "0x400a24c0"
+},
+"0x400ad5c2": {
+"name": "dma2d_enqueue",
+"method": "strings",
+"conf": "high",
+"old": "0x400a2e8c"
+},
+"0x400ad8e2": {
+"name": "dma2d_force_end",
+"method": "funcname",
+"conf": "medium",
+"old": "0x400a31b4"
+},
+"0x400ada9c": {
+"name": "dma2d_get_trans_elm_size",
+"method": "callgraph",
+"conf": "medium",
+"old": "0x400a3360"
+},
+"0x400adb9a": {
+"name": "dw_gdma_new_channel",
+"method": "funcname",
+"conf": "medium",
+"old": "0x400a38d4"
+},
+"0x400ae2da": {
+"name": "dw_gdma_del_channel",
+"method": "funcname",
+"conf": "medium",
+"old": "0x400a3cc8"
+},
+"0x400ae32a": {
+"name": "dw_gdma_new_link_list",
+"method": "funcname",
+"conf": "medium",
+"old": "0x400a3dba"
+},
+"0x400ae548": {
+"name": "dw_gdma_del_link_list",
+"method": "strings",
+"conf": "high",
+"old": "0x400a3fca"
+},
+"0x400ae5ae": {
+"name": "dw_gdma_lli_config_transfer",
+"method": "funcname",
+"conf": "medium",
+"old": "0x400a418c"
+},
+"0x400ae6fe": {
+"name": "dw_gdma_channel_register_event_callbacks",
+"method": "funcname",
+"conf": "medium",
+"old": "0x400a437e"
+},
+"0x400ae928": {
+"name": "esp_clk_tree_src_get_freq_hz",
+"method": "strings",
+"conf": "high",
+"old": "0x400a4534"
+},
+"0x400aec6a": {
+"name": "esp_dma_calculate_node_count",
+"method": "funcname",
+"conf": "medium",
+"old": "0x4007c276"
+},
+"0x400aecc4": {
+"name": "esp_dma_is_buffer_alignment_satisfied",
+"method": "strings",
+"conf": "high",
+"old": "0x4007c2d0"
+},
+"0x400aedd6": {
+"name": "gdma_release_group_handle",
+"method": "strings",
+"conf": "high",
+"old": "0x400a4a48"
+},
+"0x400aeea0": {
+"name": "gdma_release_pair_handle",
+"method": "strings",
+"conf": "high",
+"old": "0x400a4b28"
+},
+"0x400af076": {
+"name": "do_allocate_gdma_channel",
+"method": "strings",
+"conf": "high",
+"old": "0x400a4d04"
+},
+"0x400af75a": {
+"name": "gdma_del_channel",
+"method": "strings",
+"conf": "high",
+"old": "0x400a52b6"
+},
+"0x400af800": {
+"name": "gdma_connect",
+"method": "strings",
+"conf": "high",
+"old": "0x400a5318"
+},
+"0x400af9b2": {
+"name": "gdma_disconnect",
+"method": "strings",
+"conf": "high",
+"old": "0x400a54fc"
+},
+"0x400afaee": {
+"name": "gdma_config_transfer",
+"method": "funcname",
+"conf": "medium",
+"old": "0x400a562c"
+},
+"0x400afcba": {
+"name": "gdma_get_alignment_constraints",
+"method": "strings",
+"conf": "high",
+"old": "0x400a57a2"
+},
+"0x400afd0e": {
+"name": "gdma_apply_strategy",
+"method": "strings",
+"conf": "high",
+"old": "0x400a57fa"
+},
+"0x400afd78": {
+"name": "gdma_register_tx_event_callbacks",
+"method": "funcname",
+"conf": "medium",
+"old": "0x400a5866"
+},
+"0x400b00d0": {
+"name": "gdma_new_link_list",
+"method": "funcname",
+"conf": "medium",
+"old": "0x400a5af8"
+},
+"0x400b03b6": {
+"name": "gdma_del_link_list",
+"method": "strings",
+"conf": "high",
+"old": "0x400a5d88"
+},
+"0x400b041c": {
+"name": "sleep_clock_system_retention_init",
+"method": "funcname",
+"conf": "medium",
+"old": "0x400a5dea"
+},
+"0x400b05d2": {
+"name": "esp_sleep_sub_mode_config",
+"method": "strings",
+"conf": "high",
+"old": "0x400a6038"
+},
+"0x400b0686": {
+"name": "s_sleep_hook_register",
+"method": "strings",
+"conf": "high",
+"old": "0x400a5e98"
+},
+"0x400b0746": {
+"name": "dpi_panel_draw_bitmap",
+"method": "funcname",
+"conf": "medium",
+"old": "0x4002bf44"
+},
+"0x400b0b3a": {
+"name": "esp_lcd_new_panel_dpi",
+"method": "funcname",
+"conf": "medium",
+"old": "0x4002c5e4"
+},
+"0x400b1548": {
+"name": "esp_lcd_dpi_panel_get_frame_buffer",
+"method": "funcname",
+"conf": "medium",
+"old": "0x4002cd70"
+},
+"0x400b1600": {
+"name": "esp_lcd_dpi_panel_register_event_callbacks",
+"method": "funcname",
+"conf": "medium",
+"old": "0x4002ceb8"
+},
+"0x400b18a4": {
+"name": "panic_print_str",
+"method": "callgraph",
+"conf": "high",
+"old": "0x400a6398"
+},
+"0x400b18c8": {
+"name": "panic_print_hex",
+"method": "callgraph",
+"conf": "high",
+"old": "0x400a63d6"
+},
+"0x400b1b1a": {
+"name": "esp_panic_handler_increment_entry_count",
+"method": "strings",
+"conf": "high",
+"old": "0x400a665e"
+},
+"0x400b1f12": {
+"name": "esp_timer_impl_init",
+"method": "strings",
+"conf": "high",
+"old": "0x400a6938"
+},
+"0x400b203a": {
+"name": "main_task",
+"method": "strings",
+"conf": "high",
+"old": "0x400a6a54"
+},
+"0x400b217c": {
+"name": "esp_startup_start_app",
+"method": "funcname",
+"conf": "medium",
+"old": "0x400a6bac"
+},
+"0x400b2342": {
+"name": "vQueueDeleteWithCaps",
+"method": "strings",
+"conf": "high",
+"old": "0x400a6d72"
+},
+"0x400b23a6": {
+"name": "xSemaphoreCreateGenericWithCaps",
+"method": "callgraph",
+"conf": "medium",
+"old": "0x400a6dd6"
+},
+"0x400b2446": {
+"name": "vSemaphoreDeleteWithCaps",
+"method": "strings",
+"conf": "high",
+"old": "0x400a6e74"
+},
+"0x400b2ffc": {
+"name": "axi_dma_ll_rx_crc_set_width",
+"method": "strings",
+"conf": "high",
+"old": "0x400a7b0e"
+},
+"0x400b3168": {
+"name": "gdma_axi_hal_set_burst_size",
+"method": "strings",
+"conf": "high",
+"old": "0x400a7c86"
+},
+"0x400b3696": {
+"name": "multi_heap_register",
+"method": "strings",
+"conf": "high",
+"old": "0x400a822a"
+},
+"0x400b370e": {
+"name": "multi_heap_free_size",
+"method": "strings",
+"conf": "medium",
+"old": "0x400a8296"
+},
+"0x400b37d8": {
+"name": "default_walker",
+"method": "strings",
+"conf": "high",
+"old": "0x400a84f6"
+},
+"0x400b380e": {
+"name": "tlsf_walk_pool",
+"method": "strings",
+"conf": "high",
+"old": "0x400a852a"
+},
+"0x400b3afc": {
+"name": "control_construct",
+"method": "funcname",
+"conf": "medium",
+"old": "0x400a8334"
+},
+"0x4ff0021c": {
+"name": "_return_from_exception",
+"method": "exact",
+"conf": "high",
+"old": "0x4ff0021c"
+},
+"0x4ff00264": {
+"name": "_interrupt_handler",
+"method": "exact",
+"conf": "high",
+"old": "0x4ff00264"
+},
+"0x4ff003fe": {
+"name": "call_start_cpu0",
+"method": "strings",
+"conf": "medium",
+"old": "0x4ff00410"
+},
+"0x4ff00634": {
+"name": "efuse_hal_chip_revision",
+"method": "callgraph",
+"conf": "medium",
+"old": "0x4ff00614"
+},
+"0x4ff006c8": {
+"name": "heap_caps_alloc_failed",
+"method": "callgraph",
+"conf": "high",
+"old": "0x4ff006ac"
+},
+"0x4ff006d6": {
+"name": "heap_caps_malloc",
+"method": "strings",
+"conf": "high",
+"old": "0x4ff006fc"
+},
+"0x4ff00880": {
+"name": "heap_caps_realloc",
+"method": "strings",
+"conf": "high",
+"old": "0x4ff00806"
+},
+"0x4ff008b4": {
+"name": "heap_caps_calloc",
+"method": "strings",
+"conf": "high",
+"old": "0x4ff008ae"
+},
+"0x4ff008f0": {
+"name": "heap_caps_aligned_alloc",
+"method": "strings",
+"conf": "high",
+"old": "0x4ff008ea"
+},
+"0x4ff00960": {
+"name": "heap_caps_free",
+"method": "strings",
+"conf": "high",
+"old": "0x4ff0094e"
+},
+"0x4ff00a8a": {
+"name": "heap_caps_realloc_base",
+"method": "strings",
+"conf": "high",
+"old": "0x4ff00a68"
+},
+"0x4ff00b98": {
+"name": "heap_caps_calloc_base",
+"method": "callgraph",
+"conf": "medium",
+"old": "0x4ff00b88"
+},
+"0x4ff00d06": {
+"name": "esp_intr_disable",
+"method": "strings",
+"conf": "high",
+"old": "0x4ff00f46"
+},
+"0x4ff012a2": {
+"name": "lock_acquire_generic",
+"method": "strings",
+"conf": "high",
+"old": "0x4ff01330"
+},
+"0x4ff0143e": {
+"name": "_lock_close",
+"method": "strings",
+"conf": "high",
+"old": "0x4ff014ac"
+},
+"0x4ff018ae": {
+"name": "esp_timer_impl_set_alarm_id",
+"method": "strings",
+"conf": "high",
+"old": "0x4ff0170c"
+},
+"0x4ff12632": {
+"name": "esp_pm_lock_release",
+"method": "callgraph",
+"conf": "medium",
+"old": "0x4ff01de0"
+},
+"0x4ff1263c": {
+"name": "bootloader_flash_execute_command_common",
+"method": "strings",
+"conf": "high",
+"old": "0x4ff01df4"
+},
+"0x4ff129e8": {
+"name": "s_do_unmapping",
+"method": "strings",
+"conf": "high",
+"old": "0x4ff0223a"
+},
+"0x4ff12c16": {
+"name": "spi_flash_disable_interrupts_caches_and_other_cpu",
+"method": "funcname",
+"conf": "medium",
+"old": "0x4ff02426"
+},
+"0x4ff12f12": {
+"name": "esp_mspi_32bit_address_flash_feature_check",
+"method": "strings",
+"conf": "high",
+"old": "0x4ff027c0"
+},
+"0x4ff13062": {
+"name": "esp_crosscore_int_send",
+"method": "strings",
+"conf": "high",
+"old": "0x4ff029c0"
+},
+"0x4ff13174": {
+"name": "ipc_task",
+"method": "strings",
+"conf": "high",
+"old": "0x4ff02a64"
+},
+"0x4ff133c2": {
+"name": "esp_backtrace_print",
+"method": "strings",
+"conf": "high",
+"old": "0x4ff02cb8"
+},
+"0x4ff13450": {
+"name": "regi2c_enable_block",
+"method": "strings",
+"conf": "high",
+"old": "0x4ff02d4e"
+},
+"0x4ff13544": {
+"name": "regi2c_read_impl",
+"method": "callgraph",
+"conf": "medium",
+"old": "0x4ff02e5a"
+},
+"0x4ff13588": {
+"name": "regi2c_read_mask_impl",
+"method": "strings",
+"conf": "high",
+"old": "0x4ff02e9c"
+},
+"0x4ff1361a": {
+"name": "regi2c_write_impl",
+"method": "callgraph",
+"conf": "high",
+"old": "0x4ff02f2c"
+},
+"0x4ff1366c": {
+"name": "regi2c_write_mask_impl",
+"method": "strings",
+"conf": "high",
+"old": "0x4ff02f78"
+},
+"0x4ff13768": {
+"name": "clk_hal_xtal_get_freq_mhz",
+"method": "strings",
+"conf": "high",
+"old": "0x4ff0306c"
+},
+"0x4ff13810": {
+"name": "periph_rtc_mpll_acquire",
+"method": "strings",
+"conf": "high",
+"old": "0x4ff03116"
+},
+"0x4ff138ac": {
+"name": "periph_rtc_mpll_freq_set",
+"method": "strings",
+"conf": "high",
+"old": "0x4ff031aa"
+},
+"0x4ff13c92": {
+"name": "i2c_master_cmd_begin_static",
+"method": "strings",
+"conf": "high",
+"old": "0x4ff03668"
+},
+"0x4ff14108": {
+"name": "esp_cpu_compare_and_set",
+"method": "exact",
+"conf": "high",
+"old": "0x4ff03afe"
+},
+"0x4ff14122": {
+"name": "esp_cpu_reset",
+"method": "funcname",
+"conf": "medium",
+"old": "0x4ff03b18"
+},
+"0x4ff1416a": {
+"name": "esp_cpu_stall",
+"method": "funcname",
+"conf": "medium",
+"old": "0x4ff03b6e"
+},
+"0x4ff141de": {
+"name": "esp_cpu_unstall",
+"method": "funcname",
+"conf": "medium",
+"old": "0x4ff03c02"
+},
+"0x4ff14284": {
+"name": "_dma2d_default_rx_isr",
+"method": "funcname",
+"conf": "medium",
+"old": "0x4ff03ca6"
+},
+"0x4ff146e6": {
+"name": "free_up_channels",
+"method": "funcname",
+"conf": "medium",
+"old": "0x4ff04160"
+},
+"0x4ff14a10": {
+"name": "dw_gdma_channel_enable_ctrl",
+"method": "strings",
+"conf": "high",
+"old": "0x400a3d52"
+},
+"0x4ff14a72": {
+"name": "dw_gdma_channel_use_link_list",
+"method": "funcname",
+"conf": "medium",
+"old": "0x400a402c"
+},
+"0x4ff14b28": {
+"name": "dw_gdma_link_list_get_item",
+"method": "funcname",
+"conf": "medium",
+"old": "0x400a40f2"
+},
+"0x4ff14bb8": {
+"name": "dw_gdma_lli_set_block_markers",
+"method": "strings",
+"conf": "high",
+"old": "0x400a42f6"
+},
+"0x4ff14fb2": {
+"name": "gdma_reset",
+"method": "strings",
+"conf": "high",
+"old": "0x4ff04868"
+},
+"0x4ff15042": {
+"name": "gdma_start",
+"method": "funcname",
+"conf": "medium",
+"old": "0x4ff0490e"
+},
+"0x4ff1516e": {
+"name": "gdma_link_mount_buffers",
+"method": "funcname",
+"conf": "medium",
+"old": "0x4ff04aae"
+},
+"0x4ff16034": {
+"name": "periph_rcc_acquire_enter",
+"method": "callgraph",
+"conf": "medium",
+"old": "0x4ff05d08"
+},
+"0x4ff1608e": {
+"name": "periph_rcc_release_enter",
+"method": "callgraph",
+"conf": "medium",
+"old": "0x4ff05d8e"
+},
+"0x4ff160c6": {
+"name": "periph_rcc_release_exit",
+"method": "callgraph",
+"conf": "medium",
+"old": "0x4ff05db8"
+},
+"0x4ff1656e": {
+"name": "regi2c_ctrl_read_reg_mask",
+"method": "callgraph",
+"conf": "high",
+"old": "0x4ff06296"
+},
+"0x4ff1719e": {
+"name": "rtc_clk_mpll_configure",
+"method": "callgraph",
+"conf": "medium",
+"old": "0x4ff07292"
+},
+"0x4ff17322": {
+"name": "rtc_clk_cal_internal",
+"method": "funcname",
+"conf": "medium",
+"old": "0x4ff074c8"
+},
+"0x4ff177fa": {
+"name": "rtc_clk_cal",
+"method": "strings",
+"conf": "high",
+"old": "0x4ff078f8"
+},
+"0x4ff18b94": {
+"name": "prvGetItemByteBuf",
+"method": "funcname",
+"conf": "medium",
+"old": "0x4ff08d96"
+},
+"0x4ff18c84": {
+"name": "prvCheckItemFitsByteBuffer",
+"method": "funcname",
+"conf": "medium",
+"old": "0x4ff08e98"
+},
+"0x4ff18ce8": {
+"name": "prvReturnItemDefault",
+"method": "funcname",
+"conf": "medium",
+"old": "0x4ff08efe"
+},
+"0x4ff18e8a": {
+"name": "prvGetItemDefault",
+"method": "funcname",
+"conf": "medium",
+"old": "0x4ff09090"
+},
+"0x4ff1902c": {
+"name": "prvSendItemDoneNoSplit",
+"method": "funcname",
+"conf": "medium",
+"old": "0x4ff0930c"
+},
+"0x4ff19270": {
+"name": "prvCheckItemFitsDefault",
+"method": "funcname",
+"conf": "medium",
+"old": "0x4ff09484"
+},
+"0x4ff19426": {
+"name": "prvCopyItemByteBuf",
+"method": "funcname",
+"conf": "medium",
+"old": "0x4ff09664"
+},
+"0x4ff194de": {
+"name": "prvCopyItemAllowSplit",
+"method": "funcname",
+"conf": "medium",
+"old": "0x4ff09712"
+},
+"0x4ff1976c": {
+"name": "prvReceiveGenericFromISR",
+"method": "strings",
+"conf": "high",
+"old": "0x4ff09acc"
+},
+"0x4ff198f4": {
+"name": "prvReturnItemByteBuf",
+"method": "strings",
+"conf": "high",
+"old": "0x4ff08d30"
+},
+"0x4ff1995a": {
+"name": "prvReceiveGeneric",
+"method": "strings",
+"conf": "high",
+"old": "0x4ff0998a"
+},
+"0x4ff19abe": {
+"name": "xRingbufferCreate",
+"method": "strings",
+"conf": "high",
+"old": "0x4ff09bc0"
+},
+"0x4ff19b64": {
+"name": "xRingbufferSend",
+"method": "strings",
+"conf": "high",
+"old": "0x4ff09c6a"
+},
+"0x4ff19be2": {
+"name": "xRingbufferSendFromISR",
+"method": "funcname",
+"conf": "medium",
+"old": "0x4ff09cda"
+},
+"0x4ff19d10": {
+"name": "xRingbufferReceive",
+"method": "strings",
+"conf": "high",
+"old": "0x4ff09de4"
+},
+"0x4ff19d80": {
+"name": "xRingbufferReceiveUpToFromISR",
+"method": "strings",
+"conf": "high",
+"old": "0x4ff09e54"
+},
+"0x4ff19df4": {
+"name": "vRingbufferReturnItem",
+"method": "strings",
+"conf": "high",
+"old": "0x4ff09ec8"
+},
+"0x4ff19e82": {
+"name": "vRingbufferReturnItemFromISR",
+"method": "strings",
+"conf": "high",
+"old": "0x4ff09f58"
+},
+"0x4ff19f1a": {
+"name": "vRingbufferDelete",
+"method": "funcname",
+"conf": "medium",
+"old": "0x4ff09ff2"
+},
+"0x4ff19f64": {
+"name": "vRingbufferGetInfo",
+"method": "strings",
+"conf": "high",
+"old": "0x4ff0a038"
+},
+"0x4ff1a006": {
+"name": "systimer_hal_init",
+"method": "strings",
+"conf": "medium",
+"old": "0x4ff0a0dc"
+},
+"0x4ff1a146": {
+"name": "panic_abort",
+"method": "callgraph",
+"conf": "medium",
+"old": "0x4ff0a1ee"
+},
+"0x4ff1a784": {
+"name": "prvNotifyQueueSetContainer",
+"method": "strings",
+"conf": "high",
+"old": "0x4ff0a872"
+},
+"0x4ff1a830": {
+"name": "xQueueGenericReset",
+"method": "funcname",
+"conf": "medium",
+"old": "0x4ff0a934"
+},
+"0x4ff1a902": {
+"name": "xQueueGenericCreateStatic",
+"method": "strings",
+"conf": "high",
+"old": "0x4ff0aa46"
+},
+"0x4ff1a9c0": {
+"name": "xQueueGenericGetStaticBuffers",
+"method": "strings",
+"conf": "high",
+"old": "0x4ff0aae2"
+},
+"0x4ff1aa2c": {
+"name": "xQueueGenericCreate",
+"method": "strings",
+"conf": "high",
+"old": "0x4ff0ab48"
+},
+"0x4ff1aab6": {
+"name": "xQueueGetMutexHolder",
+"method": "strings",
+"conf": "high",
+"old": "0x4ff0abc6"
+},
+"0x4ff1abbc": {
+"name": "xQueueCreateCountingSemaphore",
+"method": "funcname",
+"conf": "medium",
+"old": "0x4ff0ac60"
+},
+"0x4ff1abfe": {
+"name": "xQueueGenericSend",
+"method": "strings",
+"conf": "high",
+"old": "0x4ff0aca2"
+},
+"0x4ff1ae00": {
+"name": "xQueueGiveMutexRecursive",
+"method": "strings",
+"conf": "high",
+"old": "0x4ff0aeb2"
+},
+"0x4ff1af08": {
+"name": "xQueueGenericSendFromISR",
+"method": "strings",
+"conf": "high",
+"old": "0x4ff0af10"
+},
+"0x4ff1b02e": {
+"name": "xQueueGiveFromISR",
+"method": "funcname",
+"conf": "medium",
+"old": "0x4ff0b034"
+},
+"0x4ff1b104": {
+"name": "xQueueReceive",
+"method": "strings",
+"conf": "high",
+"old": "0x4ff0b124"
+},
+"0x4ff1b24c": {
+"name": "xQueueSemaphoreTake",
+"method": "strings",
+"conf": "high",
+"old": "0x4ff0b242"
+},
+"0x4ff1b396": {
+"name": "xQueueTakeMutexRecursive",
+"method": "strings",
+"conf": "high",
+"old": "0x4ff0b37a"
+},
+"0x4ff1b3f0": {
+"name": "xQueueReceiveFromISR",
+"method": "strings",
+"conf": "high",
+"old": "0x4ff0b3dc"
+},
+"0x4ff1b4c2": {
+"name": "uxQueueMessagesWaiting",
+"method": "funcname",
+"conf": "medium",
+"old": "0x4ff0b49a"
+},
+"0x4ff1b50c": {
+"name": "vQueueDelete",
+"method": "strings",
+"conf": "high",
+"old": "0x4ff0b4e4"
+},
+"0x4ff1b540": {
+"name": "vPortTaskWrapper",
+"method": "strings",
+"conf": "high",
+"old": "0x4ff0b55e"
+},
+"0x4ff1b592": {
+"name": "pxPortInitialiseStack",
+"method": "strings",
+"conf": "high",
+"old": "0x4ff0b62a"
+},
+"0x4ff1b6de": {
+"name": "vPortClearInterruptMaskFromISR",
+"method": "exact",
+"conf": "high",
+"old": "0x4ff0b738"
+},
+"0x4ff1b6f0": {
+"name": "xPortEnterCriticalTimeout",
+"method": "strings",
+"conf": "high",
+"old": "0x4ff0b806"
+},
+"0x4ff1b92a": {
+"name": "vPortExitCriticalMultiCore",
+"method": "strings",
+"conf": "high",
+"old": "0x4ff0ba1e"
+},
+"0x4ff1bb80": {
+"name": "vApplicationStackOverflowHook",
+"method": "strings",
+"conf": "high",
+"old": "0x4ff0bc66"
+},
+"0x4ff1bbcc": {
+"name": "vPortTLSPointersDelCb",
+"method": "strings",
+"conf": "high",
+"old": "0x4ff0b5b0"
+},
+"0x4ff1bc8e": {
+"name": "pxPortGetCoprocArea",
+"method": "strings",
+"conf": "high",
+"old": "0x4ff0bcda"
+},
+"0x4ff1bd42": {
+"name": "vPortCoprocUsedInISR",
+"method": "strings",
+"conf": "high",
+"old": "0x4ff0bde8"
+},
+"0x4ff1be30": {
+"name": "vApplicationGetIdleTaskMemory",
+"method": "strings",
+"conf": "high",
+"old": "0x4ff0becc"
+},
+"0x4ff1beb4": {
+"name": "vSystimerSetup",
+"method": "strings",
+"conf": "high",
+"old": "0x4ff0bfd8"
+},
+"0x4ff1c136": {
+"name": "vListInitialise",
+"method": "exact",
+"conf": "high",
+"old": "0x4ff0c27a"
+},
+"0x4ff1c14a": {
+"name": "vListInitialiseItem",
+"method": "callgraph",
+"conf": "high",
+"old": "0x4ff0c28e"
+},
+"0x4ff1c150": {
+"name": "vListInsertEnd",
+"method": "exact",
+"conf": "high",
+"old": "0x4ff0c294"
+},
+"0x4ff1c710": {
+"name": "prvIsYieldRequiredSMP",
+"method": "strings",
+"conf": "high",
+"old": "0x4ff0d10e"
+},
+"0x4ff1ca9e": {
+"name": "prvDeleteTCB",
+"method": "funcname",
+"conf": "medium",
+"old": "0x4ff0d3ac"
+},
+"0x4ff1cba8": {
+"name": "prvInitialiseNewTask",
+"method": "strings",
+"conf": "high",
+"old": "0x4ff0d5d4"
+},
+"0x4ff1cc98": {
+"name": "vTaskDelete",
+"method": "strings",
+"conf": "high",
+"old": "0x4ff0e898"
+},
+"0x4ff1ce44": {
+"name": "xTaskDelayUntil",
+"method": "strings",
+"conf": "high",
+"old": "0x4ff0e9c4"
+},
+"0x4ff1cf44": {
+"name": "vTaskDelay",
+"method": "strings",
+"conf": "high",
+"old": "0x4ff0eaa0"
+},
+"0x4ff1d058": {
+"name": "eTaskGetState",
+"method": "funcname",
+"conf": "medium",
+"old": "0x4ff0d8ec"
+},
+"0x4ff1d122": {
+"name": "vTaskPrioritySet",
+"method": "strings",
+"conf": "high",
+"old": "0x4ff0e468"
+},
+"0x4ff1d250": {
+"name": "xTaskGetTickCount",
+"method": "callgraph",
+"conf": "medium",
+"old": "0x4ff0d9f8"
+},
+"0x4ff1d28e": {
+"name": "pcTaskGetName",
+"method": "strings",
+"conf": "high",
+"old": "0x4ff0e5de"
+},
+"0x4ff1d2e2": {
+"name": "xTaskIncrementTick",
+"method": "strings",
+"conf": "high",
+"old": "0x4ff0da3a"
+},
+"0x4ff1d58e": {
+"name": "xTaskResumeAll",
+"method": "strings",
+"conf": "high",
+"old": "0x4ff0eafa"
+},
+"0x4ff1d7a2": {
+"name": "prvSelectHighestPriorityTaskSMP",
+"method": "strings",
+"conf": "high",
+"old": "0x4ff0d1ce"
+},
+"0x4ff1d9d4": {
+"name": "vTaskPlaceOnEventList",
+"method": "strings",
+"conf": "high",
+"old": "0x4ff0ddf2"
+},
+"0x4ff1da44": {
+"name": "xTaskRemoveFromEventList",
+"method": "funcname",
+"conf": "medium",
+"old": "0x4ff0dfb8"
+},
+"0x4ff1dc04": {
+"name": "xTaskCheckForTimeOut",
+"method": "strings",
+"conf": "high",
+"old": "0x4ff0e320"
+},
+"0x4ff1e12a": {
+"name": "xTaskPriorityDisinherit",
+"method": "strings",
+"conf": "high",
+"old": "0x4ff0edf0"
+},
+"0x4ff1e222": {
+"name": "vTaskPriorityDisinheritAfterTimeout",
+"method": "strings",
+"conf": "high",
+"old": "0x4ff0eefa"
+},
+"0x4ff1e37e": {
+"name": "ulTaskGenericNotifyTake",
+"method": "strings",
+"conf": "high",
+"old": "0x4ff0f0ba"
+},
+"0x4ff1e544": {
+"name": "xTaskGenericNotify",
+"method": "strings",
+"conf": "high",
+"old": "0x4ff0f1de"
+},
+"0x4ff1e936": {
+"name": "vTaskGenericNotifyGiveFromISR",
+"method": "strings",
+"conf": "high",
+"old": "0x4ff0f3da"
+},
+"0x4ff1eb52": {
+"name": "xTaskIncrementTickOtherCores",
+"method": "strings",
+"conf": "high",
+"old": "0x4ff0f5a4"
+},
+"0x4ff1ebf6": {
+"name": "xTaskCreatePinnedToCore",
+"method": "strings",
+"conf": "high",
+"old": "0x4ff0f64c"
+},
+"0x4ff1ecb4": {
+"name": "xTaskCreateStaticPinnedToCore",
+"method": "strings",
+"conf": "high",
+"old": "0x4ff0f70c"
+},
+"0x4ff1edd6": {
+"name": "vTaskStartScheduler",
+"method": "strings",
+"conf": "high",
+"old": "0x4ff0f8de"
+},
+"0x4ff1ef00": {
+"name": "xTaskGetIdleTaskHandleForCore",
+"method": "strings",
+"conf": "high",
+"old": "0x4ff0f97a"
+},
+"0x4ff1ef60": {
+"name": "xTaskGetCurrentTaskHandleForCore",
+"method": "strings",
+"conf": "high",
+"old": "0x4ff0f9da"
+},
+"0x4ff1f03c": {
+"name": "vTaskGetSnapshot",
+"method": "callgraph",
+"conf": "medium",
+"old": "0x4ff0fa8e"
+},
+"0x4ff1f53c": {
+"name": "cache_hal_get_cache_line_size",
+"method": "callgraph",
+"conf": "medium",
+"old": "0x4ff1007a"
+},
+"0x4ff21606": {
+"name": "multi_heap_set_lock",
+"method": "strings",
+"conf": "medium",
+"old": "0x4ff1230e"
+},
+"0x4ff2161c": {
+"name": "tlsf_free",
+"method": "funcname",
+"conf": "medium",
+"old": "0x4ff12324"
+},
+"0x4ff2203a": {
+"name": "tlsf_memalign_offs",
+"method": "funcname",
+"conf": "medium",
+"old": "0x4ff12e24"
+},
+"0x4ff2276a": {
+"name": "tlsf_realloc",
+"method": "funcname",
+"conf": "medium",
+"old": "0x4ff1370c"
+},
+"0x4ff22d4a": {
+"name": "esp_log_write",
+"method": "manual",
+"conf": "high"
+},
+"0x4ff22e26": {
+"name": "esp_log_timestamp",
+"method": "manual",
+"conf": "high"
+},
+"0x4ff232ea": {
+"name": "_global_interrupt_handler",
+"method": "funcname",
+"conf": "medium",
+"old": "0x4ff14408"
+},
+"0x4ff233a2": {
+"name": "detect_spi_flash_chip",
+"method": "strings",
+"conf": "high",
+"old": "0x4ff1447c"
+},
+"0x4ff23454": {
+"name": "esp_flash_chip_driver_initialized",
+"method": "strings",
+"conf": "high",
+"old": "0x4ff1452e"
+},
+"0x4ff2345c": {
+"name": "esp_flash_erase_region",
+"method": "funcname",
+"conf": "medium",
+"old": "0x4ff1453a"
+},
+"0x4ff2371a": {
+"name": "esp_flash_write",
+"method": "funcname",
+"conf": "medium",
+"old": "0x4ff14b1c"
+},
+"0x4ff25180": {
+"name": "spi_flash_os_check_yield",
+"method": "funcname",
+"conf": "medium",
+"old": "0x4ff16180"
+}
+}

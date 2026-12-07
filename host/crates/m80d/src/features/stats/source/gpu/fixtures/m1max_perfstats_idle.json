@@ -1,0 +1,13 @@
+{
+ "Alloc system memory": 7759151104,
+ "Allocated PB Size": 119275520,
+ "Device Utilization %": 94,
+ "In use system memory": 1379598336,
+ "In use system memory (driver)": 0,
+ "Renderer Utilization %": 91,
+ "SplitSceneCount": 0,
+ "TiledSceneBytes": 2588672,
+ "Tiler Utilization %": 92,
+ "lastRecoveryTime": 0,
+ "recoveryCount": 0
+}

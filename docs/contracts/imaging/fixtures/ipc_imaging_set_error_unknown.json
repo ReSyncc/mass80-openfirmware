@@ -1,0 +1,16 @@
+{
+  "params": {
+    "wallpapers": [
+      "contour",
+      "0000000000000000"
+    ]
+  },
+  "error": {
+    "code": -32602,
+    "message": "unknown wallpaper \"0000000000000000\"",
+    "data": {
+      "key": "wallpapers[1]",
+      "reason": "unknown"
+    }
+  }
+}

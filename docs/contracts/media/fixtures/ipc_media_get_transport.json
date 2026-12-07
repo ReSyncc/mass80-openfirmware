@@ -1,0 +1,32 @@
+{
+  "params": null,
+  "result": {
+    "enabled": true,
+    "capability": {
+      "level": "transport",
+      "reason": "helper_denied",
+      "message": "macOS refused the now-playing reader; only the app and the buttons work",
+      "source": "macos"
+    },
+    "form": "transport",
+    "why": "presence_only",
+    "now": {
+      "app_id": "com.spotify.client",
+      "app": "Spotify",
+      "source": "SPOTIFY",
+      "title": null,
+      "artist": null,
+      "album": null,
+      "playing": null,
+      "duration_ms": null,
+      "position_ms": null,
+      "at_ms": null,
+      "rate": null,
+      "artwork": null
+    },
+    "device": {
+      "form": "transport",
+      "track": 9
+    }
+  }
+}

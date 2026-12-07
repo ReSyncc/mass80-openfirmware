@@ -1,0 +1,9 @@
+{
+ "chan": 0,
+ "kind": 0,
+ "method": 8,
+ "payload": {
+  "key": "theme",
+  "value": "paper"
+ }
+}

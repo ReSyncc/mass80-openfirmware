@@ -1,0 +1,23 @@
+[package]
+name = "m80-image"
+description = "The computer-side image pipeline: decode, crop, scale, darken, dither, M80I device files, PNG (docs/contracts/imaging/)."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+png.workspace = true
+zune-jpeg.workspace = true
+resvg.workspace = true
+sha2.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true
+tempfile.workspace = true
+proptest.workspace = true

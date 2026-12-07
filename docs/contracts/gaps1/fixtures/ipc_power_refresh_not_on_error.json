@@ -1,0 +1,12 @@
+{
+ "params": null,
+ "error": {
+  "code": -32001,
+  "message": "device error: display not on (busy (3))",
+  "data": {
+   "device_code": 3,
+   "device_error": "busy",
+   "device_msg": "display not on"
+  }
+ }
+}

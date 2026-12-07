@@ -1,0 +1,9 @@
+{
+ "shown": [
+  "mem",
+  "cpu",
+  "net",
+  "gpu_temp"
+ ],
+ "interval_ms": 2000
+}

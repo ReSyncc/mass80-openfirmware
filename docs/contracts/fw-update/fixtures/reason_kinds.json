@@ -1,0 +1,787 @@
+{
+ "placeholders": "Python str.format names, {name}; every placeholder of a kind is filled",
+ "errors": [
+  {
+   "kind": "busy",
+   "code": -32010,
+   "message": "An update is already running."
+  },
+  {
+   "kind": "locked",
+   "code": -32010,
+   "message": "The computer is locked."
+  },
+  {
+   "kind": "unavailable",
+   "code": -32010,
+   "message": "This copy of the service cannot update firmware."
+  },
+  {
+   "kind": "not_cancellable",
+   "code": -32010,
+   "message": "It can no longer be cancelled."
+  },
+  {
+   "kind": "bad_state",
+   "code": -32010,
+   "message": "The update is not waiting for an answer."
+  },
+  {
+   "kind": "no_job",
+   "code": -32010,
+   "message": "There is no such update."
+  },
+  {
+   "kind": "refused",
+   "code": -32010,
+   "message": "<the text of the first refusal>"
+  }
+ ],
+ "kinds": [
+  {
+   "kind": "no_bundled_image",
+   "where": [
+    "start"
+   ],
+   "outcome": null,
+   "code": null,
+   "written": null,
+   "text": "This copy of the app carries no firmware.",
+   "next": "Install from a file, or use an app that carries firmware.",
+   "placeholders": []
+  },
+  {
+   "kind": "no_recovery",
+   "where": [
+    "start"
+   ],
+   "outcome": null,
+   "code": null,
+   "written": null,
+   "text": "There is no interrupted update to finish.",
+   "next": "Nothing to do.",
+   "placeholders": []
+  },
+  {
+   "kind": "no_previous",
+   "where": [
+    "start"
+   ],
+   "outcome": null,
+   "code": null,
+   "written": null,
+   "text": "No previous firmware is kept for this keyboard.",
+   "next": "Nothing to put back.",
+   "placeholders": []
+  },
+  {
+   "kind": "image_unreadable",
+   "where": [
+    "start"
+   ],
+   "outcome": null,
+   "code": null,
+   "written": null,
+   "text": "The firmware file cannot be read.",
+   "next": "Check the file and choose it again.",
+   "placeholders": []
+  },
+  {
+   "kind": "image_too_large",
+   "where": [
+    "start",
+    "result"
+   ],
+   "outcome": "refused",
+   "code": 2,
+   "written": "no",
+   "text": "This firmware is larger than the keyboard’s space for it ({max_mb} MB).",
+   "next": "Use an m80fw image built for this keyboard.",
+   "placeholders": [
+    "max_mb"
+   ]
+  },
+  {
+   "kind": "image_invalid",
+   "where": [
+    "start"
+   ],
+   "outcome": null,
+   "code": null,
+   "written": null,
+   "text": "This is not a valid firmware image.",
+   "next": "Use an m80fw image built with firmware/build.sh hw.",
+   "placeholders": []
+  },
+  {
+   "kind": "image_chip",
+   "where": [
+    "start"
+   ],
+   "outcome": null,
+   "code": null,
+   "written": null,
+   "text": "This firmware is for another chip.",
+   "next": "Use an m80fw image built for this keyboard.",
+   "placeholders": []
+  },
+  {
+   "kind": "image_flash_header",
+   "where": [
+    "start"
+   ],
+   "outcome": null,
+   "code": null,
+   "written": null,
+   "text": "This firmware is set up for another flash chip.",
+   "next": "Use an m80fw image built with firmware/build.sh hw.",
+   "placeholders": []
+  },
+  {
+   "kind": "image_project",
+   "where": [
+    "start"
+   ],
+   "outcome": null,
+   "code": null,
+   "written": null,
+   "text": "This firmware is not m80fw.",
+   "next": "Only m80fw can be installed from the app. The original firmware comes back with the guide (docs/FIRST-FLASH.md).",
+   "placeholders": []
+  },
+  {
+   "kind": "image_version",
+   "where": [
+    "start"
+   ],
+   "outcome": null,
+   "code": null,
+   "written": null,
+   "text": "This firmware’s version cannot be read.",
+   "next": "Use an m80fw release build.",
+   "placeholders": []
+  },
+  {
+   "kind": "image_test_build",
+   "where": [
+    "start"
+   ],
+   "outcome": null,
+   "code": null,
+   "written": null,
+   "text": "This is a test build that crashes on purpose.",
+   "next": "Never install it on the keyboard. Build with firmware/build.sh hw.",
+   "placeholders": []
+  },
+  {
+   "kind": "image_profile",
+   "where": [
+    "start"
+   ],
+   "outcome": null,
+   "code": null,
+   "written": null,
+   "text": "This firmware is not built for the keyboard (hw profile).",
+   "next": "Build with firmware/build.sh hw.",
+   "placeholders": []
+  },
+  {
+   "kind": "manifest_missing",
+   "where": [
+    "start"
+   ],
+   "outcome": null,
+   "code": null,
+   "written": null,
+   "text": "The firmware’s manifest ({name}.json) is missing.",
+   "next": "Make it with tools/hw/preflight.sh --manifest and keep it next to the image.",
+   "placeholders": [
+    "name"
+   ]
+  },
+  {
+   "kind": "manifest_mismatch",
+   "where": [
+    "start"
+   ],
+   "outcome": null,
+   "code": null,
+   "written": null,
+   "text": "The manifest does not belong to this image ({fields}).",
+   "next": "Make the manifest again with tools/hw/preflight.sh --manifest.",
+   "placeholders": [
+    "fields"
+   ]
+  },
+  {
+   "kind": "image_proto",
+   "where": [
+    "start"
+   ],
+   "outcome": null,
+   "code": null,
+   "written": null,
+   "text": "This firmware speaks app protocol {image_proto}; this app speaks {proto}.",
+   "next": "Use firmware that matches this app.",
+   "placeholders": [
+    "image_proto",
+    "proto"
+   ]
+  },
+  {
+   "kind": "image_revision",
+   "where": [
+    "start",
+    "result"
+   ],
+   "outcome": "refused",
+   "code": 2,
+   "written": "no",
+   "text": "This firmware does not support the keyboard’s chip (revision {revision}).",
+   "next": "Use an m80fw image built for this keyboard.",
+   "placeholders": [
+    "revision"
+   ]
+  },
+  {
+   "kind": "same_build",
+   "where": [
+    "start"
+   ],
+   "outcome": null,
+   "code": null,
+   "written": null,
+   "text": "The keyboard already runs this build.",
+   "next": "Nothing to do.",
+   "placeholders": []
+  },
+  {
+   "kind": "older",
+   "where": [
+    "start"
+   ],
+   "outcome": null,
+   "code": null,
+   "written": null,
+   "text": "This firmware ({version}) is older than the installed one ({installed}).",
+   "next": "Confirm the older version to install it.",
+   "placeholders": [
+    "installed",
+    "version"
+   ]
+  },
+  {
+   "kind": "bundled_older",
+   "where": [
+    "start"
+   ],
+   "outcome": null,
+   "code": null,
+   "written": null,
+   "text": "This app’s firmware ({version}) is older than the installed one ({installed}).",
+   "next": "Nothing to do. The keyboard runs newer firmware.",
+   "placeholders": [
+    "installed",
+    "version"
+   ]
+  },
+  {
+   "kind": "confirm_mismatch",
+   "where": [
+    "start"
+   ],
+   "outcome": null,
+   "code": null,
+   "written": null,
+   "text": "The firmware or the keyboard changed since you confirmed.",
+   "next": "Review the update again.",
+   "placeholders": []
+  },
+  {
+   "kind": "stock_firmware",
+   "where": [
+    "start"
+   ],
+   "outcome": null,
+   "code": null,
+   "written": null,
+   "text": "This keyboard runs its original firmware.",
+   "next": "Installing m80fw the first time is done with the step-by-step guide (docs/FIRST-FLASH.md).",
+   "placeholders": []
+  },
+  {
+   "kind": "two_keyboards",
+   "where": [
+    "start"
+   ],
+   "outcome": null,
+   "code": null,
+   "written": null,
+   "text": "Two keyboards are connected.",
+   "next": "Unplug the other keyboard, then update.",
+   "placeholders": []
+  },
+  {
+   "kind": "two_consoles",
+   "where": [
+    "start",
+    "result"
+   ],
+   "outcome": "refused",
+   "code": 2,
+   "written": "no",
+   "text": "Another Espressif device is connected.",
+   "next": "Unplug it, then update.",
+   "placeholders": []
+  },
+  {
+   "kind": "no_keyboard",
+   "where": [
+    "start"
+   ],
+   "outcome": null,
+   "code": null,
+   "written": null,
+   "text": "No keyboard is connected.",
+   "next": "Connect the keyboard.",
+   "placeholders": []
+  },
+  {
+   "kind": "unknown_keyboard",
+   "where": [
+    "start"
+   ],
+   "outcome": null,
+   "code": null,
+   "written": null,
+   "text": "The app cannot tell which keyboard this is.",
+   "next": "Connect it while m80fw runs on it, or use the tools in tools/hw.",
+   "placeholders": []
+  },
+  {
+   "kind": "console_other",
+   "where": [
+    "result"
+   ],
+   "outcome": "refused",
+   "code": 2,
+   "written": "no",
+   "text": "The flashing port belongs to another device.",
+   "next": "Unplug other Espressif devices, then try again.",
+   "placeholders": []
+  },
+  {
+   "kind": "device_chip",
+   "where": [
+    "result"
+   ],
+   "outcome": "refused",
+   "code": 2,
+   "written": "no",
+   "text": "This is not the keyboard’s chip.",
+   "next": "Nothing was written. Unplug other Espressif devices, then try again.",
+   "placeholders": []
+  },
+  {
+   "kind": "device_mac",
+   "where": [
+    "result"
+   ],
+   "outcome": "refused",
+   "code": 2,
+   "written": "no",
+   "text": "This is not the keyboard you confirmed.",
+   "next": "Nothing was written. Connect only that keyboard and review the update again.",
+   "placeholders": []
+  },
+  {
+   "kind": "device_revision",
+   "where": [
+    "result"
+   ],
+   "outcome": "refused",
+   "code": 2,
+   "written": "no",
+   "text": "The keyboard’s chip revision cannot be used ({revision}).",
+   "next": "Nothing was written. Use the tools in tools/hw.",
+   "placeholders": [
+    "revision"
+   ]
+  },
+  {
+   "kind": "device_flash_size",
+   "where": [
+    "result"
+   ],
+   "outcome": "refused",
+   "code": 2,
+   "written": "no",
+   "text": "The keyboard’s flash is not 8 MB.",
+   "next": "Nothing was written. Use the tools in tools/hw.",
+   "placeholders": []
+  },
+  {
+   "kind": "device_security",
+   "where": [
+    "result"
+   ],
+   "outcome": "refused",
+   "code": 2,
+   "written": "no",
+   "text": "Secure boot or flash encryption is on.",
+   "next": "Nothing was written. The app cannot update this keyboard.",
+   "placeholders": []
+  },
+  {
+   "kind": "boot_region",
+   "where": [
+    "result"
+   ],
+   "outcome": "refused",
+   "code": 2,
+   "written": "no",
+   "text": "The keyboard’s bootloader or partition table is not the one the app knows.",
+   "next": "Nothing was written. Use the tools in tools/hw with your backup.",
+   "placeholders": []
+  },
+  {
+   "kind": "partition_table",
+   "where": [
+    "result"
+   ],
+   "outcome": "refused",
+   "code": 2,
+   "written": "no",
+   "text": "The keyboard’s firmware space is not where the app expects it.",
+   "next": "Nothing was written. Use the tools in tools/hw with your backup.",
+   "placeholders": []
+  },
+  {
+   "kind": "installed_stock",
+   "where": [
+    "result"
+   ],
+   "outcome": "refused",
+   "code": 2,
+   "written": "no",
+   "text": "The keyboard has its original firmware installed.",
+   "next": "Nothing was written. Installing m80fw the first time is done with the guide (docs/FIRST-FLASH.md).",
+   "placeholders": []
+  },
+  {
+   "kind": "installed_unknown",
+   "where": [
+    "result"
+   ],
+   "outcome": "refused",
+   "code": 2,
+   "written": "no",
+   "text": "The keyboard’s installed firmware cannot be read.",
+   "next": "Nothing was written. If an update was interrupted, use “Write it again”. Otherwise use the tools in tools/hw.",
+   "placeholders": []
+  },
+  {
+   "kind": "catch_lost_race",
+   "where": [
+    "retry"
+   ],
+   "outcome": null,
+   "code": null,
+   "written": null,
+   "text": "The keyboard started too quickly.",
+   "next": "Nothing was changed. Try again. A cable straight into the computer, without a hub or dock, helps.",
+   "placeholders": []
+  },
+  {
+   "kind": "catch_never_appeared",
+   "where": [
+    "retry"
+   ],
+   "outcome": null,
+   "code": null,
+   "written": null,
+   "text": "The keyboard did not appear.",
+   "next": "Check that the cable is plugged into the keyboard and straight into the computer.",
+   "placeholders": []
+  },
+  {
+   "kind": "catch_sync_failed",
+   "where": [
+    "retry"
+   ],
+   "outcome": null,
+   "code": null,
+   "written": null,
+   "text": "The keyboard did not answer.",
+   "next": "Nothing was written. Try again, and unplug and plug in when this asks.",
+   "placeholders": []
+  },
+  {
+   "kind": "catch_still_plugged",
+   "where": [
+    "retry"
+   ],
+   "outcome": null,
+   "code": null,
+   "written": null,
+   "text": "The keyboard is still plugged in.",
+   "next": "Unplug the cable when this asks, then plug it back in.",
+   "placeholders": []
+  },
+  {
+   "kind": "cancelled",
+   "where": [
+    "result"
+   ],
+   "outcome": "not_flashed",
+   "code": 4,
+   "written": "no",
+   "text": "You cancelled the update.",
+   "next": "Nothing was written.",
+   "placeholders": []
+  },
+  {
+   "kind": "cancelled_in_flash_mode",
+   "where": [
+    "result"
+   ],
+   "outcome": "not_flashed",
+   "code": 4,
+   "written": "no",
+   "text": "You cancelled the update.",
+   "next": "Nothing was written. To leave flash mode, unplug the keyboard and plug it in again.",
+   "placeholders": []
+  },
+  {
+   "kind": "timed_out",
+   "where": [
+    "result"
+   ],
+   "outcome": "not_flashed",
+   "code": 4,
+   "written": "no",
+   "text": "The update waited 10 minutes for you to try again.",
+   "next": "Nothing was written. Unplug the keyboard and plug it in; then try again.",
+   "placeholders": []
+  },
+  {
+   "kind": "port_busy",
+   "where": [
+    "result"
+   ],
+   "outcome": "not_flashed",
+   "code": 4,
+   "written": "no",
+   "text": "Another program is using the keyboard’s flashing port.",
+   "next": "Nothing was written. Close flashing tools (esptool, tools/hw), then try again.",
+   "placeholders": []
+  },
+  {
+   "kind": "sync_failed",
+   "where": [
+    "result"
+   ],
+   "outcome": "not_flashed",
+   "code": 4,
+   "written": "no",
+   "text": "The keyboard did not answer in download mode.",
+   "next": "Nothing was written. Unplug the keyboard and plug it in, then try again.",
+   "placeholders": []
+  },
+  {
+   "kind": "watchdog",
+   "where": [
+    "result"
+   ],
+   "outcome": "not_flashed",
+   "code": 4,
+   "written": "no",
+   "text": "The keyboard restarted before the update could start.",
+   "next": "Nothing was written. Try again. If it happens again, copy the details and report it.",
+   "placeholders": []
+  },
+  {
+   "kind": "lost",
+   "where": [
+    "result"
+   ],
+   "outcome": "not_flashed",
+   "code": 4,
+   "written": "no",
+   "text": "The connection to the keyboard was lost before anything was written.",
+   "next": "Nothing was written. Unplug the keyboard and plug it in, then try again.",
+   "placeholders": []
+  },
+  {
+   "kind": "ended_before_write",
+   "where": [
+    "result"
+   ],
+   "outcome": "not_flashed",
+   "code": 4,
+   "written": "no",
+   "text": "The update stopped before anything was written (the service ended).",
+   "next": "Nothing was written. Unplug the keyboard and plug it in.",
+   "placeholders": []
+  },
+  {
+   "kind": "write_lost",
+   "where": [
+    "result"
+   ],
+   "outcome": "write_interrupted",
+   "code": 3,
+   "written": "partly",
+   "text": "The connection was lost while writing.",
+   "next": "Write it again. The keyboard cannot start until then, and writing it again always works.",
+   "placeholders": []
+  },
+  {
+   "kind": "verify_failed",
+   "where": [
+    "result"
+   ],
+   "outcome": "write_interrupted",
+   "code": 3,
+   "written": "partly",
+   "text": "What was written does not match the firmware.",
+   "next": "Write it again, with another cable or port if you can.",
+   "placeholders": []
+  },
+  {
+   "kind": "ended_while_writing",
+   "where": [
+    "result"
+   ],
+   "outcome": "write_interrupted",
+   "code": 3,
+   "written": "partly",
+   "text": "The service stopped while writing.",
+   "next": "Write it again. The keyboard cannot start until then.",
+   "placeholders": []
+  },
+  {
+   "kind": "not_started",
+   "where": [
+    "result"
+   ],
+   "outcome": "stopped",
+   "code": 1,
+   "written": "yes",
+   "text": "The keyboard did not start the new firmware.",
+   "next": "Unplug it and plug it in. If it still does not start, write the firmware again or put back the previous one.",
+   "placeholders": []
+  },
+  {
+   "kind": "other_build",
+   "where": [
+    "result"
+   ],
+   "outcome": "stopped",
+   "code": 1,
+   "written": "yes",
+   "text": "The keyboard runs build {build}, not {expected}.",
+   "next": "Copy the details and report it.",
+   "placeholders": [
+    "build",
+    "expected"
+   ]
+  },
+  {
+   "kind": "unconfirmed",
+   "where": [
+    "result"
+   ],
+   "outcome": "stopped",
+   "code": 1,
+   "written": "yes",
+   "text": "The new firmware restarted by itself.",
+   "next": "You can put back m80fw {previous}.",
+   "placeholders": [
+    "previous"
+   ]
+  },
+  {
+   "kind": "unconfirmed_no_previous",
+   "where": [
+    "result"
+   ],
+   "outcome": "stopped",
+   "code": 1,
+   "written": "yes",
+   "text": "The new firmware restarted by itself.",
+   "next": "Unplug it and plug it in. If it keeps restarting, write the firmware again.",
+   "placeholders": []
+  },
+  {
+   "kind": "not_confirmed_after_restart",
+   "where": [
+    "result"
+   ],
+   "outcome": "stopped",
+   "code": 1,
+   "written": "yes",
+   "text": "The firmware was written, but the update did not see it start.",
+   "next": "Connect the keyboard and the app checks it then.",
+   "placeholders": []
+  },
+  {
+   "kind": "updated",
+   "where": [
+    "result"
+   ],
+   "outcome": "updated",
+   "code": 0,
+   "written": "yes",
+   "text": "Updated to m80fw {version}.",
+   "next": "",
+   "placeholders": [
+    "version"
+   ]
+  },
+  {
+   "kind": "rehearsed",
+   "where": [
+    "result"
+   ],
+   "outcome": "rehearsed",
+   "code": 0,
+   "written": "no",
+   "text": "The update route works; nothing was written.",
+   "next": "",
+   "placeholders": []
+  }
+ ],
+ "outcomes": [
+  {
+   "outcome": "updated",
+   "code": 0,
+   "written": "yes"
+  },
+  {
+   "outcome": "rehearsed",
+   "code": 0,
+   "written": "no"
+  },
+  {
+   "outcome": "stopped",
+   "code": 1,
+   "written": "yes"
+  },
+  {
+   "outcome": "refused",
+   "code": 2,
+   "written": "no"
+  },
+  {
+   "outcome": "write_interrupted",
+   "code": 3,
+   "written": "partly"
+  },
+  {
+   "outcome": "not_flashed",
+   "code": 4,
+   "written": "no"
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+{
+ "argv": [
+  "--version"
+ ],
+ "exit_code": 0,
+ "stdout": "m80d 0.2.0\n",
+ "version": "0.2.0"
+}

@@ -1,0 +1,40 @@
+[package]
+name = "m80-ui"
+version = "0.1.0"
+description = "MASS80 desktop manager: a thin Tauri bridge to the m80d service"
+edition = "2021"
+rust-version = "1.95"
+publish = false
+license = "MIT"
+
+# Self-contained: not a member of the host/ workspace (which lives in a parent directory).
+[workspace]
+
+[lib]
+name = "m80_ui_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+m80-ipc = { path = "../../crates/m80-ipc" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["rt", "sync", "time", "macros"] }
+
+[dev-dependencies]
+tempfile = "3"
+# `test-util`: the Supervisor's scenario tests run on tokio's paused clock (tests/lifecycle_*.rs).
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "time", "net", "io-util", "sync", "test-util"] }
+# End-to-end test (tests/e2e_files.rs): the bridge against a real in-process m80d + m80-sim.
+m80-link = { path = "../../crates/m80-link" }
+m80-sim = { path = "../../crates/m80-sim" }
+m80-plugin = { path = "../../crates/m80-plugin" }
+m80d = { path = "../../crates/m80d" }
+tokio-util = "0.7"
+# Packaging test (tests/packaging.rs): the release config merged as `tauri build --config` does is a valid Tauri
+# config (the same tauri-utils as tauri's, no features of its own).
+tauri-utils = { version = "2", default-features = false }

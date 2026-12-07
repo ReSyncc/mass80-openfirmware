@@ -1,0 +1,9 @@
+{
+ "chan": 0,
+ "kind": 1,
+ "method": 8,
+ "payload": {
+  "ok": false,
+  "reason": "unknown theme"
+ }
+}

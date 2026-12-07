@@ -1,0 +1,9 @@
+{
+ "chan": 6,
+ "kind": 2,
+ "method": 1,
+ "payload": {
+  "state": "suspending",
+  "idle_s": 0
+ }
+}

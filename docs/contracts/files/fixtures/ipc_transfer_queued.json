@@ -1,0 +1,9 @@
+{
+ "xfer_id": 8,
+ "dir": "pull",
+ "local": "/Users/me/Downloads/dog.jpg",
+ "remote": "/wallpapers/dog.jpg",
+ "bytes": 0,
+ "total": 0,
+ "state": "queued"
+}

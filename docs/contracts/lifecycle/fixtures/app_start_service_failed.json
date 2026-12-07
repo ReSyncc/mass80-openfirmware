@@ -1,0 +1,43 @@
+{
+ "args": null,
+ "result": {
+  "state": "failed_to_start",
+  "since_ms": 1794528615200,
+  "managed": null,
+  "service": null,
+  "app": {
+   "version": "0.2.0",
+   "api_major": 1,
+   "m80d": "/Applications/MASS80 Manager.app/Contents/MacOS/m80d",
+   "m80d_version": "0.2.0",
+   "platform": "macos"
+  },
+  "update": false,
+  "reason": {
+   "kind": "config_invalid",
+   "text": "The service’s configuration file has a mistake on line 3.",
+   "detail": "invalid config /Users/me/Library/Application Support/dev.m80.m80d/config.toml: TOML parse error at line 3, column 9\n  |\n3 | level = \n  |         ^\nstring values must be quoted, expected literal string",
+   "file": "/Users/me/Library/Application Support/dev.m80.m80d/config.toml",
+   "line": 3,
+   "exit": {
+    "code": 4
+   },
+   "source": "exit_record"
+  },
+  "incident": null,
+  "restarts": {
+   "recent": 1,
+   "limit": 3,
+   "window_s": 60,
+   "gave_up": false
+  },
+  "notice": null,
+  "stopping": false,
+  "actions": [
+   "start",
+   "show_config",
+   "open_logs",
+   "copy_details"
+  ]
+ }
+}

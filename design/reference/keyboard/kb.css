@@ -1,0 +1,1217 @@
+/*
+ * MASS80 keyboard reference: component CSS for the 480 x 480 screens built by screens.js.
+ *
+ * This file is the source of the exact px that the keyboard component and screen specs quote. All positions are
+ * in px on the 480 x 480 canvas, origin top left. Every colour, radius, spacing step and type token comes from
+ * host/ui/src/styles/tokens.css (generated, linked by index.html). A literal with no token would be marked
+ * MISSING TOKEN; none remain.
+ *
+ * Switches on the .kb root:
+ *   data-theme, data-radius, data-typeface   handled by tokens.css (colours, radius set, word and clock family)
+ *   data-tile="glyph|tinted"                 handled here
+ *   data-bar="segmented|solid"               handled by screens.js, which emits a different bar structure
+ *
+ * Visual language: flat fills only. box-shadow is used for one thing: an inset 1 px (or 2 px) line drawn inside
+ * the box, i.e. a border that does not move the content (an LVGL border). Never offset, never blurred.
+ * The only blur, filter and opacity are the two allowed exceptions:
+ *   1. .pic-wall / .pic-art: a stand-in for the finished, already darkened (and for artwork, blurred) 480 x 480
+ *      image that the computer delivers. The keyboard itself never blurs or darkens.
+ *   2. The on-image set (--m80-image-*, flat fills at fixed opacity) for panels and controls on .kb.img screens.
+ *
+ * Type: only the keyboard scale (14, 20, 28, 44, 78, 136 px) through --m80-type-*; weight 500 for text and
+ * mono, 600 for the clock. Line box and tracking come from --m80-type-<name>-line / -tracking. Where a box must
+ * be taller than its line (a 24 px header row, a 24 px badge), the element sets an explicit height and centres
+ * the line in it, so the token stays the font's metric.
+ */
+
+/* ---------- Fonts: the vendored variable files (design/assets/fonts/, SIL OFL 1.1); no network ------------
+ * Family names match tokens.css. Every numeral is set with tabular figures (see .kb). */
+
+@font-face {
+  font-family: "Geist";
+  src: url("../../assets/fonts/geist/Geist-Variable.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "Geist Mono";
+  src: url("../../assets/fonts/geistmono/GeistMono-Variable.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "Alexandria";
+  src: url("../../assets/fonts/alexandria/Alexandria-Variable.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: block;
+}
+
+/* ---------- Screen root ---------------------------------------------------------------------------------- */
+
+.kb {
+  position: relative;
+  width: 480px;
+  height: 480px;
+  overflow: hidden;
+  background: var(--m80-bg);
+  color: var(--m80-text);
+  font: var(--m80-type-text-m-weight) var(--m80-type-text-m-size)/var(--m80-type-text-m-line) var(--m80-type-text-m-family);
+  font-variant-numeric: tabular-nums; /* tabular figures everywhere: clock, values, times */
+  font-feature-settings: "tnum" 1;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+.kb *, .kb *::before, .kb *::after { box-sizing: border-box; margin: 0; padding: 0; }
+/* Tabular figures on every element, so changing values do not jitter. The `font` shorthand each component uses
+   resets font-variant-numeric and font-feature-settings to normal, so inheriting them from .kb is not enough;
+   hence !important (here and in the clock exemption below, the only two such rules). */
+.kb, .kb * { font-variant-numeric: tabular-nums !important; font-feature-settings: "tnum" 1 !important; }
+/* Exemption: the clocks (large, compact, ambient) use PROPORTIONAL figures, as the owner approved: tabular digits
+   open visible gaps around the 1s, worst in Alexandria. A clock changes once a minute and the firmware repaints
+   its whole box each minute, so jitter does not matter there. Each clock is centred in a fixed-width box (448 px
+   between the margins for clock-l and clock-s; the 208 px block for the ambient clock), so its ink shifts a few
+   px as the digits change. */
+.kb .clock-l, .kb .clock-s, .kb .amb-c { font-variant-numeric: proportional-nums !important; font-feature-settings: "tnum" 0 !important; }
+.kb i, .kb b, .kb small { font-style: normal; font-weight: inherit; }
+.kb .ic { display: block; flex: none; }
+.kb.fixed { background: var(--m80-fixed-bg); color: var(--m80-fixed-text); }
+
+/* ---------- Hue: the item's own colour (hue index 1-8; 0 = neutral) ---------------------------------------
+ * Plumbing only: maps an item's hue to the four resolved tokens (hue, hue-fill, hue-edge, hue-on). */
+
+.h-red    { --hue: var(--m80-hue-red);    --hue-fill: var(--m80-hue-red-fill);    --hue-edge: var(--m80-hue-red-edge);    --hue-on: var(--m80-hue-red-on); }
+.h-orange { --hue: var(--m80-hue-orange); --hue-fill: var(--m80-hue-orange-fill); --hue-edge: var(--m80-hue-orange-edge); --hue-on: var(--m80-hue-orange-on); }
+.h-yellow { --hue: var(--m80-hue-yellow); --hue-fill: var(--m80-hue-yellow-fill); --hue-edge: var(--m80-hue-yellow-edge); --hue-on: var(--m80-hue-yellow-on); }
+.h-green  { --hue: var(--m80-hue-green);  --hue-fill: var(--m80-hue-green-fill);  --hue-edge: var(--m80-hue-green-edge);  --hue-on: var(--m80-hue-green-on); }
+.h-teal   { --hue: var(--m80-hue-teal);   --hue-fill: var(--m80-hue-teal-fill);   --hue-edge: var(--m80-hue-teal-edge);   --hue-on: var(--m80-hue-teal-on); }
+.h-blue   { --hue: var(--m80-hue-blue);   --hue-fill: var(--m80-hue-blue-fill);   --hue-edge: var(--m80-hue-blue-edge);   --hue-on: var(--m80-hue-blue-on); }
+.h-purple { --hue: var(--m80-hue-purple); --hue-fill: var(--m80-hue-purple-fill); --hue-edge: var(--m80-hue-purple-edge); --hue-on: var(--m80-hue-purple-on); }
+.h-pink   { --hue: var(--m80-hue-pink);   --hue-fill: var(--m80-hue-pink-fill);   --hue-edge: var(--m80-hue-pink-edge);   --hue-on: var(--m80-hue-pink-on); }
+/* Neutral (hue 0): the hue-neutral aliases (text-2, raise, line, bg). */
+.h-neutral { --hue: var(--m80-hue-neutral); --hue-fill: var(--m80-hue-neutral-fill); --hue-edge: var(--m80-hue-neutral-edge); --hue-on: var(--m80-hue-neutral-on); }
+/* On an image (.kb.img), hue marks inside panels use the fixed on-image hues, not the theme's: a theme's hues are
+   tuned for its own surfaces (Paper's are deepened for white) and the image decides the background. Only --hue is
+   remapped; fills, edges and on colours are never drawn on an image. On plain backgrounds the theme hues stay. */
+.kb.img .h-red    { --hue: var(--m80-image-hue-red); }
+.kb.img .h-orange { --hue: var(--m80-image-hue-orange); }
+.kb.img .h-yellow { --hue: var(--m80-image-hue-yellow); }
+.kb.img .h-green  { --hue: var(--m80-image-hue-green); }
+.kb.img .h-teal   { --hue: var(--m80-image-hue-teal); }
+.kb.img .h-blue   { --hue: var(--m80-image-hue-blue); }
+.kb.img .h-purple { --hue: var(--m80-image-hue-purple); }
+.kb.img .h-pink   { --hue: var(--m80-image-hue-pink); }
+
+/* ---------- Small parts: dot, hue square, uppercase label, chip ------------------------------------------- */
+
+.dot { display: block; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--m80-ok); }
+.dot-off { background: var(--m80-off); }
+.dot-warn { background: var(--m80-warn); }
+
+.sq { display: block; flex: none; width: 8px; height: 8px; background: var(--hue); }
+
+/* chip: link state + computer name. 8 px dot, 8 px gap, mono-s uppercase, 1 px tracking */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--m80-space-2);
+  font: var(--m80-type-mono-s-weight) var(--m80-type-mono-s-size)/var(--m80-type-mono-s-line) var(--m80-type-mono-s-family);
+  letter-spacing: var(--m80-type-mono-s-tracking);
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--m80-muted);
+}
+
+/* ---------- Screen header row: x 16-464, y 16-40, label left, chip right; content starts at y 48 ---------- */
+
+.hdr {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  top: 16px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.hdr-label {
+  display: flex;
+  align-items: center;
+  gap: var(--m80-space-2);
+  height: 24px; /* the 20 px mono-s line centred in the 24 px row */
+  font: var(--m80-type-mono-s-weight) var(--m80-type-mono-s-size)/var(--m80-type-mono-s-line) var(--m80-type-mono-s-family);
+  letter-spacing: var(--m80-type-mono-s-tracking);
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--m80-muted);
+}
+/* sub-page back control: 20 px arrow + page name in text-2. Hit area 56 x 56 from the screen corner (not drawn) */
+.hdr-label.back { color: var(--m80-text-2); }
+.hdr .chip { height: 24px; }
+
+/* ---------- Page indicator: 5 marks, 4 px high, current 24 wide, others 8, gap 8 -------------------------
+ * 88 x 4 px, centred: x 196-284, y 460-464 (bottom edge 16 px above the screen edge) */
+
+.pages {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 16px;
+  height: 4px;
+  display: flex;
+  justify-content: center;
+  gap: var(--m80-space-2);
+}
+.pages i { display: block; width: 8px; height: 4px; border-radius: var(--m80-radius-badge); background: var(--m80-track); }
+.pages i.on { width: 24px; background: var(--m80-accent); }
+.kb.img .pages i { background: var(--m80-image-track); }
+.kb.img .pages i.on { background: var(--m80-accent); }
+
+/* ---------- Bars ------------------------------------------------------------------------------------------
+ * Segmented: N equal segments (24 for stat, media and brightness bars), 4 px gaps, fill quantised to whole
+ * segments, square ends. Solid: one track and one fill, ends rounded with the badge radius (capped at half the
+ * height). Fill is the item's hue; .acc bars fill with the accent. */
+
+.bar { display: flex; gap: var(--m80-space-1); }
+.bar.bar-seg i { display: block; flex: 1 1 0; background: var(--m80-track); }
+.bar.bar-seg i.on { background: var(--hue); }
+.bar.bar-seg.acc i.on { background: var(--m80-accent); }
+.bar.bar-solid { background: var(--m80-track); border-radius: var(--m80-radius-badge); overflow: hidden; }
+.bar.bar-solid i { display: block; height: 100%; background: var(--hue); border-radius: var(--m80-radius-badge); }
+.bar.bar-solid.acc i { background: var(--m80-accent); }
+.kb.img .bar.bar-seg i { background: var(--m80-image-track); }
+.kb.img .bar.bar-seg.acc i.on { background: var(--m80-accent); }
+.kb.img .bar.bar-solid { background: var(--m80-image-track); }
+
+/* ---------- Home: backgrounds ------------------------------------------------------------------------------ */
+
+.pic { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+/* Exception 1: stand-ins for the finished image from the computer (wallpaper darkened; artwork blurred and
+   darkened). The values are not part of the system; the computer's processing is (SPEC 6.7). */
+.pic-wall { position: absolute; inset: 0; filter: brightness(0.58); }
+.pic-art { position: absolute; inset: -70px; filter: blur(36px) brightness(0.52) saturate(1.25); }
+
+/* ---------- Home: idle (no widget). Chip y 16-40; clock-l box x 16-464, y 140-276; date y 288-308 --------- */
+
+.home-chip { position: absolute; left: 0; right: 0; top: 16px; height: 24px; display: flex; justify-content: center; }
+.home-chip .chip { color: var(--m80-text-2); }
+.home-chip .chip.none { color: var(--m80-muted); }
+
+.clock-l {
+  position: absolute;
+  left: 16px;
+  right: 16px; /* fixed 448 px box between the margins; the run is centred in it */
+  top: 140px;
+  padding-right: calc(-1 * var(--m80-type-clock-l-tracking)); /* re-centres the run: CSS also tracks after the last digit */
+  text-align: center;
+  font: var(--m80-type-clock-l-weight) var(--m80-type-clock-l-size)/var(--m80-type-clock-l-line) var(--m80-type-clock-l-family);
+  letter-spacing: var(--m80-type-clock-l-tracking);
+  color: var(--m80-text);
+  white-space: nowrap;
+}
+.date-l {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 288px;
+  text-align: center;
+  font: var(--m80-type-mono-s-weight) var(--m80-type-mono-s-size)/var(--m80-type-mono-s-line) var(--m80-type-mono-s-family);
+  letter-spacing: var(--m80-type-mono-s-tracking);
+  text-transform: uppercase;
+  color: var(--m80-text-2);
+}
+
+/* syncing: 160 x 6 bar, accent, 8 px under the chip: x 160-320, y 48-54 */
+.sync-bar { position: absolute; left: 160px; top: 48px; width: 160px; height: 6px; }
+.sync-bar .bar { height: 6px; }
+
+/* ---------- Home: with widgets. Clock-s box x 16-464, y 16-94; date line y 100-120; widgets from y 132 ------ */
+
+.clock-s {
+  position: absolute;
+  left: 16px;
+  right: 16px; /* fixed 448 px box between the margins; the run is centred in it */
+  top: 16px;
+  padding-right: calc(-1 * var(--m80-type-clock-s-tracking));
+  text-align: center;
+  font: var(--m80-type-clock-s-weight) var(--m80-type-clock-s-size)/var(--m80-type-clock-s-line) var(--m80-type-clock-s-family);
+  letter-spacing: var(--m80-type-clock-s-tracking);
+  color: var(--m80-text);
+  white-space: nowrap;
+}
+.date-s {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100px;
+  height: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--m80-space-4);
+  font: var(--m80-type-mono-s-weight) var(--m80-type-mono-s-size)/var(--m80-type-mono-s-line) var(--m80-type-mono-s-family);
+  letter-spacing: var(--m80-type-mono-s-tracking);
+  text-transform: uppercase;
+  color: var(--m80-text-2);
+}
+.date-s .chip { color: var(--m80-text-2); }
+
+.kb.img .clock-l, .kb.img .clock-s { color: var(--m80-image-text); }
+.kb.img .date-l, .kb.img .date-s, .kb.img .date-s .chip, .kb.img .home-chip .chip { color: var(--m80-image-text-2); }
+
+/* Time unknown (not set since the keyboard was last unplugged): "--:--" in the same box, face and size, in muted (on
+   an image image-muted): a placeholder, not a time. The large date line reads "TIME NOT SET" in muted (on an image
+   image-text-2); the compact date line shows the chip alone, centred. */
+.clock-l.unknown, .clock-s.unknown, .date-l.unknown { color: var(--m80-muted); }
+.kb.img .clock-l.unknown, .kb.img .clock-s.unknown { color: var(--m80-image-muted); }
+.kb.img .date-l.unknown { color: var(--m80-image-text-2); }
+
+/* ---------- Hold cue: the toast's body at the top, x 16-464, y 16-72, 448 x 56, opaque surface-2 + 1 px line ------
+ * Shown while a finger is held still on Home in the first seconds after start-up (from 1 s, motion-hold-cue). Padding
+ * 8 at the top, 16 at the sides: text-m line y 24-48 (x 32), 8 gap, bar 416 x 6 at y 56-62 (8 segments, or solid by
+ * bar-style; lit accent, track track), 10 under it. Over an image it stays opaque in theme tokens. Takes no touches. */
+
+.hold {
+  position: absolute;
+  left: 16px;
+  top: 16px;
+  width: 448px;
+  height: 56px;
+  padding: var(--m80-space-2) var(--m80-space-4) 0;
+  border-radius: var(--m80-radius-control);
+  background: var(--m80-surface-2);
+  box-shadow: inset 0 0 0 1px var(--m80-line);
+}
+.hold-t {
+  display: block;
+  font: var(--m80-type-text-m-weight) var(--m80-type-text-m-size)/var(--m80-type-text-m-line) var(--m80-type-text-m-family);
+  white-space: nowrap;
+  color: var(--m80-text);
+}
+.hold .bar { height: 6px; margin-top: var(--m80-space-2); }
+.kb.img .hold .bar.bar-seg i { background: var(--m80-track); }
+.kb.img .hold .bar.bar-seg.acc i.on { background: var(--m80-accent); }
+.kb.img .hold .bar.bar-solid { background: var(--m80-track); }
+
+/* ---------- Widget panel: x 16, 448 wide, frame radius, 16 px padding -------------------------------------
+ * No image: surface + 1 px line. On an image (exception 2): image-panel + 1 px image-line. */
+
+.panel {
+  position: absolute;
+  left: 16px;
+  width: 448px;
+  padding: var(--m80-space-4);
+  border-radius: var(--m80-radius-frame);
+  background: var(--m80-surface);
+  box-shadow: inset 0 0 0 1px var(--m80-line);
+}
+.kb.img .panel { background: var(--m80-image-panel); box-shadow: inset 0 0 0 1px var(--m80-image-line); }
+
+/* Media widget (large): y 132-352. Rows: head 84 (y 148-232), gap 16, progress 20 (y 248-268), gap 12,
+   transport 56 (y 280-336), padding 16. Transport only: no progress row, transport at y 248-304, panel
+   y 132-320 (188 high). */
+.media { top: 132px; height: 220px; }
+.media.nopos { height: 188px; }
+
+.m-head { display: flex; align-items: center; gap: var(--m80-space-4); height: 84px; }
+.cover {
+  position: relative;
+  flex: none;
+  width: 84px;
+  height: 84px;
+  overflow: hidden;
+  border-radius: var(--m80-radius-control);
+  background: var(--m80-surface-2);
+  display: grid;
+  place-items: center;
+  color: var(--m80-hue-pink);
+}
+/* placeholder (no artwork): note glyph in pink on surface-2 with a 1 px line; on an image: image-hue-pink glyph on
+   image-control, no rim */
+.cover.ph { box-shadow: inset 0 0 0 1px var(--m80-line); }
+.kb.img .cover.ph { background: var(--m80-image-control); box-shadow: none; color: var(--m80-image-hue-pink); }
+.m-meta { min-width: 0; flex: 1; }
+.m-title {
+  display: block;
+  font: var(--m80-type-text-m-weight) var(--m80-type-text-m-size)/var(--m80-type-text-m-line) var(--m80-type-text-m-family);
+  color: var(--m80-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.m-artist {
+  display: block;
+  font: var(--m80-type-text-s-weight) var(--m80-type-text-s-size)/var(--m80-type-text-s-line) var(--m80-type-text-s-family);
+  color: var(--m80-text-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.m-src {
+  display: block;
+  margin-top: var(--m80-space-2);
+  font: var(--m80-type-mono-s-weight) var(--m80-type-mono-s-size)/var(--m80-type-mono-s-line) var(--m80-type-mono-s-family);
+  letter-spacing: var(--m80-type-mono-s-tracking);
+  text-transform: uppercase;
+  color: var(--m80-muted);
+}
+.kb.img .m-title { color: var(--m80-image-text); }
+.kb.img .m-artist { color: var(--m80-image-text-2); }
+.kb.img .m-src { color: var(--m80-image-muted); }
+
+.m-prog {
+  display: flex;
+  align-items: center;
+  gap: var(--m80-space-3);
+  height: 20px;
+  margin-top: var(--m80-space-4);
+  font: var(--m80-type-mono-s-weight) var(--m80-type-mono-s-size)/var(--m80-type-mono-s-line) var(--m80-type-mono-s-family);
+  letter-spacing: var(--m80-type-mono-s-tracking);
+  color: var(--m80-text-2);
+}
+.m-prog .bar { flex: 1; height: 8px; }
+.kb.img .m-prog { color: var(--m80-image-text-2); }
+
+/* transport: previous 84 x 56, play/pause 120 x 56 (accent), next 84 x 56, gaps 12, centred: x 68-152, 164-284,
+   296-380. 28 px glyphs, drawn filled. */
+.m-ctl { display: flex; justify-content: center; gap: var(--m80-space-3); margin-top: var(--m80-space-3); }
+.media.nopos .m-ctl { margin-top: var(--m80-space-4); }
+.m-ctl i {
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 56px;
+  border-radius: var(--m80-radius-tile);
+  background: var(--m80-surface-2);
+  box-shadow: inset 0 0 0 1px var(--m80-line);
+  color: var(--m80-text);
+}
+.m-ctl i.pp { width: 120px; background: var(--m80-accent); box-shadow: none; color: var(--m80-on-accent); }
+.kb.img .m-ctl i { background: var(--m80-image-control); box-shadow: none; color: var(--m80-image-text); }
+.kb.img .m-ctl i.pp { background: var(--m80-accent); color: var(--m80-on-accent); }
+.m-ctl .ic .f { fill: currentColor; }
+/* disabled (a command not in the media STATE's `can`, e.g. a stream that cannot skip): any of the three buttons.
+   Previous and next keep their fill and rim; play or pause loses the accent and takes the same look: surface-2 with
+   a 1 px line (on an image image-control, no rim), size and place unchanged. Glyph in off, on an image in
+   image-track (image-muted is too close to image-text to read as disabled); no pressed look, a tap does nothing.
+   screens.js draws the glyph as one flat shape. */
+.m-ctl i.dis { color: var(--m80-off); }
+.m-ctl i.pp.dis { background: var(--m80-surface-2); box-shadow: inset 0 0 0 1px var(--m80-line); color: var(--m80-off); }
+.kb.img .m-ctl i.dis { color: var(--m80-image-track); }
+.kb.img .m-ctl i.pp.dis { background: var(--m80-image-control); box-shadow: none; color: var(--m80-image-track); }
+
+/* Stats strip (strip widget): y 364-448 (12 under the large widget), padding 12 16, three equal columns:
+   label row 20 (8 px hue square, 8 gap, mono-s), 4 gap, value num-m in a 36 line box. */
+.strip { top: 364px; height: 84px; padding: var(--m80-space-3) var(--m80-space-4); display: grid; grid-template-columns: repeat(3, 1fr); }
+.strip .k {
+  display: flex;
+  align-items: center;
+  gap: var(--m80-space-2);
+  height: 20px;
+  font: var(--m80-type-mono-s-weight) var(--m80-type-mono-s-size)/var(--m80-type-mono-s-line) var(--m80-type-mono-s-family);
+  letter-spacing: var(--m80-type-mono-s-tracking);
+  text-transform: uppercase;
+  color: var(--m80-muted);
+}
+.strip .v {
+  display: block;
+  margin-top: var(--m80-space-1);
+  font: var(--m80-type-num-m-weight) var(--m80-type-num-m-size)/var(--m80-type-num-m-line) var(--m80-type-num-m-family);
+  letter-spacing: var(--m80-type-num-m-tracking);
+  color: var(--m80-text);
+}
+.kb.img .strip .k { color: var(--m80-image-muted); }
+.kb.img .strip .v { color: var(--m80-image-text); }
+
+/* ---------- Stats ------------------------------------------------------------------------------------------
+ * Rows from y 48, 448 wide. Glyph style: four rows of 102 separated by 1 px line at each row's top (y 48, 150,
+ * 252, 354); inside a row: label row y+12..32, value box y+36..80, bar 8 px at y+80..88 (network: no bar,
+ * value box y+44..88, so the nav strip at y 400 covers whole glyphs, never a sliver).
+ * Tinted style: four cards of 96 with 8 gaps (y 48, 152, 256, 360), hue-fill, card radius, padding 12 16;
+ * label in the hue, value box y+32..76, track in hue-edge, bar at y+76..84, x 16 in from the card edges. */
+
+.stats { position: absolute; left: 16px; right: 16px; top: 48px; }
+.stat { position: relative; height: 102px; padding-top: var(--m80-space-3); box-shadow: inset 0 1px 0 var(--m80-line); }
+.stat-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 20px;
+  font: var(--m80-type-mono-s-weight) var(--m80-type-mono-s-size)/var(--m80-type-mono-s-line) var(--m80-type-mono-s-family);
+  letter-spacing: var(--m80-type-mono-s-tracking);
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--m80-muted);
+}
+.stat-l, .stat-note { display: flex; align-items: center; gap: var(--m80-space-2); }
+.stat-v {
+  display: flex;
+  align-items: baseline;
+  height: 44px;
+  margin-top: var(--m80-space-1);
+  font: var(--m80-type-num-l-weight) var(--m80-type-num-l-size)/var(--m80-type-num-l-line) var(--m80-type-num-l-family);
+  letter-spacing: var(--m80-type-num-l-tracking);
+  color: var(--m80-text);
+  white-space: nowrap;
+}
+.stat-v small {
+  margin-left: var(--m80-space-1);
+  font: var(--m80-type-mono-m-weight) var(--m80-type-mono-m-size)/var(--m80-type-mono-m-line) var(--m80-type-mono-m-family);
+  letter-spacing: var(--m80-type-mono-m-tracking);
+  color: var(--m80-muted);
+}
+/* network (no bar): value box 12 below the label row (y+44..88); two values side by side, 28 px arrow glyph in
+   the value's hue (up orange, down teal), 32 apart */
+.stat-v.net, [data-tile="tinted"] .stat-v.net { margin-top: var(--m80-space-3); }
+.stat-v .nv { display: flex; align-items: baseline; gap: var(--m80-space-2); }
+.stat-v .nv + .nv { margin-left: var(--m80-space-8); }
+.stat-v .nv .ic { color: var(--hue); align-self: center; }
+.stat .bar { position: absolute; left: 0; right: 0; bottom: 14px; height: 8px; }
+/* absent (value is a long dash) and stale (last value kept): value, unit and arrows in muted */
+.stat-v.dim, .stat-v.dim small, .stat-v.dim .nv .ic { color: var(--m80-muted); }
+
+[data-tile="tinted"] .stat {
+  height: 96px;
+  margin-bottom: var(--m80-space-2);
+  padding: var(--m80-space-3) var(--m80-space-4) 0;
+  border-radius: var(--m80-radius-card);
+  background: var(--hue-fill);
+  box-shadow: none;
+}
+[data-tile="tinted"] .stat .sq { display: none; }
+[data-tile="tinted"] .stat-l { color: var(--hue); }
+[data-tile="tinted"] .stat-v { margin-top: 0; } /* value box y+32..76: digits keep the same 7 px above the bar */
+[data-tile="tinted"] .stat .bar { left: 16px; right: 16px; bottom: 12px; }
+[data-tile="tinted"] .stat .bar.bar-seg i:not(.on) { background: var(--hue-edge); }
+[data-tile="tinted"] .stat .bar.bar-solid { background: var(--hue-edge); }
+
+/* ---------- Quick Actions grid: owns 448 x 448 from (16, 16); no header ------------------------------------
+ * cell = floor((448 - (n - 1) x gap) / n); gap 12 up to 4 per side, 8 above; grid centred in the 448 area. */
+
+.grid { position: absolute; left: 16px; top: 16px; display: grid; }
+.grid.n3 { left: 17px; top: 17px; gap: var(--m80-size-tile-gap); grid-template-columns: repeat(3, 141px); grid-auto-rows: 141px; }
+.grid.n4 { gap: var(--m80-size-tile-gap); grid-template-columns: repeat(4, 103px); grid-auto-rows: 103px; }
+.grid.n6 { gap: var(--m80-space-2); grid-template-columns: repeat(6, 68px); grid-auto-rows: 68px; }
+
+/* Tile (a Quick Actions button). Glyph 0.34 x cell (48 / 36 / 24), label mono-s uppercase 8 below the glyph;
+   no label under 80 px cells. States: rest, on, off, back, unavail. */
+.tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--m80-space-2);
+  border-radius: var(--m80-radius-tile);
+  background: var(--m80-surface);
+  box-shadow: inset 0 0 0 1px var(--m80-line);
+  color: var(--hue);
+}
+.tile .g { position: relative; display: block; }
+.tile .lbl {
+  display: block;
+  font: var(--m80-type-mono-s-weight) var(--m80-type-mono-s-size)/var(--m80-type-mono-s-line) var(--m80-type-mono-s-family);
+  letter-spacing: var(--m80-type-mono-s-tracking);
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--m80-text-2);
+}
+.grid.n6 .tile .lbl { display: none; }
+[data-tile="tinted"] .tile.rest { background: var(--hue-fill); box-shadow: inset 0 0 0 1px var(--hue-edge); }
+/* toggle on: solid hue block, glyph and label in the hue's on colour */
+.tile.on { background: var(--hue); box-shadow: none; color: var(--hue-on); }
+.tile.on .lbl { color: var(--hue-on); }
+/* toggle off: neutral surface, glyph in off, label in muted (both tile styles) */
+.tile.off { color: var(--m80-off); }
+.tile.off .lbl { color: var(--m80-muted); }
+/* folder page Back: neutral glyph on surface-2 with a 1 px line (both tile styles) */
+.tile.back { background: var(--m80-surface-2); box-shadow: inset 0 0 0 1px var(--m80-line); color: var(--m80-text-2); }
+/* unavailable (no computer, this computer's layout shown): push and toggle tiles in both tile styles. Surface with
+   a 1 px line, glyph in off, label in muted; no hue, no badge, no progress, neither on nor off, no pressed look.
+   Folder and Back tiles never take it. */
+.tile.unavail { background: var(--m80-surface); box-shadow: inset 0 0 0 1px var(--m80-line); color: var(--m80-off); }
+.tile.unavail .lbl { color: var(--m80-muted); }
+
+/* badge: 24 high, min 24 wide, accent, top-right of the glyph (8 above, 16 past its right edge) */
+.badge {
+  position: absolute;
+  top: -8px;
+  right: -16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 var(--m80-space-1);
+  border-radius: var(--m80-radius-badge);
+  background: var(--m80-accent);
+  color: var(--m80-on-accent);
+  font: var(--m80-type-mono-s-weight) var(--m80-type-mono-s-size)/var(--m80-type-mono-s-line) var(--m80-type-mono-s-family);
+}
+/* progress: 4 px bar under the glyph, 8 wider than the glyph on each side, track + hue fill, square ends */
+.prog { position: absolute; left: -8px; right: -8px; bottom: -6px; height: 4px; background: var(--m80-track); }
+.prog i { display: block; height: 100%; background: var(--hue); }
+[data-tile="tinted"] .tile.rest .prog { background: var(--hue-edge); } /* track would vanish into hue-fill */
+
+/* ---------- Toast: x 16-464, y 408-464, 448 x 56, over the bottom edge; opaque ------------------------------ */
+
+.toast {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  width: 448px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  gap: var(--m80-space-3);
+  padding: 0 var(--m80-space-4);
+  border-radius: var(--m80-radius-control);
+  background: var(--m80-surface-2);
+  box-shadow: inset 0 0 0 1px var(--m80-line);
+  font: var(--m80-type-text-m-weight) var(--m80-type-text-m-size)/var(--m80-type-text-m-line) var(--m80-type-text-m-family);
+  color: var(--m80-text);
+  white-space: nowrap;
+}
+.toast.ok .ic { color: var(--m80-ok); }
+.toast.error .ic { color: var(--m80-error); }
+.toast.info .ic { color: var(--m80-text-2); }
+
+/* ---------- Level bar: the toast's box (x 16-464, y 408-464), opaque surface-2 with a 1 px line ------------
+ * Shown for motion-hud when the volume or mute changes from elsewhere and the sound panel is closed; never takes
+ * touches. Content, padding 16: 20 px glyph at x 32-52 (y 426-446), 12 gap, bar 8 high from x 64 to 372 (308 wide,
+ * y 432-440), 12 gap, value box x 384-448 (64 wide, the width of "100%" in num-m, so the bar never resizes),
+ * right-aligned: num-m "62%" in text, or mono-s "MUTED" in muted. Fill accent; muted: off. */
+
+.lvl {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  width: 448px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  gap: var(--m80-space-3);
+  padding: 0 var(--m80-space-4);
+  border-radius: var(--m80-radius-control);
+  background: var(--m80-surface-2);
+  box-shadow: inset 0 0 0 1px var(--m80-line);
+  color: var(--m80-text-2);
+}
+.lvl .bar { flex: 1; height: 8px; }
+.lvl.muted .ic { color: var(--m80-muted); }
+.lvl.muted .bar.bar-seg.acc i.on, .lvl.muted .bar.bar-solid.acc i { background: var(--m80-off); }
+.lvl-v {
+  flex: none;
+  width: 64px;
+  text-align: right;
+  font: var(--m80-type-num-m-weight) var(--m80-type-num-m-size)/var(--m80-type-num-m-line) var(--m80-type-num-m-family);
+  letter-spacing: var(--m80-type-num-m-tracking);
+  color: var(--m80-text);
+}
+.lvl-v.word {
+  font: var(--m80-type-mono-s-weight) var(--m80-type-mono-s-size)/var(--m80-type-mono-s-line) var(--m80-type-mono-s-family);
+  letter-spacing: var(--m80-type-mono-s-tracking);
+  text-transform: uppercase;
+  color: var(--m80-muted);
+}
+
+/* ---------- Sound: entry point (Home, top right) ----------------------------------------------------------
+ * Same place in both Home layouts. Touch target 72 x 56: x 392-464, y 10-66 (not drawn). Speaker: 28 px glyph box
+ * x 428-456, y 24-52, centred in a 44 x 44 box x 420-464, y 16-60, which is filled (control radius) only while the
+ * panel is open; the box sits inside the 16 px margins, its top and right edges on the margin (a box centred on the
+ * chip row, y 6-50, would cross both margins). Microphone indicator: 20 px glyph box x 392-412, y 28-48 (centred on
+ * the speaker, 8 px left of the box), drawn only while an app uses the microphone. Colours: plain text-2 (muted:
+ * muted); on an image image-text (muted: image-muted); microphone live warn / image-hue-orange, in use and muted
+ * muted / image-muted. */
+
+.se-out, .se-mic { position: absolute; display: grid; place-items: center; }
+.se-out { left: 420px; top: 16px; width: 44px; height: 44px; border-radius: var(--m80-radius-control); color: var(--m80-text-2); }
+.se-out.muted { color: var(--m80-muted); }
+.se.open .se-out { background: var(--m80-surface-2); }
+.se-mic { left: 392px; top: 28px; width: 20px; height: 20px; color: var(--m80-warn); }
+.se-mic.muted { color: var(--m80-muted); }
+.kb.img .se-out { color: var(--m80-image-text); }
+.kb.img .se-out.muted { color: var(--m80-image-muted); }
+.kb.img .se.open .se-out { background: var(--m80-image-control); }
+.kb.img .se-mic { color: var(--m80-image-hue-orange); }
+.kb.img .se-mic.muted { color: var(--m80-image-muted); }
+
+/* ---------- Sound panel: a widget panel from y 132 that replaces the widget stack while open ------------------
+ * x 16-464, padding 16 at the top and sides; the last 72 px row carries its own 16 below its content, so the panel
+ * ends at that row's bottom. Content x 32-448 (416 wide). Output block (panel y 16-128): head line y 16-52 (36,
+ * the num-m line; label, name and value share one baseline), 4 gap, control row y 56-112 (56: mute button 56 x 56,
+ * 12 gap, slider x 68-416 of the content, 348 wide), 16 to the first row's hairline at y 128. Rows 72 high from
+ * y 128 with a 1 px line at the top. Two rows: 200 high (y 132-332); three: 272 (y 132-404). */
+
+.sound { top: 132px; padding: var(--m80-space-4) var(--m80-space-4) 0; }
+.so-head { display: flex; align-items: baseline; gap: var(--m80-space-3); height: 36px; white-space: nowrap; }
+.so-k {
+  flex: none;
+  font: var(--m80-type-mono-s-weight) var(--m80-type-mono-s-size)/var(--m80-type-mono-s-line) var(--m80-type-mono-s-family);
+  letter-spacing: var(--m80-type-mono-s-tracking);
+  text-transform: uppercase;
+  color: var(--m80-muted);
+}
+.so-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font: var(--m80-type-text-s-weight) var(--m80-type-text-s-size)/var(--m80-type-text-s-line) var(--m80-type-text-s-family);
+  color: var(--m80-text-2);
+}
+.so-v {
+  flex: none;
+  margin-left: auto;
+  padding-left: var(--m80-space-4);
+  font: var(--m80-type-num-m-weight) var(--m80-type-num-m-size)/var(--m80-type-num-m-line) var(--m80-type-num-m-family);
+  letter-spacing: var(--m80-type-num-m-tracking);
+  color: var(--m80-text);
+}
+/* "MUTED" in mono-s sits inside the num-m line box, so the head keeps one baseline whatever the value shows */
+.so-v .w {
+  font: var(--m80-type-mono-s-weight) var(--m80-type-mono-s-size)/var(--m80-type-mono-s-line) var(--m80-type-mono-s-family);
+  letter-spacing: var(--m80-type-mono-s-tracking);
+  text-transform: uppercase;
+  color: var(--m80-muted);
+}
+.so-v.none { color: var(--m80-muted); }
+.so-ctl { display: flex; align-items: center; gap: var(--m80-space-3); height: 56px; margin: var(--m80-space-1) 0 var(--m80-space-4); }
+/* mute button: the media transport button's look at 56 x 56 */
+.sbtn {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 56px;
+  height: 56px;
+  border-radius: var(--m80-radius-tile);
+  background: var(--m80-surface-2);
+  box-shadow: inset 0 0 0 1px var(--m80-line);
+  color: var(--m80-text);
+}
+.so-fixed {
+  font: var(--m80-type-mono-s-weight) var(--m80-type-mono-s-size)/var(--m80-type-mono-s-line) var(--m80-type-mono-s-family);
+  letter-spacing: var(--m80-type-mono-s-tracking);
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--m80-muted);
+}
+.kb.img .so-k, .kb.img .so-v .w, .kb.img .so-v.none, .kb.img .so-fixed { color: var(--m80-image-muted); }
+.kb.img .so-name { color: var(--m80-image-text-2); }
+.kb.img .so-v { color: var(--m80-image-text); }
+.kb.img .sbtn { background: var(--m80-image-control); box-shadow: none; color: var(--m80-image-text); }
+
+/* Slider in a 56 px touch band: bar 20 high (24 segments or solid, the theme's bar style), centred in the band;
+   fill accent (muted: off, image-muted); thumb drawn 12 x 36, a 6 x 30 bar in text (image-text) with a 3 px ring in
+   the panel fill (surface; on an image image-panel), centred on the level. screens.js sets the thumb's left. */
+.sl { position: relative; flex: 1; height: 56px; }
+.sl .bar { position: absolute; left: 0; right: 0; top: 18px; height: 20px; }
+.sl-thumb {
+  position: absolute;
+  top: 10px;
+  width: 12px;
+  height: 36px;
+  border: 3px solid var(--m80-surface);
+  border-radius: var(--m80-radius-badge);
+  background: var(--m80-text);
+  background-clip: padding-box;
+}
+.sl.muted .bar.bar-seg.acc i.on, .sl.muted .bar.bar-solid.acc i { background: var(--m80-off); }
+.kb.img .sl-thumb { border-color: var(--m80-image-panel); background: var(--m80-image-text); }
+.kb.img .sl.muted .bar.bar-seg.acc i.on, .kb.img .sl.muted .bar.bar-solid.acc i { background: var(--m80-image-muted); }
+
+/* Panel rows: 72 high, 1 px line at the top; 40 px icon tile at y 16 (surface-2 with a line; image-control on an
+   image), 20 px glyph. Text rows: title text-m y 14-38, status mono-s y 38-58, pill at the right (40 high, centred).
+   Slider rows: see below. */
+.prow { position: relative; display: flex; align-items: center; gap: var(--m80-space-4); height: 72px; box-shadow: inset 0 1px 0 var(--m80-line); }
+.kb.img .prow { box-shadow: inset 0 1px 0 var(--m80-image-line); }
+.ptile {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--m80-radius-control);
+  background: var(--m80-surface-2);
+  box-shadow: inset 0 0 0 1px var(--m80-line);
+  color: var(--m80-text-2);
+}
+.ptile.live { color: var(--m80-warn); }
+.ptile.muted { color: var(--m80-muted); }
+.kb.img .ptile { background: var(--m80-image-control); box-shadow: none; color: var(--m80-image-text-2); }
+.kb.img .ptile.live { color: var(--m80-image-hue-orange); }
+.kb.img .ptile.muted { color: var(--m80-image-muted); }
+.pt { min-width: 0; flex: 1; font: var(--m80-type-text-m-weight) var(--m80-type-text-m-size)/var(--m80-type-text-m-line) var(--m80-type-text-m-family); color: var(--m80-text); white-space: nowrap; }
+.pt small {
+  display: block;
+  font: var(--m80-type-mono-s-weight) var(--m80-type-mono-s-size)/var(--m80-type-mono-s-line) var(--m80-type-mono-s-family);
+  letter-spacing: var(--m80-type-mono-s-tracking);
+  text-transform: uppercase;
+  color: var(--m80-muted);
+}
+.pt small.live { color: var(--m80-warn); }
+.kb.img .pt { color: var(--m80-image-text); }
+.kb.img .pt small { color: var(--m80-image-muted); }
+.kb.img .pt small.live { color: var(--m80-image-hue-orange); }
+.prow .pill { flex: none; }
+.kb.img .prow .pill { background: var(--m80-image-control); box-shadow: none; color: var(--m80-image-text); }
+/* slider row: title y 4-28, value y 6-26, band y 16-72 with its bar at y 38-58 (4 below the band's centre, so the
+   thumb, drawn y 30-66, clears the title's descenders) */
+.prow.slide .ptile { position: absolute; left: 0; top: 16px; }
+.prow.slide .pt { position: absolute; left: 56px; top: 4px; }
+.prow.slide .pv {
+  position: absolute;
+  right: 0;
+  top: 6px;
+  font: var(--m80-type-mono-s-weight) var(--m80-type-mono-s-size)/var(--m80-type-mono-s-line) var(--m80-type-mono-s-family);
+  letter-spacing: var(--m80-type-mono-s-tracking);
+  color: var(--m80-text);
+}
+.kb.img .prow.slide .pv { color: var(--m80-image-text); }
+.prow.slide .sl { position: absolute; left: 56px; right: 0; top: 16px; }
+.prow.slide .sl .bar { top: 22px; }
+.prow.slide .sl-thumb { top: 14px; }
+
+/* ---------- Navigation strip: x 16-464, y 400-464, 448 x 64; five equal targets (89.6 x 64) ---------------
+ * Current: 72 x 48 raise pill centred in its target (y 408-456), glyph in accent. Others: glyph in text-2.
+ * 28 px glyphs. */
+
+.nav {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  width: 448px;
+  height: 64px;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  border-radius: var(--m80-radius-card);
+  background: var(--m80-surface-2);
+  box-shadow: inset 0 0 0 1px var(--m80-line);
+}
+.nav i { display: grid; place-items: center; color: var(--m80-text-2); }
+.nav i span { display: grid; place-items: center; width: 72px; height: 48px; border-radius: var(--m80-radius-control); }
+.nav i.cur span { background: var(--m80-raise); color: var(--m80-accent); }
+
+/* ---------- Empty state (Quick Actions: no computer, or no buttons): 72 tile, 20 px line, uppercase mono line --
+ * block centred: tile y 170-242, line y 258-282, label y 290-310; hero glyph 28 px (monitor, or grid) */
+
+.empty { position: absolute; left: 16px; right: 16px; top: 170px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.hero {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  border-radius: var(--m80-radius-tile);
+  background: var(--m80-surface);
+  box-shadow: inset 0 0 0 1px var(--m80-line);
+  color: var(--m80-text-2);
+}
+.empty-t {
+  margin-top: var(--m80-space-4);
+  font: var(--m80-type-text-m-weight) var(--m80-type-text-m-size)/var(--m80-type-text-m-line) var(--m80-type-text-m-family);
+  color: var(--m80-text);
+}
+.empty-s {
+  margin-top: var(--m80-space-2);
+  font: var(--m80-type-mono-s-weight) var(--m80-type-mono-s-size)/var(--m80-type-mono-s-line) var(--m80-type-mono-s-family);
+  letter-spacing: var(--m80-type-mono-s-tracking);
+  text-transform: uppercase;
+  color: var(--m80-muted);
+}
+
+/* ---------- Settings list: rows from y 48, x 16-464, 1 px line at each row's top --------------------------
+ * Row 72 (icon tile 40, 16 gap, text-m title, control right); tall row 104 (brightness); key-value row 56; detail
+ * row 32 (key in mono-s uppercase muted, value in mono-s: facts read small, rows that can be tapped stay 72). */
+
+.slist { position: absolute; left: 16px; right: 16px; top: 48px; }
+.srow { position: relative; display: flex; align-items: center; gap: var(--m80-space-4); height: 72px; box-shadow: inset 0 1px 0 var(--m80-line); }
+.srow.tall { height: 104px; align-items: flex-start; padding-top: var(--m80-space-4); }
+.srow.kv { height: 56px; }
+.srow.dt { height: 32px; }
+.srow.dt .st {
+  font: var(--m80-type-mono-s-weight) var(--m80-type-mono-s-size)/var(--m80-type-mono-s-line) var(--m80-type-mono-s-family);
+  letter-spacing: var(--m80-type-mono-s-tracking);
+  text-transform: uppercase;
+  color: var(--m80-muted);
+}
+.si {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--m80-radius-control);
+  background: var(--m80-surface);
+  box-shadow: inset 0 0 0 1px var(--m80-line);
+  color: var(--hue);
+}
+[data-tile="tinted"] .si { background: var(--hue-fill); box-shadow: inset 0 0 0 1px var(--hue-edge); }
+.st { font: var(--m80-type-text-m-weight) var(--m80-type-text-m-size)/var(--m80-type-text-m-line) var(--m80-type-text-m-family); color: var(--m80-text); }
+.srow.tall .st { display: flex; align-items: center; height: 40px; } /* title centred on the 40 px icon tile */
+.st small {
+  display: block;
+  font: var(--m80-type-mono-s-weight) var(--m80-type-mono-s-size)/var(--m80-type-mono-s-line) var(--m80-type-mono-s-family);
+  letter-spacing: var(--m80-type-mono-s-tracking);
+  text-transform: uppercase;
+  color: var(--m80-muted);
+}
+/* value at the right: mono-s, muted, the strong part in text; chevrons 20 px */
+.sv {
+  display: flex;
+  align-items: center;
+  gap: var(--m80-space-2);
+  margin-left: auto;
+  font: var(--m80-type-mono-s-weight) var(--m80-type-mono-s-size)/var(--m80-type-mono-s-line) var(--m80-type-mono-s-family);
+  letter-spacing: var(--m80-type-mono-s-tracking);
+  white-space: nowrap;
+  color: var(--m80-muted);
+}
+.sv b { color: var(--m80-text); }
+.srow.tall .sv { height: 40px; }
+
+/* choice row (one of several, Screen off): 72 high, no icon tile, title text-m at x 0; the row in force shows the
+   20 px check at the right (right edge 448, y 26-46) in accent, the others nothing. Caption under the list: mono-s
+   uppercase, muted, x 16-464, y 424-444. */
+.chk { flex: none; margin-left: auto; color: var(--m80-accent); }
+.scap {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  top: 424px;
+  height: 20px;
+  font: var(--m80-type-mono-s-weight) var(--m80-type-mono-s-size)/var(--m80-type-mono-s-line) var(--m80-type-mono-s-family);
+  letter-spacing: var(--m80-type-mono-s-tracking);
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--m80-muted);
+}
+
+/* brightness: 20 px bar (24 segments) at y+66..86 of the 104 row; thumb 6 x 30 in text with a 3 px ring in bg
+   (drawn 12 x 36), centred on the fill edge */
+.srow.tall .bar { position: absolute; left: 0; right: 0; bottom: 18px; height: 20px; }
+.thumb {
+  position: absolute;
+  left: 312px;
+  bottom: 10px;
+  width: 12px;
+  height: 36px;
+  border: 3px solid var(--m80-bg);
+  border-radius: var(--m80-radius-badge);
+  background: var(--m80-text);
+}
+
+/* switch: 64 x 36, 4 px inset knob 28 x 28. Off: surface-2 track with a 1 px line, off knob.
+   On: accent track (no line), on-accent knob */
+.tog { display: flex; flex: none; justify-content: flex-start; width: 64px; height: 36px; margin-left: auto; padding: var(--m80-space-1); border-radius: var(--m80-radius-control); background: var(--m80-surface-2); box-shadow: inset 0 0 0 1px var(--m80-line); }
+.tog i { display: block; width: 28px; height: 28px; border-radius: calc(var(--m80-radius-control) - 4px); background: var(--m80-off); }
+.tog.on { justify-content: flex-end; background: var(--m80-accent); box-shadow: none; }
+.tog.on i { background: var(--m80-on-accent); }
+
+/* pill button: 40 high (hit area 56), 16 side padding, surface-2 + line, mono-s uppercase in text */
+.pill {
+  display: grid;
+  place-items: center;
+  height: 40px;
+  margin-left: auto;
+  padding: 0 var(--m80-space-4);
+  border-radius: var(--m80-radius-control);
+  background: var(--m80-surface-2);
+  box-shadow: inset 0 0 0 1px var(--m80-line);
+  font: var(--m80-type-mono-s-weight) var(--m80-type-mono-s-size)/var(--m80-type-mono-s-line) var(--m80-type-mono-s-family);
+  letter-spacing: var(--m80-type-mono-s-tracking);
+  text-transform: uppercase;
+  color: var(--m80-text);
+}
+
+/* ---------- Theme picker: 2 columns of 218, 124 high, gap 12, from (16, 56) -------------------------------
+ * Each card is drawn in its own theme (data-theme etc. nested on .tcard). The current one has the selection
+ * ring (3 px in text, 3 px outside) and a 28 px accent check box. */
+
+.tgrid { position: absolute; left: 16px; top: 56px; display: grid; grid-template-columns: 218px 218px; grid-auto-rows: 124px; gap: var(--m80-space-3); }
+.tslot { border-radius: var(--m80-radius-tile); }
+.tslot.cur { outline: var(--m80-size-ring) solid var(--m80-text); outline-offset: var(--m80-size-ring-gap); }
+.tcard {
+  position: relative;
+  height: 124px;
+  padding: var(--m80-space-4);
+  border-radius: var(--m80-radius-tile);
+  background: var(--m80-bg);
+  box-shadow: inset 0 0 0 1px var(--m80-line);
+  color: var(--m80-text);
+}
+/* top row, 186 px (the card's content box): number block 72 at x 16-88; swatches 4 x 24 with 4 gaps (108) pushed
+   right to end at x 202 (x 94-202 in the card). The minimum gap is 4 so 72 + 4 + 108 fits 186; the auto margin
+   leaves 6. */
+.tp { display: flex; align-items: flex-start; gap: var(--m80-space-1); }
+/* "12": a 32 px box with the 36 px num-m line centred in it (the mini bar sits 8 under the box) */
+.tnum {
+  display: flex;
+  align-items: center;
+  width: 72px;
+  height: 32px;
+  font: var(--m80-type-num-m-weight) var(--m80-type-num-m-size)/var(--m80-type-num-m-line) var(--m80-type-num-m-family);
+  letter-spacing: var(--m80-type-num-m-tracking);
+  color: var(--m80-text);
+}
+.tbar { width: 72px; height: 6px; margin-top: var(--m80-space-2); }
+.sw4 { display: grid; grid-template-columns: repeat(4, 24px); gap: var(--m80-space-1); margin-left: auto; }
+.sw { display: grid; place-items: center; width: 24px; height: 24px; border-radius: var(--m80-radius-badge); }
+.sw::after { content: ""; display: block; width: 8px; height: 8px; background: var(--hue); }
+.sw4.tinted .sw { background: var(--hue-fill); box-shadow: inset 0 0 0 1px var(--hue-edge); }
+.sw4.glyph .sw { background: var(--m80-surface); box-shadow: inset 0 0 0 1px var(--m80-line); }
+.tname {
+  position: absolute;
+  left: 16px;
+  bottom: 12px;
+  font: var(--m80-type-mono-s-weight) var(--m80-type-mono-s-size)/var(--m80-type-mono-s-line) var(--m80-type-mono-s-family);
+  letter-spacing: var(--m80-type-mono-s-tracking);
+  text-transform: uppercase;
+  color: var(--m80-text);
+}
+.tcheck { position: absolute; right: 12px; bottom: 8px; display: grid; place-items: center; width: 28px; height: 28px; border-radius: var(--m80-radius-badge); background: var(--m80-accent); color: var(--m80-on-accent); }
+.tcard.more {
+  display: grid;
+  place-items: center;
+  background: transparent;
+  text-align: center;
+  font: var(--m80-type-mono-s-weight) var(--m80-type-mono-s-size)/var(--m80-type-mono-s-line) var(--m80-type-mono-s-family);
+  letter-spacing: var(--m80-type-mono-s-tracking);
+  text-transform: uppercase;
+  color: var(--m80-muted);
+}
+/* Paging, never scrolling (a scrolling grid repaints most of the screen each frame; a page change is a cut).
+ * Up to five themes: the themes, then the hint card above. Exactly six: six cards. More than six: every page has
+ * five theme cards and slot 6 is the More tile; it shows the next page and wraps from the last to the first.
+ * The page with the current theme opens first. Order: built-ins in their fixed order, then user themes.
+ * More tile: slot 6, x 246-464, y 328-452 (218 x 124, tile radius), surface fill with a 1 px line: a control in
+ * the screen's theme, never a theme. Content centred and stacked (72 px): 28 px chevron in text-2 at tile
+ * y 26-54 (screen x 341-369, y 354-382); 4 gap; "MORE" mono-s in text, tile y 58-78 (screen 386-406); the page
+ * position ("2 OF 3") mono-s in muted, tile y 78-98 (screen 406-426). The whole tile is the touch target. */
+.tmore {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 124px;
+  border-radius: var(--m80-radius-tile);
+  background: var(--m80-surface);
+  box-shadow: inset 0 0 0 1px var(--m80-line);
+  color: var(--m80-text-2);
+}
+.tmore .ic { margin-bottom: var(--m80-space-1); }
+.tmore-l, .tmore-p {
+  display: block;
+  font: var(--m80-type-mono-s-weight) var(--m80-type-mono-s-size)/var(--m80-type-mono-s-line) var(--m80-type-mono-s-family);
+  letter-spacing: var(--m80-type-mono-s-tracking);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.tmore-l { color: var(--m80-text); }
+.tmore-p { color: var(--m80-muted); }
+
+/* ---------- Full-page confirmation (restart) ---------------------------------------------------------------
+ * 72 tile at (204, 64); question text-m y 152-176; consequence 2 lines of mono-s y 184-224; buttons x 16-464:
+ * primary 64 high y 264-328, secondary y 336-400, Cancel (no fill) 56 high y 408-464. */
+
+.cfm .hero { position: absolute; left: 204px; top: 64px; color: var(--m80-text); }
+.cfm-q {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  top: 152px;
+  text-align: center;
+  font: var(--m80-type-text-m-weight) var(--m80-type-text-m-size)/var(--m80-type-text-m-line) var(--m80-type-text-m-family);
+  color: var(--m80-text);
+}
+.cfm-p {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  top: 184px;
+  text-align: center;
+  font: var(--m80-type-mono-s-weight) var(--m80-type-mono-s-size)/var(--m80-type-mono-s-line) var(--m80-type-mono-s-family);
+  letter-spacing: var(--m80-type-mono-s-tracking);
+  text-transform: uppercase;
+  color: var(--m80-muted);
+}
+.cbtn {
+  position: absolute;
+  left: 16px;
+  width: 448px;
+  height: 64px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--m80-radius-tile);
+  font: var(--m80-type-text-m-weight) var(--m80-type-text-m-size)/var(--m80-type-text-m-line) var(--m80-type-text-m-family);
+}
+.cbtn.pri { top: 264px; background: var(--m80-accent); color: var(--m80-on-accent); }
+.cbtn.sec { top: 336px; background: var(--m80-surface-2); box-shadow: inset 0 0 0 1px var(--m80-line); color: var(--m80-text); }
+.cbtn.quiet { top: 408px; height: 56px; color: var(--m80-text-2); }
+
+/* ---------- Start-up (boot) screen: rectangles and compiled-in fonts only -----------------------------------
+ * Drawn before the SD card, images and icons are available, in the built-in theme stored on the keyboard (theme
+ * tokens and its radius set). Nothing else on the screen: no header, chip or page indicator.
+ * Mark: the gauge as a square ring of twelve 32 px segments on a 4 x 4 grid with 8 px gaps, middle 2 x 2 empty;
+ * box x 164-316, y 136-288 (152 x 152, centred). Segment corners: radius badge. Numbered clockwise from the top
+ * left: 1-4 the top row left to right, 5-6 down the right column, 7-10 the bottom row right to left, 11-12 up
+ * the left column. Unlit: track. Lit: accent. Waiting (the next step): alternates track and off ("pulse-on"
+ * is off). Long wait: no accent; one travelling segment in muted.
+ * Wordmark "MASS 80": mono-m, 4 px tracking, text (off in the long-wait look), centred, line box y 316-340.
+ * Stage line: mono-s uppercase, muted, centred, y 404-424 (hidden unless a stage names itself); second line
+ * (long wait only) mono-s, off, y 424-444. Version: mono-s uppercase, off, centred, y 440-460 (omitted in the
+ * long-wait look so the two lines have room). */
+
+.boot-ring {
+  position: absolute;
+  left: 164px;
+  top: 136px;
+  width: var(--m80-size-boot-ring);
+  height: var(--m80-size-boot-ring);
+  display: grid;
+  grid-template-columns: repeat(4, var(--m80-size-boot-segment));
+  grid-template-rows: repeat(4, var(--m80-size-boot-segment));
+  gap: var(--m80-size-boot-gap);
+}
+.boot-ring i { display: block; border-radius: var(--m80-radius-badge); background: var(--m80-track); }
+.boot-ring i.lit { background: var(--m80-accent); }
+.boot-ring i.wait { background: var(--m80-off); }   /* pulse-on; the off phase is track. `off`, not `raise`:
+   raise is within 2 L* of track in graphite and paper and cannot be seen */
+.boot-ring i.travel { background: var(--m80-muted); }
+/* segment n sits at (column, row) on the 4 x 4 grid */
+.boot-ring .s1 { grid-area: 1 / 1; }
+.boot-ring .s2 { grid-area: 1 / 2; }
+.boot-ring .s3 { grid-area: 1 / 3; }
+.boot-ring .s4 { grid-area: 1 / 4; }
+.boot-ring .s5 { grid-area: 2 / 4; }
+.boot-ring .s6 { grid-area: 3 / 4; }
+.boot-ring .s7 { grid-area: 4 / 4; }
+.boot-ring .s8 { grid-area: 4 / 3; }
+.boot-ring .s9 { grid-area: 4 / 2; }
+.boot-ring .s10 { grid-area: 4 / 1; }
+.boot-ring .s11 { grid-area: 3 / 1; }
+.boot-ring .s12 { grid-area: 2 / 1; }
+
+.boot-mark {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  top: 316px;
+  padding-left: 4px; /* re-centres the run: CSS also tracks after the last letter (the firmware does not) */
+  text-align: center;
+  font: var(--m80-type-mono-m-weight) var(--m80-type-mono-m-size)/var(--m80-type-mono-m-line) var(--m80-type-mono-m-family);
+  letter-spacing: 4px; /* wordmark tracking (a literal: the wordmark is the only text with it) */
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--m80-text);
+}
+.boot-mark.dim { color: var(--m80-off); }
+.boot-stage, .boot-note, .boot-ver {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  text-align: center;
+  font: var(--m80-type-mono-s-weight) var(--m80-type-mono-s-size)/var(--m80-type-mono-s-line) var(--m80-type-mono-s-family);
+  letter-spacing: var(--m80-type-mono-s-tracking);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.boot-stage { top: 404px; color: var(--m80-muted); }
+.boot-note { top: 424px; color: var(--m80-off); }
+.boot-ver { top: 440px; color: var(--m80-off); }
+
+/* ---------- Safe mode: fixed colours only, black, square corners, no icons, no images ----------------------
+ * Header row y 16-40 (the scaffold): "SAFE MODE" left in fixed text, version right in fixed muted.
+ * USB line (where the USB console is) under the header: text-s in fixed muted, y 48-68.
+ * The message sits with the actions it explains, anchored to the bottom margin: title (the reason, which varies)
+ * text-m y 196-220; 8 gap; three text-s lines in fixed muted, one idea each, never wrapped: y 228-248, 248-268,
+ * 268-288; 24 gap; buttons 448 x 72, 2 px outline in fixed text, no fill: y 312-384 and 392-464, label at x 40. */
+
+.safe-label {
+  position: absolute;
+  left: 16px;
+  top: 16px;
+  display: flex;
+  align-items: center;
+  height: 24px;
+  font: var(--m80-type-mono-s-weight) var(--m80-type-mono-s-size)/var(--m80-type-mono-s-line) var(--m80-type-mono-s-family);
+  letter-spacing: var(--m80-type-mono-s-tracking);
+  text-transform: uppercase;
+  color: var(--m80-fixed-text);
+}
+.safe-t {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  top: 196px;
+  font: var(--m80-type-text-m-weight) var(--m80-type-text-m-size)/var(--m80-type-text-m-line) var(--m80-type-text-m-family);
+  white-space: nowrap;
+  color: var(--m80-fixed-text);
+}
+.safe-s {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  top: 228px;
+  font: var(--m80-type-text-s-weight) var(--m80-type-text-s-size)/var(--m80-type-text-s-line) var(--m80-type-text-s-family);
+  white-space: nowrap;
+  color: var(--m80-fixed-muted);
+}
+.safe-s span { display: block; }
+.safe-usb {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  top: 48px;
+  height: 20px;
+  font: var(--m80-type-text-s-weight) var(--m80-type-text-s-size)/var(--m80-type-text-s-line) var(--m80-type-text-s-family);
+  white-space: nowrap;
+  color: var(--m80-fixed-muted);
+}
+.safe-v {
+  position: absolute;
+  right: 16px;
+  top: 16px;
+  display: flex;
+  align-items: center;
+  height: 24px;
+  font: var(--m80-type-mono-s-weight) var(--m80-type-mono-s-size)/var(--m80-type-mono-s-line) var(--m80-type-mono-s-family);
+  letter-spacing: var(--m80-type-mono-s-tracking);
+  text-transform: uppercase;
+  color: var(--m80-fixed-muted);
+}
+.safe-b {
+  position: absolute;
+  left: 16px;
+  width: 448px;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  padding: 0 var(--m80-space-6);
+  box-shadow: inset 0 0 0 2px var(--m80-fixed-text);
+  font: var(--m80-type-text-m-weight) var(--m80-type-text-m-size)/var(--m80-type-text-m-line) var(--m80-type-text-m-family);
+  color: var(--m80-fixed-text);
+}
+.safe-b.b1 { top: 312px; }
+.safe-b.b2 { top: 392px; }
+
+/* ---------- Flash mode: the safe-mode screen's language (fixed colours, Geist, square corners, no icons) ------
+ * Header row y 16-40: "FLASH MODE" left, version right. Title text-m y 276-300; 8 gap; three text-s lines y 308-328,
+ * 328-348, 348-368; 24 gap; one button "Leave flash mode" y 392-464 (the lower safe-mode button's box). When the
+ * firmware cannot stay running the same screen is painted without the button; the text does not move. */
+.flashm .safe-t { top: 276px; }
+.flashm .safe-s { top: 308px; }
+
+/* ---------- Ambient clock: fixed colours, black; the time only, clock-s in the ambient-clock colour ---------
+ * The block drifts every 30 s; two sample positions: (56, 132) and (216, 268), each block 208 x 78. */
+
+.amb { position: absolute; width: 208px; text-align: center; color: var(--m80-fixed-ambient-clock); }
+.amb.p1 { left: 56px; top: 132px; }
+.amb.p2 { left: 216px; top: 268px; }
+.amb-c {
+  display: block;
+  padding-right: calc(-1 * var(--m80-type-clock-s-tracking));
+  font: var(--m80-type-clock-s-weight) var(--m80-type-clock-s-size)/var(--m80-type-clock-s-line) var(--m80-type-clock-s-family);
+  letter-spacing: var(--m80-type-clock-s-tracking);
+}

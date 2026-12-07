@@ -1,0 +1,50 @@
+{
+ "params": {
+  "source": {
+   "format": 1,
+   "id": "tide",
+   "name": "Tide",
+   "scheme": "dark",
+   "switches": {
+    "tile-style": "glyph",
+    "radius": "round",
+    "bar-style": "solid",
+    "typeface": "alexandria"
+   },
+   "neutrals": {
+    "bg": "#0a0a0a",
+    "bg-app": "#080808",
+    "bg-side": "#101010",
+    "surface": "#171717",
+    "surface-2": "#212021",
+    "raise": "#3a3a3a",
+    "line": "#313031",
+    "track": "#2a2a2a",
+    "text": "#ffffff",
+    "text-2": "#cfcfcf",
+    "muted": "#999999",
+    "off": "#666666"
+   },
+   "accent": "#e2e2e2",
+   "on-accent": "#0a0a0a",
+   "status": {
+    "ok": "#3ddc84",
+    "warn": "#ffb02e",
+    "error": "#ff5f57"
+   },
+   "hues": {
+    "red": "#f0b8b0",
+    "orange": "#f0cdaa",
+    "yellow": "#ecdfae",
+    "green": "#bfe0c0",
+    "teal": "#b4dcd8",
+    "blue": "#b9cdea",
+    "purple": "#cfc3ea",
+    "pink": "#eabfd4"
+   }
+  }
+ },
+ "result": {
+  "id": "tide"
+ }
+}

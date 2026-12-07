@@ -1,0 +1,10 @@
+{
+  "chan": 9,
+  "kind": 1,
+  "method": 2,
+  "payload": {
+    "ok": true,
+    "vol": 35,
+    "muted": false
+  }
+}

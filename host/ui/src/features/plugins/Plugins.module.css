@@ -1,0 +1,5 @@
+.layout { display: grid; gap: 24px; max-width: 760px; }
+.list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.item { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+.info { min-width: 0; }
+.description { margin: var(--m80-space-1) 0 0; color: var(--m80-text-2); overflow-wrap: anywhere; }

@@ -1,0 +1,1168 @@
+{
+ "what": "m80fw 0.1.0 linked (its flash mode does not work): the catch, lost once, then caught; updated to the bundled 0.3.0",
+ "calls": [
+  {
+   "t_ms": 5000,
+   "method": "fw.start",
+   "params": {
+    "source": {
+     "kind": "bundled"
+    },
+    "confirm": {
+     "sha256": "04dacefa1bff0d84289c49e2a12d75640bc65964e9b320cbbd0de33654f2a060",
+     "device_id": "a1b2c3d4e5f6"
+    }
+   },
+   "result": {
+    "job_id": 8
+   }
+  },
+  {
+   "t_ms": 20000,
+   "method": "fw.retry",
+   "params": {
+    "job_id": 8
+   },
+   "result_file": "ipc_fw_retry.json"
+  }
+ ],
+ "notifications": [
+  {
+   "t_ms": 0,
+   "cause": "subscribe",
+   "progress_only": false,
+   "params": {
+    "v": 1,
+    "job": null,
+    "recovery": null,
+    "bundled": {
+     "source": "bundled",
+     "project": "m80fw",
+     "version": "0.3.0",
+     "build": "1a2b3c4d5e6f7a8b-hw",
+     "sha256": "04dacefa1bff0d84289c49e2a12d75640bc65964e9b320cbbd0de33654f2a060",
+     "size": 1123456,
+     "idf": "v5.5.1",
+     "built": "Nov 14 2026 09:32:00",
+     "path": null
+    },
+    "previous": null,
+    "keyboard": {
+     "device_id": "a1b2c3d4e5f6",
+     "linked": true,
+     "fw": "m80fw",
+     "fw_ver": "0.1.0",
+     "build": "0f1e2d3c4b5a6978-hw",
+     "console": false,
+     "recorded": true
+    },
+    "offer": "update"
+   }
+  },
+  {
+   "t_ms": 5000,
+   "cause": "fw.start",
+   "progress_only": false,
+   "params": {
+    "v": 1,
+    "job": {
+     "job_id": 8,
+     "dry_run": false,
+     "source": "bundled",
+     "target": {
+      "source": "bundled",
+      "project": "m80fw",
+      "version": "0.3.0",
+      "build": "1a2b3c4d5e6f7a8b-hw",
+      "sha256": "04dacefa1bff0d84289c49e2a12d75640bc65964e9b320cbbd0de33654f2a060",
+      "size": 1123456,
+      "idf": "v5.5.1",
+      "built": "Nov 14 2026 09:32:00",
+      "path": null
+     },
+     "device_id": "a1b2c3d4e5f6",
+     "from": {
+      "fw_ver": "0.1.0",
+      "build": "0f1e2d3c4b5a6978-hw"
+     },
+     "route": null,
+     "stage": "preparing",
+     "since_ms": 1794736805000,
+     "started_ms": 1794736805000,
+     "progress": null,
+     "waiting_for": null,
+     "attempt": 0,
+     "cancellable": true,
+     "retry_reason": null,
+     "result": null
+    },
+    "recovery": null,
+    "bundled": {
+     "source": "bundled",
+     "project": "m80fw",
+     "version": "0.3.0",
+     "build": "1a2b3c4d5e6f7a8b-hw",
+     "sha256": "04dacefa1bff0d84289c49e2a12d75640bc65964e9b320cbbd0de33654f2a060",
+     "size": 1123456,
+     "idf": "v5.5.1",
+     "built": "Nov 14 2026 09:32:00",
+     "path": null
+    },
+    "previous": null,
+    "keyboard": {
+     "device_id": "a1b2c3d4e5f6",
+     "linked": true,
+     "fw": "m80fw",
+     "fw_ver": "0.1.0",
+     "build": "0f1e2d3c4b5a6978-hw",
+     "console": false,
+     "recorded": true
+    },
+    "offer": "update"
+   }
+  },
+  {
+   "t_ms": 5300,
+   "cause": "stage: the link held; the keyboard is on the bus",
+   "progress_only": false,
+   "params": {
+    "v": 1,
+    "job": {
+     "job_id": 8,
+     "dry_run": false,
+     "source": "bundled",
+     "target": {
+      "source": "bundled",
+      "project": "m80fw",
+      "version": "0.3.0",
+      "build": "1a2b3c4d5e6f7a8b-hw",
+      "sha256": "04dacefa1bff0d84289c49e2a12d75640bc65964e9b320cbbd0de33654f2a060",
+      "size": 1123456,
+      "idf": "v5.5.1",
+      "built": "Nov 14 2026 09:32:00",
+      "path": null
+     },
+     "device_id": "a1b2c3d4e5f6",
+     "from": {
+      "fw_ver": "0.1.0",
+      "build": "0f1e2d3c4b5a6978-hw"
+     },
+     "route": "catch",
+     "stage": "catch",
+     "since_ms": 1794736805300,
+     "started_ms": 1794736805000,
+     "progress": null,
+     "waiting_for": "unplug",
+     "attempt": 1,
+     "cancellable": true,
+     "retry_reason": null,
+     "result": null
+    },
+    "recovery": null,
+    "bundled": {
+     "source": "bundled",
+     "project": "m80fw",
+     "version": "0.3.0",
+     "build": "1a2b3c4d5e6f7a8b-hw",
+     "sha256": "04dacefa1bff0d84289c49e2a12d75640bc65964e9b320cbbd0de33654f2a060",
+     "size": 1123456,
+     "idf": "v5.5.1",
+     "built": "Nov 14 2026 09:32:00",
+     "path": null
+    },
+    "previous": null,
+    "keyboard": {
+     "device_id": "a1b2c3d4e5f6",
+     "linked": true,
+     "fw": "m80fw",
+     "fw_ver": "0.1.0",
+     "build": "0f1e2d3c4b5a6978-hw",
+     "console": false,
+     "recorded": true
+    },
+    "offer": "update"
+   }
+  },
+  {
+   "t_ms": 9800,
+   "cause": "unplugged (no 303a:*, no 4d57:*)",
+   "progress_only": false,
+   "params": {
+    "v": 1,
+    "job": {
+     "job_id": 8,
+     "dry_run": false,
+     "source": "bundled",
+     "target": {
+      "source": "bundled",
+      "project": "m80fw",
+      "version": "0.3.0",
+      "build": "1a2b3c4d5e6f7a8b-hw",
+      "sha256": "04dacefa1bff0d84289c49e2a12d75640bc65964e9b320cbbd0de33654f2a060",
+      "size": 1123456,
+      "idf": "v5.5.1",
+      "built": "Nov 14 2026 09:32:00",
+      "path": null
+     },
+     "device_id": "a1b2c3d4e5f6",
+     "from": {
+      "fw_ver": "0.1.0",
+      "build": "0f1e2d3c4b5a6978-hw"
+     },
+     "route": "catch",
+     "stage": "catch",
+     "since_ms": 1794736805300,
+     "started_ms": 1794736805000,
+     "progress": null,
+     "waiting_for": "plug_in",
+     "attempt": 1,
+     "cancellable": true,
+     "retry_reason": null,
+     "result": null
+    },
+    "recovery": null,
+    "bundled": {
+     "source": "bundled",
+     "project": "m80fw",
+     "version": "0.3.0",
+     "build": "1a2b3c4d5e6f7a8b-hw",
+     "sha256": "04dacefa1bff0d84289c49e2a12d75640bc65964e9b320cbbd0de33654f2a060",
+     "size": 1123456,
+     "idf": "v5.5.1",
+     "built": "Nov 14 2026 09:32:00",
+     "path": null
+    },
+    "previous": null,
+    "keyboard": {
+     "device_id": "a1b2c3d4e5f6",
+     "linked": false,
+     "fw": "m80fw",
+     "fw_ver": "0.1.0",
+     "build": "0f1e2d3c4b5a6978-hw",
+     "console": false,
+     "recorded": true
+    },
+    "offer": "none"
+   }
+  },
+  {
+   "t_ms": 13100,
+   "cause": "the console appeared and left before the reset took: m80fw won",
+   "progress_only": false,
+   "params": {
+    "v": 1,
+    "job": {
+     "job_id": 8,
+     "dry_run": false,
+     "source": "bundled",
+     "target": {
+      "source": "bundled",
+      "project": "m80fw",
+      "version": "0.3.0",
+      "build": "1a2b3c4d5e6f7a8b-hw",
+      "sha256": "04dacefa1bff0d84289c49e2a12d75640bc65964e9b320cbbd0de33654f2a060",
+      "size": 1123456,
+      "idf": "v5.5.1",
+      "built": "Nov 14 2026 09:32:00",
+      "path": null
+     },
+     "device_id": "a1b2c3d4e5f6",
+     "from": {
+      "fw_ver": "0.1.0",
+      "build": "0f1e2d3c4b5a6978-hw"
+     },
+     "route": "catch",
+     "stage": "catch",
+     "since_ms": 1794736805300,
+     "started_ms": 1794736805000,
+     "progress": null,
+     "waiting_for": "retry",
+     "attempt": 1,
+     "cancellable": true,
+     "retry_reason": {
+      "kind": "catch_lost_race",
+      "text": "The keyboard started too quickly.",
+      "next": "Nothing was changed. Try again. A cable straight into the computer, without a hub or dock, helps.",
+      "detail": "the console was gone 412 ms after it appeared, before the reset took"
+     },
+     "result": null
+    },
+    "recovery": null,
+    "bundled": {
+     "source": "bundled",
+     "project": "m80fw",
+     "version": "0.3.0",
+     "build": "1a2b3c4d5e6f7a8b-hw",
+     "sha256": "04dacefa1bff0d84289c49e2a12d75640bc65964e9b320cbbd0de33654f2a060",
+     "size": 1123456,
+     "idf": "v5.5.1",
+     "built": "Nov 14 2026 09:32:00",
+     "path": null
+    },
+    "previous": null,
+    "keyboard": {
+     "device_id": "a1b2c3d4e5f6",
+     "linked": false,
+     "fw": "m80fw",
+     "fw_ver": "0.1.0",
+     "build": "0f1e2d3c4b5a6978-hw",
+     "console": false,
+     "recorded": true
+    },
+    "offer": "none"
+   }
+  },
+  {
+   "t_ms": 20000,
+   "cause": "fw.retry: the keyboard runs (held link), so \"Unplug\"",
+   "progress_only": false,
+   "params": {
+    "v": 1,
+    "job": {
+     "job_id": 8,
+     "dry_run": false,
+     "source": "bundled",
+     "target": {
+      "source": "bundled",
+      "project": "m80fw",
+      "version": "0.3.0",
+      "build": "1a2b3c4d5e6f7a8b-hw",
+      "sha256": "04dacefa1bff0d84289c49e2a12d75640bc65964e9b320cbbd0de33654f2a060",
+      "size": 1123456,
+      "idf": "v5.5.1",
+      "built": "Nov 14 2026 09:32:00",
+      "path": null
+     },
+     "device_id": "a1b2c3d4e5f6",
+     "from": {
+      "fw_ver": "0.1.0",
+      "build": "0f1e2d3c4b5a6978-hw"
+     },
+     "route": "catch",
+     "stage": "catch",
+     "since_ms": 1794736805300,
+     "started_ms": 1794736805000,
+     "progress": null,
+     "waiting_for": "unplug",
+     "attempt": 2,
+     "cancellable": true,
+     "retry_reason": null,
+     "result": null
+    },
+    "recovery": null,
+    "bundled": {
+     "source": "bundled",
+     "project": "m80fw",
+     "version": "0.3.0",
+     "build": "1a2b3c4d5e6f7a8b-hw",
+     "sha256": "04dacefa1bff0d84289c49e2a12d75640bc65964e9b320cbbd0de33654f2a060",
+     "size": 1123456,
+     "idf": "v5.5.1",
+     "built": "Nov 14 2026 09:32:00",
+     "path": null
+    },
+    "previous": null,
+    "keyboard": {
+     "device_id": "a1b2c3d4e5f6",
+     "linked": false,
+     "fw": "m80fw",
+     "fw_ver": "0.1.0",
+     "build": "0f1e2d3c4b5a6978-hw",
+     "console": false,
+     "recorded": true
+    },
+    "offer": "none"
+   }
+  },
+  {
+   "t_ms": 23500,
+   "cause": "unplugged",
+   "progress_only": false,
+   "params": {
+    "v": 1,
+    "job": {
+     "job_id": 8,
+     "dry_run": false,
+     "source": "bundled",
+     "target": {
+      "source": "bundled",
+      "project": "m80fw",
+      "version": "0.3.0",
+      "build": "1a2b3c4d5e6f7a8b-hw",
+      "sha256": "04dacefa1bff0d84289c49e2a12d75640bc65964e9b320cbbd0de33654f2a060",
+      "size": 1123456,
+      "idf": "v5.5.1",
+      "built": "Nov 14 2026 09:32:00",
+      "path": null
+     },
+     "device_id": "a1b2c3d4e5f6",
+     "from": {
+      "fw_ver": "0.1.0",
+      "build": "0f1e2d3c4b5a6978-hw"
+     },
+     "route": "catch",
+     "stage": "catch",
+     "since_ms": 1794736805300,
+     "started_ms": 1794736805000,
+     "progress": null,
+     "waiting_for": "plug_in",
+     "attempt": 2,
+     "cancellable": true,
+     "retry_reason": null,
+     "result": null
+    },
+    "recovery": null,
+    "bundled": {
+     "source": "bundled",
+     "project": "m80fw",
+     "version": "0.3.0",
+     "build": "1a2b3c4d5e6f7a8b-hw",
+     "sha256": "04dacefa1bff0d84289c49e2a12d75640bc65964e9b320cbbd0de33654f2a060",
+     "size": 1123456,
+     "idf": "v5.5.1",
+     "built": "Nov 14 2026 09:32:00",
+     "path": null
+    },
+    "previous": null,
+    "keyboard": {
+     "device_id": "a1b2c3d4e5f6",
+     "linked": false,
+     "fw": "m80fw",
+     "fw_ver": "0.1.0",
+     "build": "0f1e2d3c4b5a6978-hw",
+     "console": false,
+     "recorded": true
+    },
+    "offer": "none"
+   }
+  },
+  {
+   "t_ms": 26200,
+   "cause": "the console appeared; reset sent 216 ms later; synced",
+   "progress_only": false,
+   "params": {
+    "v": 1,
+    "job": {
+     "job_id": 8,
+     "dry_run": false,
+     "source": "bundled",
+     "target": {
+      "source": "bundled",
+      "project": "m80fw",
+      "version": "0.3.0",
+      "build": "1a2b3c4d5e6f7a8b-hw",
+      "sha256": "04dacefa1bff0d84289c49e2a12d75640bc65964e9b320cbbd0de33654f2a060",
+      "size": 1123456,
+      "idf": "v5.5.1",
+      "built": "Nov 14 2026 09:32:00",
+      "path": null
+     },
+     "device_id": "a1b2c3d4e5f6",
+     "from": {
+      "fw_ver": "0.1.0",
+      "build": "0f1e2d3c4b5a6978-hw"
+     },
+     "route": "catch",
+     "stage": "connecting",
+     "since_ms": 1794736826200,
+     "started_ms": 1794736805000,
+     "progress": null,
+     "waiting_for": null,
+     "attempt": 2,
+     "cancellable": true,
+     "retry_reason": null,
+     "result": null
+    },
+    "recovery": null,
+    "bundled": {
+     "source": "bundled",
+     "project": "m80fw",
+     "version": "0.3.0",
+     "build": "1a2b3c4d5e6f7a8b-hw",
+     "sha256": "04dacefa1bff0d84289c49e2a12d75640bc65964e9b320cbbd0de33654f2a060",
+     "size": 1123456,
+     "idf": "v5.5.1",
+     "built": "Nov 14 2026 09:32:00",
+     "path": null
+    },
+    "previous": null,
+    "keyboard": {
+     "device_id": "a1b2c3d4e5f6",
+     "linked": false,
+     "fw": "m80fw",
+     "fw_ver": "0.1.0",
+     "build": "0f1e2d3c4b5a6978-hw",
+     "console": true,
+     "recorded": true
+    },
+    "offer": "none"
+   }
+  },
+  {
+   "t_ms": 26900,
+   "cause": "watchdogs off, stub loaded",
+   "progress_only": false,
+   "params": {
+    "v": 1,
+    "job": {
+     "job_id": 8,
+     "dry_run": false,
+     "source": "bundled",
+     "target": {
+      "source": "bundled",
+      "project": "m80fw",
+      "version": "0.3.0",
+      "build": "1a2b3c4d5e6f7a8b-hw",
+      "sha256": "04dacefa1bff0d84289c49e2a12d75640bc65964e9b320cbbd0de33654f2a060",
+      "size": 1123456,
+      "idf": "v5.5.1",
+      "built": "Nov 14 2026 09:32:00",
+      "path": null
+     },
+     "device_id": "a1b2c3d4e5f6",
+     "from": {
+      "fw_ver": "0.1.0",
+      "build": "0f1e2d3c4b5a6978-hw"
+     },
+     "route": "catch",
+     "stage": "checking",
+     "since_ms": 1794736826900,
+     "started_ms": 1794736805000,
+     "progress": null,
+     "waiting_for": null,
+     "attempt": 2,
+     "cancellable": true,
+     "retry_reason": null,
+     "result": null
+    },
+    "recovery": null,
+    "bundled": {
+     "source": "bundled",
+     "project": "m80fw",
+     "version": "0.3.0",
+     "build": "1a2b3c4d5e6f7a8b-hw",
+     "sha256": "04dacefa1bff0d84289c49e2a12d75640bc65964e9b320cbbd0de33654f2a060",
+     "size": 1123456,
+     "idf": "v5.5.1",
+     "built": "Nov 14 2026 09:32:00",
+     "path": null
+    },
+    "previous": null,
+    "keyboard": {
+     "device_id": "a1b2c3d4e5f6",
+     "linked": false,
+     "fw": "m80fw",
+     "fw_ver": "0.1.0",
+     "build": "0f1e2d3c4b5a6978-hw",
+     "console": true,
+     "recorded": true
+    },
+    "offer": "none"
+   }
+  },
+  {
+   "t_ms": 33000,
+   "cause": "the previous image read",
+   "progress_only": false,
+   "params": {
+    "v": 1,
+    "job": {
+     "job_id": 8,
+     "dry_run": false,
+     "source": "bundled",
+     "target": {
+      "source": "bundled",
+      "project": "m80fw",
+      "version": "0.3.0",
+      "build": "1a2b3c4d5e6f7a8b-hw",
+      "sha256": "04dacefa1bff0d84289c49e2a12d75640bc65964e9b320cbbd0de33654f2a060",
+      "size": 1123456,
+      "idf": "v5.5.1",
+      "built": "Nov 14 2026 09:32:00",
+      "path": null
+     },
+     "device_id": "a1b2c3d4e5f6",
+     "from": {
+      "fw_ver": "0.1.0",
+      "build": "0f1e2d3c4b5a6978-hw"
+     },
+     "route": "catch",
+     "stage": "checking",
+     "since_ms": 1794736826900,
+     "started_ms": 1794736805000,
+     "progress": {
+      "done": 1015808,
+      "total": 1015808
+     },
+     "waiting_for": null,
+     "attempt": 2,
+     "cancellable": true,
+     "retry_reason": null,
+     "result": null
+    },
+    "recovery": null,
+    "bundled": {
+     "source": "bundled",
+     "project": "m80fw",
+     "version": "0.3.0",
+     "build": "1a2b3c4d5e6f7a8b-hw",
+     "sha256": "04dacefa1bff0d84289c49e2a12d75640bc65964e9b320cbbd0de33654f2a060",
+     "size": 1123456,
+     "idf": "v5.5.1",
+     "built": "Nov 14 2026 09:32:00",
+     "path": null
+    },
+    "previous": {
+     "source": "previous",
+     "project": "m80fw",
+     "version": "0.1.0",
+     "build": "0f1e2d3c4b5a6978-hw",
+     "sha256": "94c28b27c9ad6f0b149f43b3d82f764ace0f0b65a52782086ca2259518484b59",
+     "size": 1015808,
+     "idf": "v5.5.1",
+     "built": "Nov 12 2026 21:14:55",
+     "path": null
+    },
+    "keyboard": {
+     "device_id": "a1b2c3d4e5f6",
+     "linked": false,
+     "fw": "m80fw",
+     "fw_ver": "0.1.0",
+     "build": "0f1e2d3c4b5a6978-hw",
+     "console": true,
+     "recorded": true
+    },
+    "offer": "none"
+   }
+  },
+  {
+   "t_ms": 33100,
+   "cause": "stage: writing",
+   "progress_only": false,
+   "params": {
+    "v": 1,
+    "job": {
+     "job_id": 8,
+     "dry_run": false,
+     "source": "bundled",
+     "target": {
+      "source": "bundled",
+      "project": "m80fw",
+      "version": "0.3.0",
+      "build": "1a2b3c4d5e6f7a8b-hw",
+      "sha256": "04dacefa1bff0d84289c49e2a12d75640bc65964e9b320cbbd0de33654f2a060",
+      "size": 1123456,
+      "idf": "v5.5.1",
+      "built": "Nov 14 2026 09:32:00",
+      "path": null
+     },
+     "device_id": "a1b2c3d4e5f6",
+     "from": {
+      "fw_ver": "0.1.0",
+      "build": "0f1e2d3c4b5a6978-hw"
+     },
+     "route": "catch",
+     "stage": "writing",
+     "since_ms": 1794736833100,
+     "started_ms": 1794736805000,
+     "progress": {
+      "done": 0,
+      "total": 1123456
+     },
+     "waiting_for": null,
+     "attempt": 2,
+     "cancellable": false,
+     "retry_reason": null,
+     "result": null
+    },
+    "recovery": null,
+    "bundled": {
+     "source": "bundled",
+     "project": "m80fw",
+     "version": "0.3.0",
+     "build": "1a2b3c4d5e6f7a8b-hw",
+     "sha256": "04dacefa1bff0d84289c49e2a12d75640bc65964e9b320cbbd0de33654f2a060",
+     "size": 1123456,
+     "idf": "v5.5.1",
+     "built": "Nov 14 2026 09:32:00",
+     "path": null
+    },
+    "previous": {
+     "source": "previous",
+     "project": "m80fw",
+     "version": "0.1.0",
+     "build": "0f1e2d3c4b5a6978-hw",
+     "sha256": "94c28b27c9ad6f0b149f43b3d82f764ace0f0b65a52782086ca2259518484b59",
+     "size": 1015808,
+     "idf": "v5.5.1",
+     "built": "Nov 12 2026 21:14:55",
+     "path": null
+    },
+    "keyboard": {
+     "device_id": "a1b2c3d4e5f6",
+     "linked": false,
+     "fw": "m80fw",
+     "fw_ver": "0.1.0",
+     "build": "0f1e2d3c4b5a6978-hw",
+     "console": true,
+     "recorded": true
+    },
+    "offer": "none"
+   }
+  },
+  {
+   "t_ms": 41100,
+   "cause": "progress",
+   "progress_only": true,
+   "params": {
+    "v": 1,
+    "job": {
+     "job_id": 8,
+     "dry_run": false,
+     "source": "bundled",
+     "target": {
+      "source": "bundled",
+      "project": "m80fw",
+      "version": "0.3.0",
+      "build": "1a2b3c4d5e6f7a8b-hw",
+      "sha256": "04dacefa1bff0d84289c49e2a12d75640bc65964e9b320cbbd0de33654f2a060",
+      "size": 1123456,
+      "idf": "v5.5.1",
+      "built": "Nov 14 2026 09:32:00",
+      "path": null
+     },
+     "device_id": "a1b2c3d4e5f6",
+     "from": {
+      "fw_ver": "0.1.0",
+      "build": "0f1e2d3c4b5a6978-hw"
+     },
+     "route": "catch",
+     "stage": "writing",
+     "since_ms": 1794736833100,
+     "started_ms": 1794736805000,
+     "progress": {
+      "done": 1123456,
+      "total": 1123456
+     },
+     "waiting_for": null,
+     "attempt": 2,
+     "cancellable": false,
+     "retry_reason": null,
+     "result": null
+    },
+    "recovery": null,
+    "bundled": {
+     "source": "bundled",
+     "project": "m80fw",
+     "version": "0.3.0",
+     "build": "1a2b3c4d5e6f7a8b-hw",
+     "sha256": "04dacefa1bff0d84289c49e2a12d75640bc65964e9b320cbbd0de33654f2a060",
+     "size": 1123456,
+     "idf": "v5.5.1",
+     "built": "Nov 14 2026 09:32:00",
+     "path": null
+    },
+    "previous": {
+     "source": "previous",
+     "project": "m80fw",
+     "version": "0.1.0",
+     "build": "0f1e2d3c4b5a6978-hw",
+     "sha256": "94c28b27c9ad6f0b149f43b3d82f764ace0f0b65a52782086ca2259518484b59",
+     "size": 1015808,
+     "idf": "v5.5.1",
+     "built": "Nov 12 2026 21:14:55",
+     "path": null
+    },
+    "keyboard": {
+     "device_id": "a1b2c3d4e5f6",
+     "linked": false,
+     "fw": "m80fw",
+     "fw_ver": "0.1.0",
+     "build": "0f1e2d3c4b5a6978-hw",
+     "console": true,
+     "recorded": true
+    },
+    "offer": "none"
+   }
+  },
+  {
+   "t_ms": 41300,
+   "cause": "stage: verifying",
+   "progress_only": false,
+   "params": {
+    "v": 1,
+    "job": {
+     "job_id": 8,
+     "dry_run": false,
+     "source": "bundled",
+     "target": {
+      "source": "bundled",
+      "project": "m80fw",
+      "version": "0.3.0",
+      "build": "1a2b3c4d5e6f7a8b-hw",
+      "sha256": "04dacefa1bff0d84289c49e2a12d75640bc65964e9b320cbbd0de33654f2a060",
+      "size": 1123456,
+      "idf": "v5.5.1",
+      "built": "Nov 14 2026 09:32:00",
+      "path": null
+     },
+     "device_id": "a1b2c3d4e5f6",
+     "from": {
+      "fw_ver": "0.1.0",
+      "build": "0f1e2d3c4b5a6978-hw"
+     },
+     "route": "catch",
+     "stage": "verifying",
+     "since_ms": 1794736841300,
+     "started_ms": 1794736805000,
+     "progress": {
+      "done": 0,
+      "total": 1123456
+     },
+     "waiting_for": null,
+     "attempt": 2,
+     "cancellable": false,
+     "retry_reason": null,
+     "result": null
+    },
+    "recovery": null,
+    "bundled": {
+     "source": "bundled",
+     "project": "m80fw",
+     "version": "0.3.0",
+     "build": "1a2b3c4d5e6f7a8b-hw",
+     "sha256": "04dacefa1bff0d84289c49e2a12d75640bc65964e9b320cbbd0de33654f2a060",
+     "size": 1123456,
+     "idf": "v5.5.1",
+     "built": "Nov 14 2026 09:32:00",
+     "path": null
+    },
+    "previous": {
+     "source": "previous",
+     "project": "m80fw",
+     "version": "0.1.0",
+     "build": "0f1e2d3c4b5a6978-hw",
+     "sha256": "94c28b27c9ad6f0b149f43b3d82f764ace0f0b65a52782086ca2259518484b59",
+     "size": 1015808,
+     "idf": "v5.5.1",
+     "built": "Nov 12 2026 21:14:55",
+     "path": null
+    },
+    "keyboard": {
+     "device_id": "a1b2c3d4e5f6",
+     "linked": false,
+     "fw": "m80fw",
+     "fw_ver": "0.1.0",
+     "build": "0f1e2d3c4b5a6978-hw",
+     "console": true,
+     "recorded": true
+    },
+    "offer": "none"
+   }
+  },
+  {
+   "t_ms": 48500,
+   "cause": "progress",
+   "progress_only": true,
+   "params": {
+    "v": 1,
+    "job": {
+     "job_id": 8,
+     "dry_run": false,
+     "source": "bundled",
+     "target": {
+      "source": "bundled",
+      "project": "m80fw",
+      "version": "0.3.0",
+      "build": "1a2b3c4d5e6f7a8b-hw",
+      "sha256": "04dacefa1bff0d84289c49e2a12d75640bc65964e9b320cbbd0de33654f2a060",
+      "size": 1123456,
+      "idf": "v5.5.1",
+      "built": "Nov 14 2026 09:32:00",
+      "path": null
+     },
+     "device_id": "a1b2c3d4e5f6",
+     "from": {
+      "fw_ver": "0.1.0",
+      "build": "0f1e2d3c4b5a6978-hw"
+     },
+     "route": "catch",
+     "stage": "verifying",
+     "since_ms": 1794736841300,
+     "started_ms": 1794736805000,
+     "progress": {
+      "done": 1123456,
+      "total": 1123456
+     },
+     "waiting_for": null,
+     "attempt": 2,
+     "cancellable": false,
+     "retry_reason": null,
+     "result": null
+    },
+    "recovery": null,
+    "bundled": {
+     "source": "bundled",
+     "project": "m80fw",
+     "version": "0.3.0",
+     "build": "1a2b3c4d5e6f7a8b-hw",
+     "sha256": "04dacefa1bff0d84289c49e2a12d75640bc65964e9b320cbbd0de33654f2a060",
+     "size": 1123456,
+     "idf": "v5.5.1",
+     "built": "Nov 14 2026 09:32:00",
+     "path": null
+    },
+    "previous": {
+     "source": "previous",
+     "project": "m80fw",
+     "version": "0.1.0",
+     "build": "0f1e2d3c4b5a6978-hw",
+     "sha256": "94c28b27c9ad6f0b149f43b3d82f764ace0f0b65a52782086ca2259518484b59",
+     "size": 1015808,
+     "idf": "v5.5.1",
+     "built": "Nov 12 2026 21:14:55",
+     "path": null
+    },
+    "keyboard": {
+     "device_id": "a1b2c3d4e5f6",
+     "linked": false,
+     "fw": "m80fw",
+     "fw_ver": "0.1.0",
+     "build": "0f1e2d3c4b5a6978-hw",
+     "console": true,
+     "recorded": true
+    },
+    "offer": "none"
+   }
+  },
+  {
+   "t_ms": 48800,
+   "cause": "stage: hard reset, hold released",
+   "progress_only": false,
+   "params": {
+    "v": 1,
+    "job": {
+     "job_id": 8,
+     "dry_run": false,
+     "source": "bundled",
+     "target": {
+      "source": "bundled",
+      "project": "m80fw",
+      "version": "0.3.0",
+      "build": "1a2b3c4d5e6f7a8b-hw",
+      "sha256": "04dacefa1bff0d84289c49e2a12d75640bc65964e9b320cbbd0de33654f2a060",
+      "size": 1123456,
+      "idf": "v5.5.1",
+      "built": "Nov 14 2026 09:32:00",
+      "path": null
+     },
+     "device_id": "a1b2c3d4e5f6",
+     "from": {
+      "fw_ver": "0.1.0",
+      "build": "0f1e2d3c4b5a6978-hw"
+     },
+     "route": "catch",
+     "stage": "restarting",
+     "since_ms": 1794736848800,
+     "started_ms": 1794736805000,
+     "progress": null,
+     "waiting_for": null,
+     "attempt": 2,
+     "cancellable": false,
+     "retry_reason": null,
+     "result": null
+    },
+    "recovery": null,
+    "bundled": {
+     "source": "bundled",
+     "project": "m80fw",
+     "version": "0.3.0",
+     "build": "1a2b3c4d5e6f7a8b-hw",
+     "sha256": "04dacefa1bff0d84289c49e2a12d75640bc65964e9b320cbbd0de33654f2a060",
+     "size": 1123456,
+     "idf": "v5.5.1",
+     "built": "Nov 14 2026 09:32:00",
+     "path": null
+    },
+    "previous": {
+     "source": "previous",
+     "project": "m80fw",
+     "version": "0.1.0",
+     "build": "0f1e2d3c4b5a6978-hw",
+     "sha256": "94c28b27c9ad6f0b149f43b3d82f764ace0f0b65a52782086ca2259518484b59",
+     "size": 1015808,
+     "idf": "v5.5.1",
+     "built": "Nov 12 2026 21:14:55",
+     "path": null
+    },
+    "keyboard": {
+     "device_id": "a1b2c3d4e5f6",
+     "linked": false,
+     "fw": "m80fw",
+     "fw_ver": "0.1.0",
+     "build": "0f1e2d3c4b5a6978-hw",
+     "console": false,
+     "recorded": true
+    },
+    "offer": "none"
+   }
+  },
+  {
+   "t_ms": 52900,
+   "cause": "linked: 0.3.0",
+   "progress_only": false,
+   "params": {
+    "v": 1,
+    "job": {
+     "job_id": 8,
+     "dry_run": false,
+     "source": "bundled",
+     "target": {
+      "source": "bundled",
+      "project": "m80fw",
+      "version": "0.3.0",
+      "build": "1a2b3c4d5e6f7a8b-hw",
+      "sha256": "04dacefa1bff0d84289c49e2a12d75640bc65964e9b320cbbd0de33654f2a060",
+      "size": 1123456,
+      "idf": "v5.5.1",
+      "built": "Nov 14 2026 09:32:00",
+      "path": null
+     },
+     "device_id": "a1b2c3d4e5f6",
+     "from": {
+      "fw_ver": "0.1.0",
+      "build": "0f1e2d3c4b5a6978-hw"
+     },
+     "route": "catch",
+     "stage": "confirming",
+     "since_ms": 1794736852900,
+     "started_ms": 1794736805000,
+     "progress": null,
+     "waiting_for": null,
+     "attempt": 2,
+     "cancellable": false,
+     "retry_reason": null,
+     "result": null
+    },
+    "recovery": null,
+    "bundled": {
+     "source": "bundled",
+     "project": "m80fw",
+     "version": "0.3.0",
+     "build": "1a2b3c4d5e6f7a8b-hw",
+     "sha256": "04dacefa1bff0d84289c49e2a12d75640bc65964e9b320cbbd0de33654f2a060",
+     "size": 1123456,
+     "idf": "v5.5.1",
+     "built": "Nov 14 2026 09:32:00",
+     "path": null
+    },
+    "previous": {
+     "source": "previous",
+     "project": "m80fw",
+     "version": "0.1.0",
+     "build": "0f1e2d3c4b5a6978-hw",
+     "sha256": "94c28b27c9ad6f0b149f43b3d82f764ace0f0b65a52782086ca2259518484b59",
+     "size": 1015808,
+     "idf": "v5.5.1",
+     "built": "Nov 12 2026 21:14:55",
+     "path": null
+    },
+    "keyboard": {
+     "device_id": "a1b2c3d4e5f6",
+     "linked": true,
+     "fw": "m80fw",
+     "fw_ver": "0.3.0",
+     "build": "1a2b3c4d5e6f7a8b-hw",
+     "console": false,
+     "recorded": true
+    },
+    "offer": "up_to_date"
+   }
+  },
+  {
+   "t_ms": 83200,
+   "cause": "confirmed",
+   "progress_only": false,
+   "params": {
+    "v": 1,
+    "job": {
+     "job_id": 8,
+     "dry_run": false,
+     "source": "bundled",
+     "target": {
+      "source": "bundled",
+      "project": "m80fw",
+      "version": "0.3.0",
+      "build": "1a2b3c4d5e6f7a8b-hw",
+      "sha256": "04dacefa1bff0d84289c49e2a12d75640bc65964e9b320cbbd0de33654f2a060",
+      "size": 1123456,
+      "idf": "v5.5.1",
+      "built": "Nov 14 2026 09:32:00",
+      "path": null
+     },
+     "device_id": "a1b2c3d4e5f6",
+     "from": {
+      "fw_ver": "0.1.0",
+      "build": "0f1e2d3c4b5a6978-hw"
+     },
+     "route": "catch",
+     "stage": "finished",
+     "since_ms": 1794736883200,
+     "started_ms": 1794736805000,
+     "progress": null,
+     "waiting_for": null,
+     "attempt": 2,
+     "cancellable": false,
+     "retry_reason": null,
+     "result": {
+      "outcome": "updated",
+      "code": 0,
+      "written": "yes",
+      "reason": {
+       "kind": "updated",
+       "text": "Updated to m80fw 0.3.0.",
+       "next": "",
+       "detail": null
+      },
+      "refusals": [],
+      "ended_ms": 1794736883200
+     }
+    },
+    "recovery": null,
+    "bundled": {
+     "source": "bundled",
+     "project": "m80fw",
+     "version": "0.3.0",
+     "build": "1a2b3c4d5e6f7a8b-hw",
+     "sha256": "04dacefa1bff0d84289c49e2a12d75640bc65964e9b320cbbd0de33654f2a060",
+     "size": 1123456,
+     "idf": "v5.5.1",
+     "built": "Nov 14 2026 09:32:00",
+     "path": null
+    },
+    "previous": {
+     "source": "previous",
+     "project": "m80fw",
+     "version": "0.1.0",
+     "build": "0f1e2d3c4b5a6978-hw",
+     "sha256": "94c28b27c9ad6f0b149f43b3d82f764ace0f0b65a52782086ca2259518484b59",
+     "size": 1015808,
+     "idf": "v5.5.1",
+     "built": "Nov 12 2026 21:14:55",
+     "path": null
+    },
+    "keyboard": {
+     "device_id": "a1b2c3d4e5f6",
+     "linked": true,
+     "fw": "m80fw",
+     "fw_ver": "0.3.0",
+     "build": "1a2b3c4d5e6f7a8b-hw",
+     "console": false,
+     "recorded": true
+    },
+    "offer": "up_to_date"
+   },
+   "problems": []
+  }
+ ]
+}

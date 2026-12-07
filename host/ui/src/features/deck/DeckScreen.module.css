@@ -1,0 +1,24 @@
+/* Layout of the Quick Actions page (design/screens/desktop/quick-actions.md "Layout"): a 450 px left column
+   (the 408 px preview plus the panel's padding and border) and the inspector in the rest. */
+.body { display: grid; grid-template-columns: 450px minmax(274px, 1fr); gap: var(--m80-space-4); align-items: stretch; min-height: 0; }
+.left { display: flex; flex-direction: column; gap: var(--m80-space-4); min-width: 0; }
+.right { min-width: 0; min-height: 0; }
+.toolbar { display: flex; align-items: center; justify-content: space-between; gap: var(--m80-space-3); width: 450px; }
+.gridPanel { display: flex; flex-direction: column; width: 450px; gap: var(--m80-space-3); flex: 1; min-height: 584px; }
+.placeholder { background: var(--m80-surface-2); border-radius: var(--m80-radius-desktop-control); }
+.caption { display: flex; justify-content: space-between; gap: var(--m80-space-3); font-size: var(--m80-type-desktop-caption-size); line-height: var(--m80-type-desktop-caption-line); color: var(--m80-muted); }
+.captionError { color: var(--m80-error); }
+.size { font-family: var(--m80-font-mono); flex: none; }
+.spacer { flex: 1; }
+.lastRun { display: flex; align-items: center; gap: var(--m80-space-3); height: 40px; padding: 0 var(--m80-space-3); border-radius: var(--m80-radius-desktop-control); background: var(--m80-surface-2); min-width: 0; }
+.lastText { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.lastName { font-weight: var(--m80-weight-semibold); color: var(--m80-text); }
+.lastOutcome { color: var(--m80-text-2); }
+.lastNone { color: var(--m80-text-2); }
+.link { border: 0; background: transparent; padding: 0; font: inherit; font-size: var(--m80-type-desktop-caption-size); font-weight: var(--m80-weight-medium); color: var(--m80-text-2); text-decoration: underline; text-decoration-color: var(--m80-line); text-underline-offset: 3px; cursor: pointer; flex: none; }
+.link:hover, .linkOn { color: var(--m80-text); text-decoration-color: var(--m80-text-2); }
+.gridSelect { display: flex; align-items: center; gap: var(--m80-space-2); color: var(--m80-muted); font-size: var(--m80-type-desktop-caption-size); }
+.gridSelect .select { width: 96px; flex: none; }
+@media (max-width: 1039px) {
+  .body { grid-template-columns: 1fr; }
+}

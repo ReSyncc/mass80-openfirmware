@@ -1,0 +1,9 @@
+{
+ "params": {
+  "enabled": true
+ },
+ "error": {
+  "code": -32003,
+  "message": "this system has no login item the service can manage"
+ }
+}

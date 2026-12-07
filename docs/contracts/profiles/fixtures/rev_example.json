@@ -1,0 +1,11 @@
+{
+ "name": "Work Mac",
+ "files": {
+  "theme.cbor": "a12c37c2c7b0b265451b9570445f79382d2497c647b546f8b67a9ec1189bf9dc"
+ },
+ "section_files": {
+  "theme.cbor": "../../theme/fixtures/section_paper.json"
+ },
+ "cbor_hex": "a2646e616d6568576f726b204d61636566696c6573a16a7468656d652e63626f725820a12c37c2c7b0b265451b9570445f79382d2497c647b546f8b67a9ec1189bf9dc",
+ "rev": "ba334df4ccf02199"
+}

@@ -1,0 +1,496 @@
+{
+  "cases": [
+    {
+      "vector": "sound_state_full_req",
+      "state": {
+        "on": true,
+        "hud": true,
+        "name": "MacBook Pro Speakers",
+        "vol": 50,
+        "muted": false,
+        "mic": true,
+        "mic_muted": false,
+        "mic_use": false
+      },
+      "shown": {
+        "entry": {
+          "speaker": "volu",
+          "mic": null
+        },
+        "panel": {
+          "output": {
+            "name": "MacBook Pro Speakers",
+            "value": "50%",
+            "slider": {
+              "level": 50,
+              "lit": "accent"
+            },
+            "no_volume_line": false,
+            "mute_button": {
+              "enabled": true,
+              "glyph": "volu"
+            }
+          },
+          "mic": {
+            "glyph": "mic",
+            "title": "Microphone",
+            "status": "NOT IN USE",
+            "button": "MUTE",
+            "button_enabled": true,
+            "in_use": false
+          }
+        }
+      }
+    },
+    {
+      "vector": "sound_state_muted_live_req",
+      "state": {
+        "on": true,
+        "hud": true,
+        "name": "MacBook Pro Speakers",
+        "vol": 50,
+        "muted": true,
+        "mic": true,
+        "mic_muted": false,
+        "mic_use": true
+      },
+      "shown": {
+        "entry": {
+          "speaker": "volx",
+          "mic": "mic"
+        },
+        "panel": {
+          "output": {
+            "name": "MacBook Pro Speakers",
+            "value": "MUTED",
+            "slider": {
+              "level": 50,
+              "lit": "off"
+            },
+            "no_volume_line": false,
+            "mute_button": {
+              "enabled": true,
+              "glyph": "volx"
+            }
+          },
+          "mic": {
+            "glyph": "mic",
+            "title": "Microphone",
+            "status": "IN USE",
+            "button": "MUTE",
+            "button_enabled": true,
+            "in_use": true
+          }
+        }
+      }
+    },
+    {
+      "vector": "sound_state_mic_muted_req",
+      "state": {
+        "on": true,
+        "hud": true,
+        "name": "MacBook Pro Speakers",
+        "vol": 50,
+        "muted": false,
+        "mic": true,
+        "mic_muted": true,
+        "mic_use": true
+      },
+      "shown": {
+        "entry": {
+          "speaker": "volu",
+          "mic": "micoff"
+        },
+        "panel": {
+          "output": {
+            "name": "MacBook Pro Speakers",
+            "value": "50%",
+            "slider": {
+              "level": 50,
+              "lit": "accent"
+            },
+            "no_volume_line": false,
+            "mute_button": {
+              "enabled": true,
+              "glyph": "volu"
+            }
+          },
+          "mic": {
+            "glyph": "micoff",
+            "title": "Microphone",
+            "status": "IN USE, MUTED",
+            "button": "UNMUTE",
+            "button_enabled": true,
+            "in_use": true
+          }
+        }
+      }
+    },
+    {
+      "vector": "sound_state_no_mic_req",
+      "state": {
+        "on": true,
+        "hud": true,
+        "name": "External Headphones",
+        "vol": 30,
+        "muted": false,
+        "mic": false
+      },
+      "shown": {
+        "entry": {
+          "speaker": "volu",
+          "mic": null
+        },
+        "panel": {
+          "output": {
+            "name": "External Headphones",
+            "value": "30%",
+            "slider": {
+              "level": 30,
+              "lit": "accent"
+            },
+            "no_volume_line": false,
+            "mute_button": {
+              "enabled": true,
+              "glyph": "volu"
+            }
+          },
+          "mic": {
+            "glyph": "micoff",
+            "title": "No microphone",
+            "status": "NOT FOUND",
+            "button": null
+          }
+        }
+      }
+    },
+    {
+      "vector": "sound_state_no_volume_req",
+      "state": {
+        "on": true,
+        "hud": true,
+        "name": "LG HDR 4K",
+        "mic": true,
+        "mic_muted": false,
+        "mic_use": false
+      },
+      "shown": {
+        "entry": {
+          "speaker": "volu",
+          "mic": null
+        },
+        "panel": {
+          "output": {
+            "name": "LG HDR 4K",
+            "value": "—",
+            "slider": null,
+            "no_volume_line": true,
+            "mute_button": {
+              "enabled": false,
+              "glyph": "volu"
+            }
+          },
+          "mic": {
+            "glyph": "mic",
+            "title": "Microphone",
+            "status": "NOT IN USE",
+            "button": "MUTE",
+            "button_enabled": true,
+            "in_use": false
+          }
+        }
+      }
+    },
+    {
+      "vector": "sound_state_use_unknown_req",
+      "state": {
+        "on": true,
+        "name": "Speakers (Realtek(R) Audio)",
+        "vol": 64,
+        "muted": false,
+        "mic": true,
+        "mic_muted": false
+      },
+      "shown": {
+        "entry": {
+          "speaker": "volu",
+          "mic": null
+        },
+        "panel": {
+          "output": {
+            "name": "Speakers (Realtek(R) Audio)",
+            "value": "64%",
+            "slider": {
+              "level": 64,
+              "lit": "accent"
+            },
+            "no_volume_line": false,
+            "mute_button": {
+              "enabled": true,
+              "glyph": "volu"
+            }
+          },
+          "mic": {
+            "glyph": "mic",
+            "title": "Microphone",
+            "status": null,
+            "button": "MUTE",
+            "button_enabled": true,
+            "in_use": false
+          }
+        }
+      }
+    },
+    {
+      "vector": "sound_state_off_req",
+      "state": {
+        "on": false
+      },
+      "shown": {
+        "entry": "hidden",
+        "panel": null
+      }
+    },
+    {
+      "vector": "sound_state_longest_req",
+      "state": {
+        "on": true,
+        "hud": true,
+        "name": "éééééééééééééééééééééééééééééééé",
+        "vol": 100,
+        "muted": true,
+        "mic": true,
+        "mic_muted": true,
+        "mic_use": true
+      },
+      "shown": {
+        "entry": {
+          "speaker": "volx",
+          "mic": "micoff"
+        },
+        "panel": {
+          "output": {
+            "name": "éééééééééééééééééééééééééééééééé",
+            "value": "MUTED",
+            "slider": {
+              "level": 100,
+              "lit": "off"
+            },
+            "no_volume_line": false,
+            "mute_button": {
+              "enabled": true,
+              "glyph": "volx"
+            }
+          },
+          "mic": {
+            "glyph": "micoff",
+            "title": "Microphone",
+            "status": "IN USE, MUTED",
+            "button": "UNMUTE",
+            "button_enabled": true,
+            "in_use": true
+          }
+        }
+      }
+    },
+    {
+      "vector": null,
+      "name": "volume 0",
+      "state": {
+        "on": true,
+        "hud": true,
+        "name": "MacBook Pro Speakers",
+        "vol": 0,
+        "muted": false,
+        "mic": true,
+        "mic_muted": false,
+        "mic_use": false
+      },
+      "shown": {
+        "entry": {
+          "speaker": "volu",
+          "mic": null
+        },
+        "panel": {
+          "output": {
+            "name": "MacBook Pro Speakers",
+            "value": "0%",
+            "slider": {
+              "level": 0,
+              "lit": "accent"
+            },
+            "no_volume_line": false,
+            "mute_button": {
+              "enabled": true,
+              "glyph": "volu"
+            }
+          },
+          "mic": {
+            "glyph": "mic",
+            "title": "Microphone",
+            "status": "NOT IN USE",
+            "button": "MUTE",
+            "button_enabled": true,
+            "in_use": false
+          }
+        }
+      }
+    },
+    {
+      "vector": null,
+      "name": "muted without a volume control",
+      "state": {
+        "on": true,
+        "name": "LG HDR 4K",
+        "muted": true,
+        "mic": false
+      },
+      "shown": {
+        "entry": {
+          "speaker": "volx",
+          "mic": null
+        },
+        "panel": {
+          "output": {
+            "name": "LG HDR 4K",
+            "value": "—",
+            "slider": null,
+            "no_volume_line": true,
+            "mute_button": {
+              "enabled": true,
+              "glyph": "volx"
+            }
+          },
+          "mic": {
+            "glyph": "micoff",
+            "title": "No microphone",
+            "status": "NOT FOUND",
+            "button": null
+          }
+        }
+      }
+    },
+    {
+      "vector": null,
+      "name": "microphone muted, not in use: no entry glyph",
+      "state": {
+        "on": true,
+        "hud": true,
+        "name": "MacBook Pro Speakers",
+        "vol": 50,
+        "muted": false,
+        "mic": true,
+        "mic_muted": true,
+        "mic_use": false
+      },
+      "shown": {
+        "entry": {
+          "speaker": "volu",
+          "mic": null
+        },
+        "panel": {
+          "output": {
+            "name": "MacBook Pro Speakers",
+            "value": "50%",
+            "slider": {
+              "level": 50,
+              "lit": "accent"
+            },
+            "no_volume_line": false,
+            "mute_button": {
+              "enabled": true,
+              "glyph": "volu"
+            }
+          },
+          "mic": {
+            "glyph": "micoff",
+            "title": "Microphone",
+            "status": "MUTED",
+            "button": "UNMUTE",
+            "button_enabled": true,
+            "in_use": false
+          }
+        }
+      }
+    },
+    {
+      "vector": null,
+      "name": "microphone without a mute control, in use",
+      "state": {
+        "on": true,
+        "hud": true,
+        "name": "MacBook Pro Speakers",
+        "vol": 50,
+        "muted": false,
+        "mic": true,
+        "mic_use": true
+      },
+      "shown": {
+        "entry": {
+          "speaker": "volu",
+          "mic": "mic"
+        },
+        "panel": {
+          "output": {
+            "name": "MacBook Pro Speakers",
+            "value": "50%",
+            "slider": {
+              "level": 50,
+              "lit": "accent"
+            },
+            "no_volume_line": false,
+            "mute_button": {
+              "enabled": true,
+              "glyph": "volu"
+            }
+          },
+          "mic": {
+            "glyph": "mic",
+            "title": "Microphone",
+            "status": "IN USE",
+            "button": null,
+            "button_enabled": false,
+            "in_use": true
+          }
+        }
+      }
+    },
+    {
+      "vector": null,
+      "name": "mic_use without mic is ignored",
+      "state": {
+        "on": true,
+        "vol": 20,
+        "mic": false,
+        "mic_use": true
+      },
+      "shown": {
+        "entry": {
+          "speaker": "volu",
+          "mic": null
+        },
+        "panel": {
+          "output": {
+            "name": null,
+            "value": "20%",
+            "slider": {
+              "level": 20,
+              "lit": "accent"
+            },
+            "no_volume_line": false,
+            "mute_button": {
+              "enabled": false,
+              "glyph": "volu"
+            }
+          },
+          "mic": {
+            "glyph": "micoff",
+            "title": "No microphone",
+            "status": "NOT FOUND",
+            "button": null
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "params": {
+    "volume": 60
+  },
+  "error": {
+    "code": -32602,
+    "message": "the output has no volume control",
+    "data": {
+      "key": "volume",
+      "reason": "no_volume_control"
+    }
+  }
+}

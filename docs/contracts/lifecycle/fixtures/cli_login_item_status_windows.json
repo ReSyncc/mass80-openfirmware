@@ -1,0 +1,16 @@
+{
+ "argv": [
+  "login-item",
+  "status",
+  "--json"
+ ],
+ "exit_code": 0,
+ "stdout_json": {
+  "supported": true,
+  "enabled": true,
+  "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\m80d",
+  "program": "C:\\Users\\me\\AppData\\Local\\MASS80 Manager\\m80d.exe",
+  "health": "ok",
+  "mechanism": "run_key"
+ }
+}

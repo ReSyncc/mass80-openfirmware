@@ -1,0 +1,47 @@
+{
+ "params": {
+  "q": "",
+  "limit": 7
+ },
+ "result": {
+  "icons": [
+   {
+    "id": "lucide/square-terminal",
+    "name": "square terminal",
+    "pack": "lucide"
+   },
+   {
+    "id": "lucide/mic-off",
+    "name": "mic off",
+    "pack": "lucide"
+   },
+   {
+    "id": "lucide/play",
+    "name": "play",
+    "pack": "lucide"
+   },
+   {
+    "id": "lucide/lock",
+    "name": "lock",
+    "pack": "lucide"
+   },
+   {
+    "id": "lucide/lightbulb",
+    "name": "lightbulb",
+    "pack": "lucide"
+   },
+   {
+    "id": "lucide/folder",
+    "name": "folder",
+    "pack": "lucide"
+   },
+   {
+    "id": "lucide/clock",
+    "name": "clock",
+    "pack": "lucide"
+   }
+  ],
+  "total": 14,
+  "matches": 14
+ }
+}

@@ -1,0 +1,376 @@
+{
+ "service_start_ms": 1794737400000,
+ "cases": [
+  {
+   "name": "none",
+   "journal": null,
+   "expected": {
+    "result": null,
+    "recovery": false,
+    "problems": [],
+    "journal_after": "unchanged",
+    "job_shown": false
+   }
+  },
+  {
+   "name": "resolved",
+   "journal": "journal_updated.json",
+   "expected": {
+    "result": null,
+    "recovery": false,
+    "problems": [],
+    "journal_after": "unchanged",
+    "job_shown": false
+   }
+  },
+  {
+   "name": "rehearsal_resolved",
+   "journal": "journal_rehearsed.json",
+   "expected": {
+    "result": null,
+    "recovery": false,
+    "problems": [],
+    "journal_after": "unchanged",
+    "job_shown": false
+   }
+  },
+  {
+   "name": "unresolved_result",
+   "journal": "journal_write_interrupted.json",
+   "expected": {
+    "result": {
+     "outcome": "write_interrupted",
+     "code": 3,
+     "kind": "write_lost"
+    },
+    "recovery": true,
+    "problems": [
+     "fw.recovery"
+    ],
+    "journal_after": "unchanged",
+    "job_shown": true
+   }
+  },
+  {
+   "name": "preparing",
+   "journal": "journal_preparing.json",
+   "expected": {
+    "result": {
+     "outcome": "not_flashed",
+     "code": 4,
+     "kind": "ended_before_write"
+    },
+    "recovery": false,
+    "problems": [],
+    "journal_after": {
+     "result": {
+      "outcome": "not_flashed",
+      "code": 4,
+      "kind": "ended_before_write",
+      "at_ms": 1794737400000
+     },
+     "resolved": true
+    },
+    "job_shown": true,
+    "next_step": "Unplug the keyboard and plug it in"
+   }
+  },
+  {
+   "name": "entering",
+   "journal": "journal_entering.json",
+   "expected": {
+    "result": {
+     "outcome": "not_flashed",
+     "code": 4,
+     "kind": "ended_before_write"
+    },
+    "recovery": false,
+    "problems": [],
+    "journal_after": {
+     "result": {
+      "outcome": "not_flashed",
+      "code": 4,
+      "kind": "ended_before_write",
+      "at_ms": 1794737400000
+     },
+     "resolved": true
+    },
+    "job_shown": true,
+    "next_step": "Unplug the keyboard and plug it in"
+   }
+  },
+  {
+   "name": "catch",
+   "journal": "journal_catch.json",
+   "expected": {
+    "result": {
+     "outcome": "not_flashed",
+     "code": 4,
+     "kind": "ended_before_write"
+    },
+    "recovery": false,
+    "problems": [],
+    "journal_after": {
+     "result": {
+      "outcome": "not_flashed",
+      "code": 4,
+      "kind": "ended_before_write",
+      "at_ms": 1794737400000
+     },
+     "resolved": true
+    },
+    "job_shown": true,
+    "next_step": "Unplug the keyboard and plug it in"
+   }
+  },
+  {
+   "name": "connecting",
+   "journal": "journal_connecting.json",
+   "expected": {
+    "result": {
+     "outcome": "not_flashed",
+     "code": 4,
+     "kind": "ended_before_write"
+    },
+    "recovery": false,
+    "problems": [],
+    "journal_after": {
+     "result": {
+      "outcome": "not_flashed",
+      "code": 4,
+      "kind": "ended_before_write",
+      "at_ms": 1794737400000
+     },
+     "resolved": true
+    },
+    "job_shown": true,
+    "next_step": "Unplug the keyboard and plug it in"
+   }
+  },
+  {
+   "name": "checked",
+   "journal": "journal_checked.json",
+   "expected": {
+    "result": {
+     "outcome": "not_flashed",
+     "code": 4,
+     "kind": "ended_before_write"
+    },
+    "recovery": false,
+    "problems": [],
+    "journal_after": {
+     "result": {
+      "outcome": "not_flashed",
+      "code": 4,
+      "kind": "ended_before_write",
+      "at_ms": 1794737400000
+     },
+     "resolved": true
+    },
+    "job_shown": true,
+    "next_step": "Unplug the keyboard and plug it in"
+   }
+  },
+  {
+   "name": "writing",
+   "journal": "journal_writing.json",
+   "expected": {
+    "result": {
+     "outcome": "write_interrupted",
+     "code": 3,
+     "kind": "ended_while_writing"
+    },
+    "recovery": true,
+    "problems": [
+     "fw.recovery"
+    ],
+    "journal_after": {
+     "result": {
+      "outcome": "write_interrupted",
+      "code": 3,
+      "kind": "ended_while_writing",
+      "at_ms": 1794737400000
+     },
+     "resolved": false
+    },
+    "job_shown": true
+   }
+  },
+  {
+   "name": "verifying",
+   "journal": "journal_verifying.json",
+   "expected": {
+    "result": {
+     "outcome": "write_interrupted",
+     "code": 3,
+     "kind": "ended_while_writing"
+    },
+    "recovery": true,
+    "problems": [
+     "fw.recovery"
+    ],
+    "journal_after": {
+     "result": {
+      "outcome": "write_interrupted",
+      "code": 3,
+      "kind": "ended_while_writing",
+      "at_ms": 1794737400000
+     },
+     "resolved": false
+    },
+    "job_shown": true
+   }
+  },
+  {
+   "name": "written",
+   "journal": "journal_written.json",
+   "expected": {
+    "result": {
+     "outcome": "stopped",
+     "code": 1,
+     "kind": "not_confirmed_after_restart"
+    },
+    "recovery": false,
+    "problems": [],
+    "journal_after": {
+     "result": {
+      "outcome": "stopped",
+      "code": 1,
+      "kind": "not_confirmed_after_restart",
+      "at_ms": 1794737400000
+     },
+     "resolved": false
+    },
+    "job_shown": true
+   },
+   "then": [
+    {
+     "event": "the keyboard links: fw_ver 0.3.0, INFO build 1a2b3c4d5e6f7a8b-hw, boot_count 1",
+     "result": null
+    },
+    {
+     "event": "INFO boot_count 0",
+     "result": {
+      "outcome": "updated",
+      "code": 0,
+      "kind": "updated"
+     },
+     "resolved": true
+    }
+   ]
+  },
+  {
+   "name": "written_other_build",
+   "journal": "journal_written.json",
+   "expected": {
+    "result": {
+     "outcome": "stopped",
+     "code": 1,
+     "kind": "not_confirmed_after_restart"
+    },
+    "recovery": false,
+    "problems": [],
+    "journal_after": {
+     "result": {
+      "outcome": "stopped",
+      "code": 1,
+      "kind": "not_confirmed_after_restart",
+      "at_ms": 1794737400000
+     },
+     "resolved": false
+    },
+    "job_shown": true
+   },
+   "then": [
+    {
+     "event": "the keyboard links: INFO build 9f8e7d6c5b4a3928-hw",
+     "result": {
+      "outcome": "stopped",
+      "code": 1,
+      "kind": "not_confirmed_after_restart"
+     }
+    },
+    {
+     "event": "INFO boot_count 0",
+     "result": null,
+     "resolved": true
+    }
+   ]
+  },
+  {
+   "name": "unresolved_stopped",
+   "journal": "journal_unconfirmed.json",
+   "expected": {
+    "result": {
+     "outcome": "stopped",
+     "code": 1,
+     "kind": "unconfirmed"
+    },
+    "recovery": false,
+    "problems": [
+     "fw.unconfirmed"
+    ],
+    "journal_after": "unchanged",
+    "job_shown": true
+   },
+   "then": [
+    {
+     "event": "fw.check {\"kind\": \"recovery\"}: the last job's target is offered again (\"Write it again\")",
+     "result": null
+    },
+    {
+     "event": "the keyboard links running m80fw and INFO boot_count is 0",
+     "result": null,
+     "resolved": true,
+     "problems": []
+    }
+   ]
+  },
+  {
+   "name": "writing_then_repaired_elsewhere",
+   "journal": "journal_writing.json",
+   "expected": {
+    "result": {
+     "outcome": "write_interrupted",
+     "code": 3,
+     "kind": "ended_while_writing"
+    },
+    "recovery": true,
+    "problems": [
+     "fw.recovery"
+    ],
+    "journal_after": {
+     "result": {
+      "outcome": "write_interrupted",
+      "code": 3,
+      "kind": "ended_while_writing",
+      "at_ms": 1794737400000
+     },
+     "resolved": false
+    },
+    "job_shown": true
+   },
+   "then": [
+    {
+     "event": "the keyboard links running m80fw (written with tools/hw meanwhile)",
+     "result": null,
+     "resolved": true,
+     "problems": [],
+     "recovery": false
+    }
+   ]
+  },
+  {
+   "name": "unreadable",
+   "journal": null,
+   "journal_text": "{\"v\": 1, \"job_id\": 7, \"stage\": \"wri",
+   "expected": {
+    "result": null,
+    "recovery": false,
+    "problems": [],
+    "journal_after": "renamed to journal.bad-<ms>.json; none",
+    "job_shown": false
+   }
+  }
+ ]
+}

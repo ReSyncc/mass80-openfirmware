@@ -1,0 +1,33 @@
+# local environments and build output
+.venv
+build/
+__pycache__/
+.pytest_cache/
+*.pyc
+host/target/
+host/ui/node_modules/
+host/ui/dist/
+host/ui/src-tauri/target/
+firmware/build*/
+firmware/sdkconfig
+firmware/sdkconfig.old
+firmware/test/host/build/
+firmware/managed_components/
+ref/build*/
+ref/managed_components/
+ref/sdkconfig
+ref/sdkconfig.old
+.DS_Store
+
+# vendor material: needed locally for reverse-engineering and the stock-firmware tests, not redistributable
+smartKeyboard_*.bin
+themes.zip
+MASS80 Instruction Manual.pdf
+third_party/vendor_rom
+third_party/vendor_themes
+sdcard/themes
+sdcard/wallpaper
+/package-lock.json
+third_party/device_dump
+# screenshots of the vendor UI: created locally on first run, never committed
+tests/golden/stock_*.png

@@ -1,0 +1,33 @@
+[package]
+name = "m80ctl"
+description = "Command-line client for the m80d service (IPC)."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[[bin]]
+name = "m80ctl"
+path = "src/main.rs"
+
+[dependencies]
+m80-ipc.workspace = true
+tokio = { workspace = true, features = ["rt", "macros", "signal"] }
+serde.workspace = true
+serde_json.workspace = true
+clap.workspace = true
+
+[dev-dependencies]
+# tests/status.rs: m80ctl against an in-process m80d (IPC server) linked to m80-sim
+m80d.workspace = true
+m80-sim.workspace = true
+m80-link.workspace = true
+m80-plugin.workspace = true
+m80-proto = { workspace = true, features = ["std"] }
+tokio = { workspace = true, features = ["rt", "macros", "time", "net"] }
+tokio-util.workspace = true
+tempfile.workspace = true

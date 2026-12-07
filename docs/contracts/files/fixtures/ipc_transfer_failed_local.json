@@ -1,0 +1,13 @@
+{
+ "xfer_id": 12,
+ "dir": "pull",
+ "local": "/Users/me/Downloads/gone.bin",
+ "remote": "/gone.bin",
+ "bytes": 0,
+ "total": 0,
+ "state": "failed",
+ "error": {
+  "code": -32004,
+  "message": "/Users/me/Downloads: Permission denied (os error 13)"
+ }
+}

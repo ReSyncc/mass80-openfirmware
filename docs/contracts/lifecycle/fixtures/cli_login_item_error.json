@@ -1,0 +1,14 @@
+{
+ "argv": [
+  "login-item",
+  "on",
+  "--json"
+ ],
+ "exit_code": 1,
+ "stdout_json": {
+  "error": {
+   "kind": "io",
+   "message": "/Users/me/Library/LaunchAgents/dev.m80.m80d.plist: Permission denied (os error 13)"
+  }
+ }
+}

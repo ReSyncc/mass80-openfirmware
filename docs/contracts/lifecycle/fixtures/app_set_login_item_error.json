@@ -1,0 +1,9 @@
+{
+ "args": {
+  "enabled": true
+ },
+ "error": {
+  "kind": "internal",
+  "message": "/Users/me/Library/LaunchAgents/dev.m80.m80d.plist: Permission denied (os error 13)"
+ }
+}

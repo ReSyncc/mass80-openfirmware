@@ -1,0 +1,18 @@
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--m80-space-4);
+  min-height: var(--m80-size-desktop-header);
+  margin-bottom: var(--m80-space-6);
+}
+.text { min-width: 0; flex: 1; }
+.title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.description {
+  margin: var(--m80-space-1) 0 0;
+  color: var(--m80-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.right { display: flex; align-items: center; gap: var(--m80-space-3); flex: none; min-height: var(--m80-size-desktop-control); }

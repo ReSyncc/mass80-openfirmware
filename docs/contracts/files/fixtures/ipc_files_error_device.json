@@ -1,0 +1,9 @@
+{
+ "code": -32001,
+ "message": "device error: no such file (not found (4))",
+ "data": {
+  "device_code": 4,
+  "device_error": "not found",
+  "device_msg": "no such file"
+ }
+}

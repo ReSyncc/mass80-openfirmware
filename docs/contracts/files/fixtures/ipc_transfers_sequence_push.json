@@ -1,0 +1,80 @@
+[
+ {
+  "jsonrpc": "2.0",
+  "method": "transfers",
+  "params": {
+   "xfer_id": 7,
+   "dir": "push",
+   "local": "/Users/me/Pictures/cat.png",
+   "remote": "/wallpapers/cat.png",
+   "total": 48213,
+   "bytes": 0,
+   "state": "queued"
+  }
+ },
+ {
+  "jsonrpc": "2.0",
+  "method": "transfers",
+  "params": {
+   "xfer_id": 7,
+   "dir": "push",
+   "local": "/Users/me/Pictures/cat.png",
+   "remote": "/wallpapers/cat.png",
+   "total": 48213,
+   "bytes": 0,
+   "state": "running"
+  }
+ },
+ {
+  "jsonrpc": "2.0",
+  "method": "transfers",
+  "params": {
+   "xfer_id": 7,
+   "dir": "push",
+   "local": "/Users/me/Pictures/cat.png",
+   "remote": "/wallpapers/cat.png",
+   "total": 48213,
+   "bytes": 15360,
+   "state": "running"
+  }
+ },
+ {
+  "jsonrpc": "2.0",
+  "method": "transfers",
+  "params": {
+   "xfer_id": 7,
+   "dir": "push",
+   "local": "/Users/me/Pictures/cat.png",
+   "remote": "/wallpapers/cat.png",
+   "total": 48213,
+   "bytes": 30720,
+   "state": "running"
+  }
+ },
+ {
+  "jsonrpc": "2.0",
+  "method": "transfers",
+  "params": {
+   "xfer_id": 7,
+   "dir": "push",
+   "local": "/Users/me/Pictures/cat.png",
+   "remote": "/wallpapers/cat.png",
+   "total": 48213,
+   "bytes": 48213,
+   "state": "running"
+  }
+ },
+ {
+  "jsonrpc": "2.0",
+  "method": "transfers",
+  "params": {
+   "xfer_id": 7,
+   "dir": "push",
+   "local": "/Users/me/Pictures/cat.png",
+   "remote": "/wallpapers/cat.png",
+   "total": 48213,
+   "bytes": 48213,
+   "state": "done"
+  }
+ }
+]

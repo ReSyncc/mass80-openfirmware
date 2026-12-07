@@ -1,0 +1,286 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MASS80 theme source",
+  "description": "What a person or the app writes (design/tokens/themes/<id>.json). Resolved by tools/gen_tokens.py (design/tools/m80design/resolve.py): per hue, fill = mix(hue, surface, 19 %), edge = mix(hue, surface, 36 %), on = whichever of bg and text contrasts more with the hue; then overrides; then every colour is snapped to RGB565. Missing, extra or malformed entries are rejected, never partially resolved.",
+  "type": "object",
+  "properties": {
+    "format": {
+      "const": 1,
+      "description": "Theme source format version; any other value is rejected."
+    },
+    "id": {
+      "$ref": "#/$defs/id",
+      "description": "Stable identifier; equals the file name without .json."
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 48,
+      "pattern": "\\S",
+      "description": "Display name: at most 48 bytes of UTF-8 (the resolver checks bytes; maxLength here counts characters) and not blank."
+    },
+    "scheme": {
+      "enum": [
+        "dark",
+        "light"
+      ]
+    },
+    "switches": {
+      "$ref": "#/$defs/switches"
+    },
+    "neutrals": {
+      "type": "object",
+      "properties": {
+        "bg": {
+          "$ref": "#/$defs/color"
+        },
+        "bg-app": {
+          "$ref": "#/$defs/color"
+        },
+        "bg-side": {
+          "$ref": "#/$defs/color"
+        },
+        "surface": {
+          "$ref": "#/$defs/color"
+        },
+        "surface-2": {
+          "$ref": "#/$defs/color"
+        },
+        "raise": {
+          "$ref": "#/$defs/color"
+        },
+        "line": {
+          "$ref": "#/$defs/color"
+        },
+        "track": {
+          "$ref": "#/$defs/color"
+        },
+        "text": {
+          "$ref": "#/$defs/color"
+        },
+        "text-2": {
+          "$ref": "#/$defs/color"
+        },
+        "muted": {
+          "$ref": "#/$defs/color"
+        },
+        "off": {
+          "$ref": "#/$defs/color"
+        }
+      },
+      "required": [
+        "bg",
+        "bg-app",
+        "bg-side",
+        "surface",
+        "surface-2",
+        "raise",
+        "line",
+        "track",
+        "text",
+        "text-2",
+        "muted",
+        "off"
+      ],
+      "additionalProperties": false,
+      "description": "bg-app and bg-side are used only by the desktop app."
+    },
+    "accent": {
+      "$ref": "#/$defs/color"
+    },
+    "on-accent": {
+      "$ref": "#/$defs/color"
+    },
+    "status": {
+      "type": "object",
+      "properties": {
+        "ok": {
+          "$ref": "#/$defs/color"
+        },
+        "warn": {
+          "$ref": "#/$defs/color"
+        },
+        "error": {
+          "$ref": "#/$defs/color"
+        }
+      },
+      "required": [
+        "ok",
+        "warn",
+        "error"
+      ],
+      "additionalProperties": false
+    },
+    "hues": {
+      "type": "object",
+      "properties": {
+        "red": {
+          "$ref": "#/$defs/color"
+        },
+        "orange": {
+          "$ref": "#/$defs/color"
+        },
+        "yellow": {
+          "$ref": "#/$defs/color"
+        },
+        "green": {
+          "$ref": "#/$defs/color"
+        },
+        "teal": {
+          "$ref": "#/$defs/color"
+        },
+        "blue": {
+          "$ref": "#/$defs/color"
+        },
+        "purple": {
+          "$ref": "#/$defs/color"
+        },
+        "pink": {
+          "$ref": "#/$defs/color"
+        }
+      },
+      "required": [
+        "red",
+        "orange",
+        "yellow",
+        "green",
+        "teal",
+        "blue",
+        "purple",
+        "pink"
+      ],
+      "additionalProperties": false,
+      "description": "Hue index 1..8 in this order; index 0 is neutral and resolves to text-2."
+    },
+    "overrides": {
+      "type": "object",
+      "propertyNames": {
+        "enum": [
+          "bg",
+          "bg-app",
+          "bg-side",
+          "surface",
+          "surface-2",
+          "raise",
+          "line",
+          "track",
+          "text",
+          "text-2",
+          "muted",
+          "off",
+          "accent",
+          "on-accent",
+          "ok",
+          "warn",
+          "error",
+          "hue-red",
+          "hue-red-fill",
+          "hue-red-edge",
+          "hue-red-on",
+          "hue-orange",
+          "hue-orange-fill",
+          "hue-orange-edge",
+          "hue-orange-on",
+          "hue-yellow",
+          "hue-yellow-fill",
+          "hue-yellow-edge",
+          "hue-yellow-on",
+          "hue-green",
+          "hue-green-fill",
+          "hue-green-edge",
+          "hue-green-on",
+          "hue-teal",
+          "hue-teal-fill",
+          "hue-teal-edge",
+          "hue-teal-on",
+          "hue-blue",
+          "hue-blue-fill",
+          "hue-blue-edge",
+          "hue-blue-on",
+          "hue-purple",
+          "hue-purple-fill",
+          "hue-purple-edge",
+          "hue-purple-on",
+          "hue-pink",
+          "hue-pink-fill",
+          "hue-pink-edge",
+          "hue-pink-on"
+        ]
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/color"
+      },
+      "description": "Replaces any resolved colour (derived or not) before snapping."
+    },
+    "default-wallpaper": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1,
+      "description": "Suggested wallpaper, used until the user picks one (SPEC 6.7)."
+    }
+  },
+  "required": [
+    "format",
+    "id",
+    "name",
+    "scheme",
+    "switches",
+    "neutrals",
+    "accent",
+    "on-accent",
+    "status",
+    "hues"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "color": {
+      "type": "string",
+      "pattern": "^#[0-9a-f]{6}$",
+      "description": "Lowercase #rrggbb, 8-bit sRGB."
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{0,31}$"
+    },
+    "switches": {
+      "type": "object",
+      "description": "Character switches (SPEC 6.8). A value's position in its enum is its index in the theme section \"sw\" array.",
+      "properties": {
+        "tile-style": {
+          "enum": [
+            "glyph",
+            "tinted"
+          ]
+        },
+        "radius": {
+          "enum": [
+            "sharp",
+            "soft",
+            "round"
+          ]
+        },
+        "bar-style": {
+          "enum": [
+            "segmented",
+            "solid"
+          ]
+        },
+        "typeface": {
+          "enum": [
+            "geist",
+            "alexandria"
+          ]
+        }
+      },
+      "required": [
+        "tile-style",
+        "radius",
+        "bar-style",
+        "typeface"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

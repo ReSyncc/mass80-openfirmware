@@ -1,0 +1,13 @@
+{
+ "params": {
+  "id": "graphite"
+ },
+ "error": {
+  "code": -32602,
+  "message": "theme \"graphite\" is built in and cannot be deleted",
+  "data": {
+   "key": "id",
+   "reason": "builtin"
+  }
+ }
+}

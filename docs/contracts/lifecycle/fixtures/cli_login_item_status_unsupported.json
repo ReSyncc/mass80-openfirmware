@@ -1,0 +1,16 @@
+{
+ "argv": [
+  "login-item",
+  "status",
+  "--json"
+ ],
+ "exit_code": 0,
+ "stdout_json": {
+  "supported": false,
+  "enabled": false,
+  "path": null,
+  "program": null,
+  "health": "unsupported",
+  "mechanism": null
+ }
+}

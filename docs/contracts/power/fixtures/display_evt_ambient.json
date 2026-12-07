@@ -1,0 +1,10 @@
+{
+ "chan": 6,
+ "kind": 2,
+ "method": 4,
+ "payload": {
+  "state": "ambient",
+  "why": "static_watchdog",
+  "t_ms": 123456
+ }
+}

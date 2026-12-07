@@ -1,0 +1,12 @@
+menu "MASS80 safe mode"
+
+    config M80_SAFEMODE_DEBUG
+        bool "Test build: crash / hang injection hooks"
+        default n
+        help
+            Compiles the start-up debug hooks (safemode.h SAFEMODE_DEBUG_POINT) that the emulator tests arm through
+            RTC memory to abort or hang the firmware at a chosen stage (before the display, during the SD mount,
+            after the USB switch, in the link or UI task, in safe mode). Only for the test profile
+            (firmware/build.sh test, sdkconfig.test); never enable it in an image meant for hardware.
+
+endmenu

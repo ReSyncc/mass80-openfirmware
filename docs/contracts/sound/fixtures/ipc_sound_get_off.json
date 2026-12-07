@@ -1,0 +1,22 @@
+{
+  "params": null,
+  "result": {
+    "enabled": false,
+    "level_bar": true,
+    "capability": {
+      "level": "full",
+      "reason": null,
+      "message": null,
+      "source": "macos",
+      "volume": true,
+      "mute": true,
+      "microphone": true
+    },
+    "output": null,
+    "input": null,
+    "device": {
+      "on": false,
+      "requests": 0
+    }
+  }
+}

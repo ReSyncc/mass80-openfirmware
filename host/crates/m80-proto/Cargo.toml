@@ -1,0 +1,25 @@
+[package]
+name = "m80-proto"
+description = "M80 Link protocol v1: COBS framing, CRC-16, canonical CBOR and typed messages (no_std + alloc)."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+default = ["std"]
+# `std` only adds `std::error::Error` impls via `core::error::Error` re-export; the crate itself needs `alloc`.
+std = ["minicbor/std"]
+
+[dependencies]
+minicbor.workspace = true
+# Already a dependency of minicbor's `half` feature; used directly for shortest-float selection.
+half = { version = "2.4", default-features = false }
+
+[dev-dependencies]
+proptest.workspace = true
+serde_json.workspace = true

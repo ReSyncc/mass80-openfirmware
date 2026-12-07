@@ -1,0 +1,46 @@
+{
+ "glyph_set": "ascii-plus",
+ "spec": "U+0020-007E,U+00B0,U+00B7,U+2014",
+ "cases": [
+  {
+   "typed": "Mute",
+   "built": "Mute"
+  },
+  {
+   "typed": "Lights",
+   "built": "Lights"
+  },
+  {
+   "typed": "Temp 45°C · OK —",
+   "built": "Temp 45°C · OK —"
+  },
+  {
+   "typed": "Café",
+   "built": "Caf?"
+  },
+  {
+   "typed": "Standup 9:30",
+   "built": "Standup 9:30"
+  },
+  {
+   "typed": "日本語",
+   "built": "???"
+  },
+  {
+   "typed": "Play 🎵",
+   "built": "Play ?"
+  },
+  {
+   "typed": "é",
+   "built": "e?"
+  },
+  {
+   "typed": "Sign‑off",
+   "built": "Sign?off"
+  },
+  {
+   "typed": "",
+   "built": ""
+  }
+ ]
+}

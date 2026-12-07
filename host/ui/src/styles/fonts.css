@@ -1,0 +1,23 @@
+/* Bundled variable fonts (design/assets/fonts, SIL OFL 1.1). Local files only, no network fetch.
+   Hand-written; tokens.css is generated and does not declare @font-face. */
+@font-face {
+  font-family: "Geist";
+  src: url("../assets/fonts/geist/Geist-Variable.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "Geist Mono";
+  src: url("../assets/fonts/geistmono/GeistMono-Variable.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "Alexandria";
+  src: url("../assets/fonts/alexandria/Alexandria-Variable.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: block;
+}

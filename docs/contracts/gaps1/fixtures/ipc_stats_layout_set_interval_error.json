@@ -1,0 +1,12 @@
+{
+ "params": {
+  "interval_ms": 1500
+ },
+ "error": {
+  "code": -32602,
+  "message": "interval_ms must be 1000, 2000 or 5000",
+  "data": {
+   "key": "interval_ms"
+  }
+ }
+}

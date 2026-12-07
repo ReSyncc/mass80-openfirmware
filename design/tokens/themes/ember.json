@@ -1,0 +1,44 @@
+{
+  "format": 1,
+  "id": "ember",
+  "name": "Ember",
+  "scheme": "dark",
+  "switches": {
+    "tile-style": "tinted",
+    "radius": "soft",
+    "bar-style": "segmented",
+    "typeface": "geist"
+  },
+  "neutrals": {
+    "bg": "#0b0706",
+    "bg-app": "#0f0a08",
+    "bg-side": "#130d0a",
+    "surface": "#1a1310",
+    "surface-2": "#241a15",
+    "raise": "#3a2a22",
+    "line": "#35271f",
+    "track": "#2c201a",
+    "text": "#f8efe8",
+    "text-2": "#dccabd",
+    "muted": "#a8958a",
+    "off": "#7a695f"
+  },
+  "accent": "#ff7d4d",
+  "on-accent": "#1c0a03",
+  "status": {
+    "ok": "#3ddc84",
+    "warn": "#ffb02e",
+    "error": "#ff5f57"
+  },
+  "hues": {
+    "red": "#ff6b5e",
+    "orange": "#ffa04d",
+    "yellow": "#ffd166",
+    "green": "#9bd67a",
+    "teal": "#6fd3b8",
+    "blue": "#7fb7e8",
+    "purple": "#c59bf0",
+    "pink": "#ff8fb0"
+  },
+  "default-wallpaper": "tide"
+}

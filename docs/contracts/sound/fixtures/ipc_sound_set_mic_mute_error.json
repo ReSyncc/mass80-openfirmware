@@ -1,0 +1,13 @@
+{
+  "params": {
+    "muted": true
+  },
+  "error": {
+    "code": -32602,
+    "message": "there is no microphone",
+    "data": {
+      "key": "muted",
+      "reason": "no_microphone"
+    }
+  }
+}

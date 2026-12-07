@@ -1,0 +1,41 @@
+{
+ "params": {
+  "source": {
+   "kind": "file",
+   "path": "/Users/me/m80/firmware/build-hw/m80fw.bin"
+  }
+ },
+ "result": {
+  "source": {
+   "kind": "file",
+   "path": "/Users/me/m80/firmware/build-hw/m80fw.bin"
+  },
+  "image": {
+   "source": "file",
+   "project": "m80fw",
+   "version": "0.3.0",
+   "build": "9f8e7d6c5b4a3928-hw",
+   "sha256": "f484ce39bfcd3a35cac8ecf4683e6b3912973f4e50f94bf65f2a69d10fcbc0e2",
+   "size": 1123456,
+   "idf": "v5.5.1",
+   "built": "Nov 14 2026 09:32:00",
+   "path": "/Users/me/m80/firmware/build-hw/m80fw.bin"
+  },
+  "keyboard": {
+   "device_id": "a1b2c3d4e5f6",
+   "linked": true,
+   "fw": "m80fw",
+   "fw_ver": "0.3.0",
+   "build": "1a2b3c4d5e6f7a8b-hw",
+   "console": false,
+   "recorded": true
+  },
+  "verdict": "same_version",
+  "route": "command",
+  "refusals": [],
+  "notes": [
+   "file_source",
+   "same_version"
+  ]
+ }
+}

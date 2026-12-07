@@ -1,0 +1,198 @@
+{
+ "rule": "none without a bundled image or a linked m80fw keyboard whose fw_ver parses; then by version (numbers compared as integers); equal versions: up_to_date when the builds are equal, else same_version (also when the installed build is unknown)",
+ "cases": [
+  {
+   "name": "newer",
+   "bundled": {
+    "version": "0.3.0",
+    "build": "1a2b3c4d5e6f7a8b-hw"
+   },
+   "keyboard": {
+    "device_id": "a1b2c3d4e5f6",
+    "linked": true,
+    "fw": "m80fw",
+    "fw_ver": "0.2.0",
+    "build": "e82efec393f8f089-hw",
+    "console": false,
+    "recorded": true
+   },
+   "offer": "update"
+  },
+  {
+   "name": "same_build",
+   "bundled": {
+    "version": "0.3.0",
+    "build": "1a2b3c4d5e6f7a8b-hw"
+   },
+   "keyboard": {
+    "device_id": "a1b2c3d4e5f6",
+    "linked": true,
+    "fw": "m80fw",
+    "fw_ver": "0.3.0",
+    "build": "1a2b3c4d5e6f7a8b-hw",
+    "console": false,
+    "recorded": true
+   },
+   "offer": "up_to_date"
+  },
+  {
+   "name": "same_version_other_build",
+   "bundled": {
+    "version": "0.3.0",
+    "build": "1a2b3c4d5e6f7a8b-hw"
+   },
+   "keyboard": {
+    "device_id": "a1b2c3d4e5f6",
+    "linked": true,
+    "fw": "m80fw",
+    "fw_ver": "0.3.0",
+    "build": "9f8e7d6c5b4a3928-hw",
+    "console": false,
+    "recorded": true
+   },
+   "offer": "same_version"
+  },
+  {
+   "name": "same_version_build_unknown",
+   "bundled": {
+    "version": "0.3.0",
+    "build": "1a2b3c4d5e6f7a8b-hw"
+   },
+   "keyboard": {
+    "device_id": "a1b2c3d4e5f6",
+    "linked": true,
+    "fw": "m80fw",
+    "fw_ver": "0.3.0",
+    "build": null,
+    "console": false,
+    "recorded": true
+   },
+   "offer": "same_version"
+  },
+  {
+   "name": "older",
+   "bundled": {
+    "version": "0.3.0",
+    "build": "1a2b3c4d5e6f7a8b-hw"
+   },
+   "keyboard": {
+    "device_id": "a1b2c3d4e5f6",
+    "linked": true,
+    "fw": "m80fw",
+    "fw_ver": "0.4.0",
+    "build": "5d6e7f8091a2b3c4-hw",
+    "console": false,
+    "recorded": true
+   },
+   "offer": "older"
+  },
+  {
+   "name": "minor_and_patch_numeric",
+   "bundled": {
+    "version": "0.10.0",
+    "build": "1a2b3c4d5e6f7a8b-hw"
+   },
+   "keyboard": {
+    "device_id": "a1b2c3d4e5f6",
+    "linked": true,
+    "fw": "m80fw",
+    "fw_ver": "0.9.12",
+    "build": null,
+    "console": false,
+    "recorded": true
+   },
+   "offer": "update"
+  },
+  {
+   "name": "no_bundled",
+   "bundled": null,
+   "keyboard": {
+    "device_id": "a1b2c3d4e5f6",
+    "linked": true,
+    "fw": "m80fw",
+    "fw_ver": "0.2.0",
+    "build": "e82efec393f8f089-hw",
+    "console": false,
+    "recorded": true
+   },
+   "offer": "none"
+  },
+  {
+   "name": "no_keyboard",
+   "bundled": {
+    "version": "0.3.0",
+    "build": "1a2b3c4d5e6f7a8b-hw"
+   },
+   "keyboard": null,
+   "offer": "none"
+  },
+  {
+   "name": "not_linked",
+   "bundled": {
+    "version": "0.3.0",
+    "build": "1a2b3c4d5e6f7a8b-hw"
+   },
+   "keyboard": {
+    "device_id": "a1b2c3d4e5f6",
+    "linked": false,
+    "fw": "m80fw",
+    "fw_ver": "0.2.0",
+    "build": "e82efec393f8f089-hw",
+    "console": true,
+    "recorded": true
+   },
+   "offer": "none"
+  },
+  {
+   "name": "not_linked_same_build",
+   "bundled": {
+    "version": "0.3.0",
+    "build": "1a2b3c4d5e6f7a8b-hw"
+   },
+   "keyboard": {
+    "device_id": "a1b2c3d4e5f6",
+    "linked": false,
+    "fw": "m80fw",
+    "fw_ver": "0.3.0",
+    "build": "1a2b3c4d5e6f7a8b-hw",
+    "console": true,
+    "recorded": true
+   },
+   "offer": "none"
+  },
+  {
+   "name": "installed_unparsable",
+   "bundled": {
+    "version": "0.3.0",
+    "build": "1a2b3c4d5e6f7a8b-hw"
+   },
+   "keyboard": {
+    "device_id": "a1b2c3d4e5f6",
+    "linked": true,
+    "fw": "m80fw",
+    "fw_ver": "0.2.0-dev",
+    "build": null,
+    "console": false,
+    "recorded": true
+   },
+   "offer": "none"
+  },
+  {
+   "name": "not_m80fw",
+   "bundled": {
+    "version": "0.3.0",
+    "build": "1a2b3c4d5e6f7a8b-hw"
+   },
+   "keyboard": {
+    "device_id": "a1b2c3d4e5f6",
+    "linked": true,
+    "fw": "smartKeyboard",
+    "fw_ver": "0.13.4",
+    "build": null,
+    "console": false,
+    "recorded": true
+   },
+   "offer": "none"
+  }
+ ]
+}

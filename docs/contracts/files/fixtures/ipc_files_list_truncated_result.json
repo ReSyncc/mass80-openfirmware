@@ -1,0 +1,17 @@
+{
+ "entries": [
+  {
+   "name": "a.txt",
+   "size": 3,
+   "dir": false,
+   "mtime": 1794441600
+  },
+  {
+   "name": "b.txt",
+   "size": 5,
+   "dir": false,
+   "mtime": 1794528487
+  }
+ ],
+ "truncated": true
+}

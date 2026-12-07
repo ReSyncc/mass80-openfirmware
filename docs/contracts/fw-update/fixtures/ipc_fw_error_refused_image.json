@@ -1,0 +1,40 @@
+{
+ "method": "fw.start",
+ "params": {
+  "source": {
+   "kind": "file",
+   "path": "/Users/me/m80/firmware/build-hw/m80fw.bin"
+  },
+  "confirm": {
+   "sha256": "04dacefa1bff0d84289c49e2a12d75640bc65964e9b320cbbd0de33654f2a060",
+   "device_id": "a1b2c3d4e5f6"
+  }
+ },
+ "error": {
+  "code": -32010,
+  "message": "This firmware is for another chip.",
+  "data": {
+   "kind": "refused",
+   "refusals": [
+    {
+     "kind": "image_chip",
+     "text": "This firmware is for another chip.",
+     "next": "Use an m80fw image built for this keyboard.",
+     "detail": "chip id 0xd, not ESP32-P4 (0x12)"
+    },
+    {
+     "kind": "image_flash_header",
+     "text": "This firmware is set up for another flash chip.",
+     "next": "Use an m80fw image built with firmware/build.sh hw.",
+     "detail": "header size_mb 16; expected 8 MB, dio, 40 MHz"
+    },
+    {
+     "kind": "manifest_missing",
+     "text": "The firmware’s manifest (m80fw.bin.json) is missing.",
+     "next": "Make it with tools/hw/preflight.sh --manifest and keep it next to the image.",
+     "detail": "m80fw.bin.json not found"
+    }
+   ]
+  }
+ }
+}

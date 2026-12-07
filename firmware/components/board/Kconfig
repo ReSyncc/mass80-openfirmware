@@ -1,0 +1,28 @@
+menu "MASS80 board"
+
+    choice M80_BOARD_USB_PHY
+        prompt "USB connector: FSLS PHY for the full-speed OTG core"
+        default M80_BOARD_USB_PHY0
+        help
+            Which of the ESP32-P4's two full-speed PHYs the USB connector is wired to; the USB CDC transport routes
+            USB_OTG11 (TinyUSB rhport 0) there before starting TinyUSB (board_usb.c). Only used by the hardware
+            profile (M80_LINK_TRANSPORT_USB_CDC).
+
+            The answer is INFERRED from the stock firmware, which swaps the PHYs (LP_SYS.USB_CTRL
+            sw_hw_usb_phy_sel = sw_usb_phy_sel = 1, USB-Serial-JTAG pads off) right before it starts TinyUSB; it has
+            not been verified on hardware (re/FINDINGS.md section 8).
+
+        config M80_BOARD_USB_PHY0
+            bool "PHY 0 (GPIO24/25), as the stock firmware routes it"
+            help
+                USB_OTG11 on PHY 0, USB-Serial-JTAG moved to PHY 1 with its pads disabled.
+
+        config M80_BOARD_USB_PHY1
+            bool "PHY 1 (GPIO26/27), the chip's default routing"
+            help
+                No routing change: USB-Serial-JTAG stays on PHY 0 (GPIO24/25), USB_OTG11 on PHY 1. Not for the
+                MASS80: GPIO27 is the LCD reset there (both vendor builds drive it as one; re/FINDINGS.md 10.2 (b)),
+                so it cannot be a USB data line. Kept for other boards / experiments only.
+    endchoice
+
+endmenu

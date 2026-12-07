@@ -1,0 +1,10 @@
+# m80fw partition table: byte-identical to the vendor's (third_party/vendor_rom/partition-table.bin, which is also
+# what the real unit holds at 0x8000 -- re/FINDINGS.md section 9) and to emu/flash.py's; tests/test_flash_layout.py
+# compares all three. m80fw is only ever written to `factory`; the table and the bootloader are never touched.
+# ESP-IDF's app_check_size build step fails the build if m80fw.bin is larger than `factory`.
+# Name,   Type, SubType,  Offset,   Size
+nvs,      data, nvs,      0x9000,   0x6000
+phy_init, data, phy,      0xf000,   0x1000
+factory,  app,  factory,  0x10000,  0x500000
+storage,  data, spiffs,   0x510000, 0x100000
+coredump, data, coredump, 0x610000, 0x10000

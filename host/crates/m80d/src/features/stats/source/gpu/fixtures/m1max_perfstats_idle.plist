@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Alloc system memory</key>
+	<integer>7759151104</integer>
+	<key>Allocated PB Size</key>
+	<integer>119275520</integer>
+	<key>Device Utilization %</key>
+	<integer>94</integer>
+	<key>In use system memory</key>
+	<integer>1379598336</integer>
+	<key>In use system memory (driver)</key>
+	<integer>0</integer>
+	<key>Renderer Utilization %</key>
+	<integer>91</integer>
+	<key>SplitSceneCount</key>
+	<integer>0</integer>
+	<key>TiledSceneBytes</key>
+	<integer>2588672</integer>
+	<key>Tiler Utilization %</key>
+	<integer>92</integer>
+	<key>lastRecoveryTime</key>
+	<integer>0</integer>
+	<key>recoveryCount</key>
+	<integer>0</integer>
+</dict>
+</plist>

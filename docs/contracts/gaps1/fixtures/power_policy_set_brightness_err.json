@@ -1,0 +1,9 @@
+{
+ "chan": 6,
+ "kind": 3,
+ "method": 2,
+ "payload": {
+  "code": 2,
+  "msg": "brightness"
+ }
+}

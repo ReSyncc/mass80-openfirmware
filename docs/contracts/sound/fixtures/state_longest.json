@@ -1,0 +1,15 @@
+{
+  "chan": 9,
+  "kind": 0,
+  "method": 1,
+  "payload": {
+    "on": true,
+    "hud": true,
+    "name": "éééééééééééééééééééééééééééééééé",
+    "vol": 100,
+    "muted": true,
+    "mic": true,
+    "mic_muted": true,
+    "mic_use": true
+  }
+}

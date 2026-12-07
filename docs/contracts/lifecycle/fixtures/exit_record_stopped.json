@@ -1,0 +1,13 @@
+{
+ "v": 1,
+ "pid": 4246,
+ "version": "0.2.0",
+ "started_ms": 1794528614000,
+ "ended_ms": 1794535814000,
+ "code": 0,
+ "reason": "stopped",
+ "message": "stopped on request (service.stop)",
+ "file": null,
+ "line": null,
+ "holder_pid": null
+}

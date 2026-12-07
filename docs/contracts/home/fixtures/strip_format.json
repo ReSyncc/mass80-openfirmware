@@ -1,0 +1,162 @@
+{
+  "cases": [
+    {
+      "key": "cpu",
+      "stats": {
+        "cpu": 0
+      },
+      "text": "0%"
+    },
+    {
+      "key": "cpu",
+      "stats": {
+        "cpu": 4
+      },
+      "text": "0%"
+    },
+    {
+      "key": "cpu",
+      "stats": {
+        "cpu": 5
+      },
+      "text": "1%"
+    },
+    {
+      "key": "cpu",
+      "stats": {
+        "cpu": 123
+      },
+      "text": "12%"
+    },
+    {
+      "key": "cpu",
+      "stats": {
+        "cpu": 995
+      },
+      "text": "100%"
+    },
+    {
+      "key": "cpu",
+      "stats": {
+        "cpu": 1000
+      },
+      "text": "100%"
+    },
+    {
+      "key": "gpu",
+      "stats": {
+        "gpu": 87
+      },
+      "text": "9%"
+    },
+    {
+      "key": "cpu_temp",
+      "stats": {
+        "cpu_temp": 455
+      },
+      "text": "46°"
+    },
+    {
+      "key": "cpu_temp",
+      "stats": {
+        "cpu_temp": 454
+      },
+      "text": "45°"
+    },
+    {
+      "key": "cpu_temp",
+      "stats": {
+        "cpu_temp": -45
+      },
+      "text": "-4°"
+    },
+    {
+      "key": "cpu_temp",
+      "stats": {
+        "cpu_temp": -50
+      },
+      "text": "-5°"
+    },
+    {
+      "key": "cpu_temp",
+      "stats": {
+        "cpu_temp": 1234
+      },
+      "text": "123°"
+    },
+    {
+      "key": "gpu_temp",
+      "stats": {
+        "gpu_temp": 612
+      },
+      "text": "61°"
+    },
+    {
+      "key": "mem",
+      "stats": {
+        "mem_used": 8100,
+        "mem_total": 32768
+      },
+      "text": "25%"
+    },
+    {
+      "key": "mem",
+      "stats": {
+        "mem_used": 16384,
+        "mem_total": 32768
+      },
+      "text": "50%"
+    },
+    {
+      "key": "mem",
+      "stats": {
+        "mem_used": 1,
+        "mem_total": 3
+      },
+      "text": "33%"
+    },
+    {
+      "key": "mem",
+      "stats": {
+        "mem_used": 32768,
+        "mem_total": 32768
+      },
+      "text": "100%"
+    },
+    {
+      "key": "gpu_mem",
+      "stats": {
+        "gpu_mem_used": 3072,
+        "gpu_mem_total": 8192
+      },
+      "text": "38%"
+    },
+    {
+      "key": "cpu",
+      "stats": {},
+      "text": "—"
+    },
+    {
+      "key": "mem",
+      "stats": {
+        "mem_used": 5,
+        "mem_total": 0
+      },
+      "text": "—"
+    },
+    {
+      "key": "mem",
+      "stats": {
+        "mem_used": 5
+      },
+      "text": "—"
+    },
+    {
+      "key": "gpu_temp",
+      "stats": {
+        "cpu_temp": 400
+      },
+      "text": "—"
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+[package]
+name = "m80d"
+description = "Background service for the MASS80 screen module: link, time sync, system stats, files, plugins, local IPC."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+
+# The workspace lints (`unsafe_code` is `deny`): the per-platform FFI modules opt in with
+# `#[allow(unsafe_code)]` — GPU statistics (src/features/stats/source/gpu.rs), the power feature's idle
+# sources (src/features/power/idle/{macos,windows}.rs), the Deck executors (src/features/deck/exec/{macos,windows}.rs),
+# the media feature's macOS source (src/features/media/macos_sys.rs), the sound feature's sources
+# (src/features/sound/{macos_sys,windows}.rs), the lifecycle feature's process code
+# (src/features/lifecycle/{macos,windows}.rs) and the fw feature's lock probe and sleep assertion
+# (src/features/fw/{macos,windows}.rs); everything else in m80d stays unsafe-free.
+[lints.rust]
+unsafe_code = "deny"
+missing_debug_implementations = "warn"
+
+[lints.clippy]
+dbg_macro = "warn"
+todo = "warn"
+
+[[bin]]
+name = "m80d"
+path = "src/main.rs"
+
+[features]
+default = ["serial"]
+# USB serial transport (tokio-serial). Without it only tcp:// endpoints work.
+serial = ["m80-link/serial"]
+# Placeholder for the WASM plugin runtime (see m80-plugin/src/wasm.rs).
+wasm = ["m80-plugin/wasm"]
+
+[dependencies]
+m80-proto = { workspace = true, features = ["std"] }
+m80-link.workspace = true
+m80-plugin.workspace = true
+m80-ipc.workspace = true
+tokio = { workspace = true, features = ["rt", "net", "io-util", "sync", "time", "macros", "signal", "fs"] }
+tokio-util.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+sha2.workspace = true
+clap.workspace = true
+toml.workspace = true
+sysinfo.workspace = true
+chrono.workspace = true
+iana-time-zone.workspace = true
+getrandom = "0.4"
+# The image pipeline (docs/contracts/imaging/; Quick Actions icons, docs/contracts/deck/ request 14).
+m80-image.workspace = true
+# The macOS now-playing read helper (docs/contracts/media/ "The helper").
+m80-np-helper = { path = "../m80-np-helper" }
+# The firmware-update guard, the only code that talks to the keyboard's ROM downloader (docs/contracts/fw-update/).
+m80-flash.workspace = true
+
+# GPU statistics FFI (features/stats/source/gpu/): the same crate versions sysinfo already uses.
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2-core-foundation = { version = "0.3.2", default-features = false, features = ["std", "CFBase", "CFArray", "CFDictionary", "CFNumber", "CFString"] }
+objc2-io-kit = { version = "0.3.2", default-features = false, features = ["std", "libc"] }
+libc = "0.2"
+
+[target.'cfg(windows)'.dependencies]
+# GPU statistics; the media feature's Windows source (GSMTC: Foundation, Media_Control, Storage_Streams); the sound
+# feature's Windows source (endpoints and sessions: Win32_Media_Audio ... Win32_Devices_FunctionDiscovery; windows 0.62
+# has no "implement" feature, its #[implement] comes with windows-core).
+windows = { version = "0.62", features = [
+    "Win32_Foundation",
+    "Win32_System_LibraryLoader",
+    "Wdk_Graphics_Direct3D",
+    "Foundation",
+    "Media_Control",
+    "Storage_Streams",
+    "Win32_Media_Audio",
+    "Win32_Media_Audio_Endpoints",
+    "Win32_System_Com",
+    "Win32_System_Com_StructuredStorage",
+    "Win32_System_Variant",
+    "Win32_UI_Shell_PropertiesSystem",
+    "Win32_Devices_FunctionDiscovery",
+] }
+# Power feature, Windows idle source (src/features/power/idle/windows.rs); the Deck executor's ShellExecuteW
+# (Win32_UI_Shell, src/features/deck/exec/windows.rs); the lifecycle feature (Win32_System_Console,
+# src/features/lifecycle/windows.rs); the fw feature's sleep assertion and lock probe (Win32_System_Power,
+# Win32_System_RemoteDesktop, src/features/fw/windows.rs).
+windows-sys = { version = "0.61", features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Gdi",
+    "Win32_System_Console",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Power",
+    "Win32_System_RemoteDesktop",
+    "Win32_System_SystemInformation",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["rt", "macros", "time", "test-util", "io-util", "net"] }
+tempfile.workspace = true
+m80-ipc.workspace = true
+# The guard's fakes (FakeChip, FakePorts, ...) for the fw feature's tests.
+m80-flash = { workspace = true, features = ["fake"] }
+
+[target.'cfg(target_os = "macos")'.dev-dependencies]
+# Recorded property-list fixtures are parsed through CoreFoundation in the macOS tests.
+objc2-core-foundation = { version = "0.3.2", default-features = false, features = ["CFData", "CFError", "CFPropertyList"] }

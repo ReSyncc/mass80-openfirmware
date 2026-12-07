@@ -1,0 +1,9 @@
+{
+  "chan": 8,
+  "kind": 1,
+  "method": 2,
+  "payload": {
+    "ok": false,
+    "reason": "not supported"
+  }
+}

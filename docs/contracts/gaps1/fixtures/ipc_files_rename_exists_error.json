@@ -1,0 +1,15 @@
+{
+ "params": {
+  "from": "/notes.txt",
+  "to": "/pictures/desk.jpg"
+ },
+ "error": {
+  "code": -32001,
+  "message": "device error: to: already exists (bad payload (2))",
+  "data": {
+   "device_code": 2,
+   "device_error": "bad payload",
+   "device_msg": "to: already exists"
+  }
+ }
+}

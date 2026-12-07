@@ -1,0 +1,85 @@
+{
+  "lines": [
+    {
+      "line": "{\"v\":1,\"type\":\"hello\",\"pid\":4242}",
+      "kind": "hello",
+      "now": null
+    },
+    {
+      "line": "{\"v\":1,\"type\":\"state\",\"app\":{\"bundle_id\":\"com.apple.Music\",\"pid\":812},\"playing\":true,\"title\":\"Weightless\",\"artist\":\"Marconi Union\",\"album\":\"Weightless\",\"duration_ms\":480000,\"elapsed_ms\":61000,\"rate\":1,\"at_unix_ms\":1794500000000,\"artwork\":{\"id\":\"a1\",\"mime\":\"image/jpeg\",\"len\":22},\"artwork_b64\":\"/9j/4GV4YW1wbGUganBlZyBieXRlcw==\"}",
+      "kind": "state",
+      "now": {
+        "app_id": "com.apple.Music",
+        "playing": true,
+        "title": "Weightless",
+        "artist": "Marconi Union",
+        "album": "Weightless",
+        "duration_ms": 480000,
+        "position_ms": 61000,
+        "at_ms": 1794500000000,
+        "rate": 1.0,
+        "artwork": {
+          "id": "a1",
+          "mime": "image/jpeg",
+          "bytes": 22
+        }
+      }
+    },
+    {
+      "line": "{\"v\":1,\"type\":\"state\",\"app\":{\"bundle_id\":\"com.apple.Music\"},\"playing\":false,\"title\":\"Weightless\",\"artist\":\"Marconi Union\",\"album\":\"Weightless\",\"duration_ms\":480000,\"elapsed_ms\":95500,\"rate\":0,\"at_unix_ms\":1794500040000,\"artwork\":{\"id\":\"a1\",\"mime\":\"image/jpeg\",\"len\":22}}",
+      "kind": "state",
+      "now": {
+        "app_id": "com.apple.Music",
+        "playing": false,
+        "title": "Weightless",
+        "artist": "Marconi Union",
+        "album": "Weightless",
+        "duration_ms": 480000,
+        "position_ms": 95500,
+        "at_ms": 1794500040000,
+        "rate": 0.0,
+        "artwork": {
+          "id": "a1",
+          "mime": "image/jpeg",
+          "bytes": 22
+        }
+      }
+    },
+    {
+      "line": "{\"v\":1,\"type\":\"state\",\"app\":{\"bundle_id\":\"com.apple.WebKit.GPU\",\"parent_bundle_id\":\"com.apple.Safari\"},\"playing\":true,\"title\":\"Night radio\",\"artwork\":{\"id\":\"w9\",\"mime\":\"image/tiff\"}}",
+      "kind": "state",
+      "now": {
+        "app_id": "com.apple.Safari",
+        "playing": true,
+        "title": "Night radio",
+        "artist": null,
+        "album": null,
+        "duration_ms": null,
+        "position_ms": null,
+        "at_ms": null,
+        "rate": null,
+        "artwork": null
+      }
+    },
+    {
+      "line": "{\"v\":1,\"type\":\"none\"}",
+      "kind": "none",
+      "now": null
+    },
+    {
+      "line": "{\"v\":1,\"type\":\"error\",\"error\":\"MediaRemote symbols missing\"}",
+      "kind": "error",
+      "now": null
+    },
+    {
+      "line": "{\"v\":1,\"type\":\"lyrics\",\"text\":\"a newer helper\"}",
+      "kind": "ignored",
+      "now": null
+    },
+    {
+      "line": "not json",
+      "kind": "ignored",
+      "now": null
+    }
+  ]
+}

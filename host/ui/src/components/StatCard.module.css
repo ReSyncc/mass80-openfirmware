@@ -1,0 +1,66 @@
+/* design/components/desktop/stat-card.md. Every part is Geist Mono. `tinted` cards: hue fill, no rim, padding 10 16,
+   corners `radius.card`, 80 high, 8 apart; `glyph` rows: a hue square, hairlines between rows, 85 high (72 for the first).
+   The tile style is the `data-tile` attribute of <html>. Tokens only. */
+.card {
+  --bar-lit: var(--hue);
+  --bar-track: var(--hue-edge);
+  position: relative;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-rows: 16px 28px 6px;
+  row-gap: 4px;
+  height: 80px;
+  padding: 10px var(--m80-space-4);
+  border-radius: var(--m80-radius-card);
+  background: var(--hue-fill);
+  font-family: var(--m80-font-mono);
+}
+.head { display: flex; align-items: center; gap: var(--m80-space-2); height: 16px; min-width: 0; font-size: var(--m80-type-desktop-caption-size); line-height: 16px; font-weight: var(--m80-weight-medium); text-transform: uppercase; letter-spacing: var(--m80-type-mono-s-tracking); white-space: nowrap; }
+.square { display: none; flex: none; width: 8px; height: 8px; border-radius: 2px; background: var(--hue); }
+.label { color: var(--hue); }
+.note { margin-left: auto; display: inline-flex; align-items: center; gap: var(--m80-space-2); color: var(--m80-muted); }
+.warnDot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--m80-warn); }
+.valueLine { display: flex; align-items: baseline; gap: var(--m80-space-1); height: 28px; color: var(--m80-text); }
+.value { font-size: var(--m80-type-desktop-title-size); line-height: 28px; letter-spacing: var(--m80-type-desktop-title-tracking); font-weight: var(--m80-weight-medium); }
+.unit { font-size: var(--m80-type-desktop-body-size); line-height: var(--m80-type-desktop-body-line); letter-spacing: 0; font-weight: var(--m80-weight-medium); color: var(--m80-muted); }
+.bar { margin-top: 2px; }
+
+/* waiting and absent: a dash in muted, track only */
+.waiting .value, .absent .value { color: var(--m80-muted); }
+/* stale: the last values in muted, the bar lit in muted */
+.stale { --bar-lit: var(--m80-muted); }
+.stale .value, .stale .arrow { color: var(--m80-muted); }
+
+/* network: the value line is 12 below the label line, the bottom padding 14; no bar */
+.network { grid-template-rows: 16px 28px; row-gap: 12px; padding-bottom: 14px; }
+.rates { display: grid; grid-template-columns: 144px 1fr; align-items: baseline; }
+.rate { display: flex; align-items: center; gap: var(--m80-space-2); height: 28px; color: var(--m80-text); }
+.rate .unit { align-self: baseline; padding-top: 0; }
+.rate .value, .rate .unit { line-height: 28px; }
+.arrow { display: inline-flex; flex: none; width: 20px; height: 20px; }
+.up .arrow { color: var(--m80-hue-orange); }
+.down .arrow { color: var(--m80-hue-teal); }
+
+/* glyph rows */
+:global([data-tile="glyph"]) .card {
+  height: 85px;
+  padding: var(--m80-space-3) 0;
+  border-radius: 0;
+  background: transparent;
+  --bar-track: var(--m80-track);
+}
+:global([data-tile="glyph"]) .card + .card { border-top: 1px solid var(--m80-line); }
+:global([data-tile="glyph"]) .card.first { height: 72px; padding-top: 0; }
+:global([data-tile="glyph"]) .square { display: block; }
+:global([data-tile="glyph"]) .head { gap: var(--m80-space-2); }
+:global([data-tile="glyph"]) .label { color: var(--m80-muted); }
+:global([data-tile="glyph"]) .stale { --bar-lit: var(--m80-muted); }
+
+/* the core strip */
+.cores { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--m80-space-3); --bar-lit: var(--hue); --bar-track: var(--m80-track); font-family: var(--m80-font-mono); }
+.cores.stale { --bar-lit: var(--m80-muted); }
+.core { display: flex; flex-direction: column; align-items: center; gap: var(--m80-space-2); min-width: 0; }
+.corePercent { height: 16px; line-height: 16px; font-size: var(--m80-type-desktop-caption-size); font-weight: var(--m80-weight-medium); color: var(--m80-text); }
+.coreBar { flex: none; }
+.coreNumber { height: 16px; line-height: 16px; font-size: var(--m80-type-desktop-caption-size); font-weight: var(--m80-weight-regular); color: var(--m80-muted); }
+.stale .corePercent { color: var(--m80-muted); }

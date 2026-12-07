@@ -1,0 +1,76 @@
+{
+ "params": {
+  "limit": 5
+ },
+ "result": {
+  "entries": [
+   {
+    "id": 57,
+    "t_ms": 1794528700000,
+    "kind": "keyboard_setting",
+    "title": "Brightness set on the keyboard",
+    "detail": "55%",
+    "data": {
+     "key": "brightness",
+     "value": 55,
+     "outcome": "ok",
+     "reason": null
+    }
+   },
+   {
+    "id": 56,
+    "t_ms": 1794528690000,
+    "kind": "transfer",
+    "title": "Sent desk.jpg to the keyboard",
+    "detail": "2.4 MB to /wallpapers",
+    "data": {
+     "xfer_id": 3,
+     "dir": "push",
+     "remote": "/wallpapers/desk.jpg",
+     "bytes": 2400000,
+     "state": "done"
+    }
+   },
+   {
+    "id": 55,
+    "t_ms": 1794528650000,
+    "kind": "display",
+    "title": "Screen woke",
+    "detail": "touch",
+    "data": {
+     "state": "on",
+     "from": "off",
+     "why": "touch"
+    }
+   },
+   {
+    "id": 54,
+    "t_ms": 1794528620000,
+    "kind": "profile_sync",
+    "title": "Profile synced to the keyboard",
+    "detail": "stats, theme",
+    "data": {
+     "rev": "0f1e2d3c4b5a6978",
+     "sections": [
+      "stats",
+      "theme"
+     ]
+    }
+   },
+   {
+    "id": 53,
+    "t_ms": 1794528614600,
+    "kind": "link",
+    "title": "Keyboard connected",
+    "detail": "USB · m80fw 0.1.0",
+    "data": {
+     "event": "linked",
+     "generation": 1,
+     "device_id": "a1b2c3d4e5f6",
+     "fw": "m80fw",
+     "fw_ver": "0.1.0"
+    }
+   }
+  ]
+ }
+}

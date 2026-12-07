@@ -1,0 +1,74 @@
+[
+ {
+  "id": "service.log_file",
+  "severity": "warning",
+  "feature": "lifecycle",
+  "lane": "lifecycle-host"
+ },
+ {
+  "id": "link.port_busy",
+  "severity": "error",
+  "feature": "lifecycle",
+  "lane": "lifecycle-problems"
+ },
+ {
+  "id": "link.port_denied",
+  "severity": "error",
+  "feature": "lifecycle",
+  "lane": "lifecycle-problems"
+ },
+ {
+  "id": "link.incompatible",
+  "severity": "error",
+  "feature": "lifecycle",
+  "lane": "lifecycle-problems"
+ },
+ {
+  "id": "devices.safe_mode",
+  "severity": "warning",
+  "feature": "devices",
+  "lane": "gaps1-core-host"
+ },
+ {
+  "id": "time.sync_refused",
+  "severity": "warning",
+  "feature": "time",
+  "lane": "gaps1-core-host"
+ },
+ {
+  "id": "files.no_card",
+  "severity": "warning",
+  "feature": "files",
+  "lane": "gaps1-files-host"
+ },
+ {
+  "id": "files.card_full",
+  "severity": "warning",
+  "feature": "files",
+  "lane": "gaps1-files-host"
+ },
+ {
+  "id": "profile.sync_failed",
+  "severity": "error",
+  "feature": "profile",
+  "lane": "gaps1-activity-host"
+ },
+ {
+  "id": "stats.disabled",
+  "severity": "info",
+  "feature": "stats",
+  "lane": "gaps1-stats-host"
+ },
+ {
+  "id": "fw.recovery",
+  "severity": "error",
+  "feature": "fw",
+  "lane": "fw-host"
+ },
+ {
+  "id": "fw.unconfirmed",
+  "severity": "warning",
+  "feature": "fw",
+  "lane": "fw-host"
+ }
+]

@@ -1,0 +1,81 @@
+{
+ "input": [
+  {
+   "id": "stats.disabled",
+   "severity": "info",
+   "title": "Stats are turned off",
+   "detail": "[stats] enabled = false in /Users/me/Library/Application Support/dev.m80.m80d/config.toml, so the keyboard shows no live stats.",
+   "since_ms": 1794528614000,
+   "feature": "stats"
+  },
+  {
+   "id": "files.card_full",
+   "severity": "warning",
+   "title": "The keyboard’s SD card is almost full",
+   "detail": "12.0 MB free of 31.9 GB. Delete files you no longer need.",
+   "since_ms": 1794528623000,
+   "feature": "files",
+   "action": {
+    "kind": "open",
+    "target": "files",
+    "label": "Open Files"
+   }
+  },
+  {
+   "id": "link.port_busy",
+   "severity": "error",
+   "title": "Another program is using the keyboard’s port",
+   "detail": "/dev/cu.usbmodem1101 is open in another program, such as a serial monitor or a flashing tool. Close that program and the keyboard connects by itself.",
+   "since_ms": 1794528619000,
+   "feature": "link"
+  },
+  {
+   "id": "time.sync_refused",
+   "severity": "warning",
+   "title": "The keyboard did not accept the time",
+   "detail": "The keyboard answered: bad payload (2): tz_min out of range.",
+   "since_ms": 1794528622000,
+   "feature": "time",
+   "action": {
+    "kind": "call",
+    "target": "time.sync",
+    "params": {},
+    "label": "Try again"
+   }
+  },
+  {
+   "id": "profile.sync_failed",
+   "severity": "error",
+   "title": "The keyboard did not take this computer’s settings",
+   "detail": "the keyboard has no SD card",
+   "since_ms": 1794528624000,
+   "feature": "profile",
+   "action": {
+    "kind": "open",
+    "target": "computers",
+    "label": "Open Computers"
+   }
+  },
+  {
+   "id": "devices.safe_mode",
+   "severity": "warning",
+   "title": "The keyboard is in safe mode or flash mode",
+   "detail": "Only its own USB port is present (303a:1001), not the normal one. Device shows the ways out.",
+   "since_ms": 1794528621000,
+   "feature": "devices",
+   "action": {
+    "kind": "open",
+    "target": "device",
+    "label": "Open Device"
+   }
+  }
+ ],
+ "sorted_ids": [
+  "profile.sync_failed",
+  "link.port_busy",
+  "files.card_full",
+  "time.sync_refused",
+  "devices.safe_mode",
+  "stats.disabled"
+ ]
+}

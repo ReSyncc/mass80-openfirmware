@@ -1,0 +1,13 @@
+{
+ "method": "fw.cancel",
+ "params": {
+  "job_id": 7
+ },
+ "error": {
+  "code": -32010,
+  "message": "It can no longer be cancelled.",
+  "data": {
+   "kind": "not_cancellable"
+  }
+ }
+}

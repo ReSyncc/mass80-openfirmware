@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="472" height="120" viewBox="0 0 472 120" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path class="ill-body ill-line" d="M-8 32H172A12 12 0 0 1 184 44V76A12 12 0 0 1 172 88H-8Z"/>
+  <rect class="ill-line" x="154" y="53" width="24" height="14" rx="7"/>
+  <path class="ill-line" d="M226 55H209A5 5 0 0 0 209 65H226"/>
+  <rect class="ill-line" x="226" y="45" width="56" height="30" rx="8"/>
+  <path class="ill-line" d="M282 60H480"/>
+  <path class="ill-accent" d="M264 27H204M211 20L204 27L211 34"/>
+</svg>

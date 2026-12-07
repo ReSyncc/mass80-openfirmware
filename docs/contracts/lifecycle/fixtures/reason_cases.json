@@ -1,0 +1,660 @@
+{
+ "signals": {
+  "macos": {
+   "1": "SIGHUP",
+   "2": "SIGINT",
+   "3": "SIGQUIT",
+   "4": "SIGILL",
+   "5": "SIGTRAP",
+   "6": "SIGABRT",
+   "8": "SIGFPE",
+   "9": "SIGKILL",
+   "10": "SIGBUS",
+   "11": "SIGSEGV",
+   "12": "SIGSYS",
+   "13": "SIGPIPE",
+   "15": "SIGTERM"
+  },
+  "linux": {
+   "1": "SIGHUP",
+   "2": "SIGINT",
+   "3": "SIGQUIT",
+   "4": "SIGILL",
+   "5": "SIGTRAP",
+   "6": "SIGABRT",
+   "7": "SIGBUS",
+   "8": "SIGFPE",
+   "9": "SIGKILL",
+   "11": "SIGSEGV",
+   "13": "SIGPIPE",
+   "15": "SIGTERM",
+   "31": "SIGSYS"
+  }
+ },
+ "crash_signals": [
+  "SIGABRT",
+  "SIGBUS",
+  "SIGFPE",
+  "SIGILL",
+  "SIGSEGV",
+  "SIGSYS",
+  "SIGTRAP"
+ ],
+ "windows_crashes": {
+  "0xC0000005": "access violation",
+  "0xC000001D": "illegal instruction",
+  "0xC00000FD": "stack overflow",
+  "0xC0000409": "stack buffer overrun"
+ },
+ "texts": {
+  "not_found": "This app’s copy of the service is missing. Reinstall MASS80 Manager.",
+  "spawn_failed": "The service could not be started: {error}.",
+  "spawn_failed_launchd": "macOS could not run the service’s program.",
+  "no_answer": "The service started but did not answer within 10 seconds.",
+  "already_running": "Another copy of the service is already running (process {pid}).",
+  "already_running_nopid": "Another copy of the service is already running.",
+  "config_invalid": "The service’s configuration file has a mistake on line {line}.",
+  "config_invalid_noline": "The service’s configuration file could not be used.",
+  "socket": "The service could not open its connection for apps.",
+  "failed": "The service stopped while starting.",
+  "usage": "The service was started with options it does not understand.",
+  "panic": "The service hit an internal error and stopped.",
+  "crashed": "The service crashed.",
+  "killed": "The service was force-quit by the system or another program.",
+  "terminated": "The service was ended by the system or another program.",
+  "exited": "The service ended with error code {code}.",
+  "stopped": "The service was stopped outside the app.",
+  "stopped_by_user": "You stopped the service.",
+  "unknown": "The service stopped without saying why.",
+  "wrong_api": "The running service (version {version}) is newer than this app works with.",
+  "wrong_api_older": "The running service (version {version}) is older than this app works with.",
+  "not_responding": "The service is running but has stopped answering."
+ },
+ "cases": [
+  {
+   "name": "config_invalid_record",
+   "input": {
+    "platform": "macos",
+    "phase": "start",
+    "known_pid": null,
+    "attempt_ms": 1794528614000,
+    "exit_record": {
+     "v": 1,
+     "pid": 4242,
+     "version": "0.2.0",
+     "started_ms": 1794528614000,
+     "ended_ms": 1794528614012,
+     "code": 4,
+     "reason": "config_invalid",
+     "message": "invalid config /Users/me/Library/Application Support/dev.m80.m80d/config.toml: TOML parse error at line 3, column 9\n  |\n3 | level = \n  |         ^\nstring values must be quoted, expected literal string",
+     "file": "/Users/me/Library/Application Support/dev.m80.m80d/config.toml",
+     "line": 3,
+     "holder_pid": null
+    },
+    "launchd": {
+     "loaded": true,
+     "pid": null,
+     "last_exit": {
+      "code": 4
+     }
+    }
+   },
+   "reason": {
+    "kind": "config_invalid",
+    "text": "The service’s configuration file has a mistake on line 3.",
+    "detail": "invalid config /Users/me/Library/Application Support/dev.m80.m80d/config.toml: TOML parse error at line 3, column 9\n  |\n3 | level = \n  |         ^\nstring values must be quoted, expected literal string",
+    "file": "/Users/me/Library/Application Support/dev.m80.m80d/config.toml",
+    "line": 3,
+    "exit": {
+     "code": 4
+    },
+    "source": "exit_record"
+   }
+  },
+  {
+   "name": "already_running_record",
+   "input": {
+    "platform": "macos",
+    "phase": "start",
+    "known_pid": 4243,
+    "exit_record": {
+     "v": 1,
+     "pid": 4243,
+     "version": "0.2.0",
+     "started_ms": 1794528614000,
+     "ended_ms": 1794528614009,
+     "code": 3,
+     "reason": "already_running",
+     "message": "another m80d instance is already running (pid 4100) (lock /Users/me/Library/Application Support/dev.m80.m80d/m80d.lock)",
+     "file": null,
+     "line": null,
+     "holder_pid": 4100
+    }
+   },
+   "reason": {
+    "kind": "already_running",
+    "text": "Another copy of the service is already running (process 4100).",
+    "detail": "another m80d instance is already running (pid 4100) (lock /Users/me/Library/Application Support/dev.m80.m80d/m80d.lock)",
+    "file": null,
+    "line": null,
+    "exit": {
+     "code": 3
+    },
+    "source": "exit_record"
+   }
+  },
+  {
+   "name": "socket_record",
+   "input": {
+    "platform": "linux",
+    "phase": "start",
+    "known_pid": 4244,
+    "exit_record": {
+     "v": 1,
+     "pid": 4244,
+     "version": "0.2.0",
+     "started_ms": 1794528614000,
+     "ended_ms": 1794528614030,
+     "code": 5,
+     "reason": "socket",
+     "message": "cannot listen on /Users/me/Library/Application Support/dev.m80.m80d/m80d.sock: Permission denied (os error 13)",
+     "file": null,
+     "line": null,
+     "holder_pid": null
+    },
+    "process": {
+     "code": 5
+    }
+   },
+   "reason": {
+    "kind": "socket",
+    "text": "The service could not open its connection for apps.",
+    "detail": "cannot listen on /Users/me/Library/Application Support/dev.m80.m80d/m80d.sock: Permission denied (os error 13)",
+    "file": null,
+    "line": null,
+    "exit": {
+     "code": 5
+    },
+    "source": "exit_record"
+   }
+  },
+  {
+   "name": "panic_record",
+   "input": {
+    "platform": "macos",
+    "phase": "run",
+    "known_pid": 4245,
+    "exit_record": {
+     "v": 1,
+     "pid": 4245,
+     "version": "0.2.0",
+     "started_ms": 1794528614000,
+     "ended_ms": 1794532214000,
+     "code": 101,
+     "reason": "panic",
+     "message": "panic: index out of bounds: the len is 0 but the index is 0 at crates/m80d/src/features/stats/source/gpu.rs:211:17",
+     "file": null,
+     "line": null,
+     "holder_pid": null
+    }
+   },
+   "reason": {
+    "kind": "panic",
+    "text": "The service hit an internal error and stopped.",
+    "detail": "panic: index out of bounds: the len is 0 but the index is 0 at crates/m80d/src/features/stats/source/gpu.rs:211:17",
+    "file": null,
+    "line": null,
+    "exit": {
+     "code": 101
+    },
+    "source": "exit_record"
+   }
+  },
+  {
+   "name": "stopped_outside_app",
+   "input": {
+    "platform": "macos",
+    "phase": "run",
+    "known_pid": 4246,
+    "exit_record": {
+     "v": 1,
+     "pid": 4246,
+     "version": "0.2.0",
+     "started_ms": 1794528614000,
+     "ended_ms": 1794535814000,
+     "code": 0,
+     "reason": "stopped",
+     "message": "stopped on request (service.stop)",
+     "file": null,
+     "line": null,
+     "holder_pid": null
+    },
+    "launchd": {
+     "loaded": true,
+     "pid": null,
+     "last_exit": {
+      "code": 0
+     }
+    }
+   },
+   "reason": {
+    "kind": "stopped",
+    "text": "The service was stopped outside the app.",
+    "detail": "stopped on request (service.stop)",
+    "file": null,
+    "line": null,
+    "exit": {
+     "code": 0
+    },
+    "source": "exit_record"
+   }
+  },
+  {
+   "name": "stale_record_then_segv",
+   "input": {
+    "platform": "macos",
+    "phase": "run",
+    "known_pid": 51515,
+    "exit_record": {
+     "v": 1,
+     "pid": 4246,
+     "version": "0.2.0",
+     "started_ms": 1794528614000,
+     "ended_ms": 1794535814000,
+     "code": 0,
+     "reason": "stopped",
+     "message": "stopped on request (service.stop)",
+     "file": null,
+     "line": null,
+     "holder_pid": null
+    },
+    "launchd": {
+     "loaded": true,
+     "pid": null,
+     "last_exit": {
+      "signal": 11
+     }
+    }
+   },
+   "reason": {
+    "kind": "crashed",
+    "text": "The service crashed.",
+    "detail": null,
+    "file": null,
+    "line": null,
+    "exit": {
+     "signal": 11,
+     "name": "SIGSEGV"
+    },
+    "source": "launchd"
+   }
+  },
+  {
+   "name": "launchd_sigkill",
+   "input": {
+    "platform": "macos",
+    "phase": "run",
+    "known_pid": 51515,
+    "launchd": {
+     "loaded": true,
+     "pid": null,
+     "last_exit": {
+      "signal": 9
+     }
+    }
+   },
+   "reason": {
+    "kind": "killed",
+    "text": "The service was force-quit by the system or another program.",
+    "detail": null,
+    "file": null,
+    "line": null,
+    "exit": {
+     "signal": 9,
+     "name": "SIGKILL"
+    },
+    "source": "launchd"
+   }
+  },
+  {
+   "name": "launchd_sigterm_no_record",
+   "input": {
+    "platform": "macos",
+    "phase": "run",
+    "known_pid": 51515,
+    "launchd": {
+     "loaded": true,
+     "pid": null,
+     "last_exit": {
+      "signal": 15
+     }
+    }
+   },
+   "reason": {
+    "kind": "terminated",
+    "text": "The service was ended by the system or another program.",
+    "detail": null,
+    "file": null,
+    "line": null,
+    "exit": {
+     "signal": 15,
+     "name": "SIGTERM"
+    },
+    "source": "launchd"
+   }
+  },
+  {
+   "name": "launchd_status_7_while_running",
+   "input": {
+    "platform": "macos",
+    "phase": "run",
+    "known_pid": 51515,
+    "launchd": {
+     "loaded": true,
+     "pid": null,
+     "last_exit": {
+      "code": 7
+     }
+    }
+   },
+   "reason": {
+    "kind": "exited",
+    "text": "The service ended with error code 7.",
+    "detail": null,
+    "file": null,
+    "line": null,
+    "exit": {
+     "code": 7
+    },
+    "source": "launchd"
+   }
+  },
+  {
+   "name": "launchd_cannot_run_program",
+   "input": {
+    "platform": "macos",
+    "phase": "start",
+    "attempt_ms": 1794528614000,
+    "launchd": {
+     "loaded": true,
+     "pid": null,
+     "last_exit": {
+      "code": 78
+     }
+    }
+   },
+   "reason": {
+    "kind": "spawn_failed",
+    "text": "macOS could not run the service’s program.",
+    "detail": null,
+    "file": null,
+    "line": null,
+    "exit": {
+     "code": 78
+    },
+    "source": "launchd"
+   }
+  },
+  {
+   "name": "child_code_4_without_record",
+   "input": {
+    "platform": "linux",
+    "phase": "start",
+    "known_pid": 7000,
+    "process": {
+     "code": 4
+    }
+   },
+   "reason": {
+    "kind": "config_invalid",
+    "text": "The service’s configuration file could not be used.",
+    "detail": null,
+    "file": null,
+    "line": null,
+    "exit": {
+     "code": 4
+    },
+    "source": "process"
+   }
+  },
+  {
+   "name": "child_code_4_while_running",
+   "input": {
+    "platform": "linux",
+    "phase": "run",
+    "known_pid": 7000,
+    "process": {
+     "code": 4
+    }
+   },
+   "reason": {
+    "kind": "exited",
+    "text": "The service ended with error code 4.",
+    "detail": null,
+    "file": null,
+    "line": null,
+    "exit": {
+     "code": 4
+    },
+    "source": "process"
+   }
+  },
+  {
+   "name": "linux_sigbus",
+   "input": {
+    "platform": "linux",
+    "phase": "run",
+    "known_pid": 7000,
+    "process": {
+     "signal": 7
+    }
+   },
+   "reason": {
+    "kind": "crashed",
+    "text": "The service crashed.",
+    "detail": null,
+    "file": null,
+    "line": null,
+    "exit": {
+     "signal": 7,
+     "name": "SIGBUS"
+    },
+    "source": "process"
+   }
+  },
+  {
+   "name": "windows_access_violation",
+   "input": {
+    "platform": "windows",
+    "phase": "run",
+    "known_pid": 9000,
+    "process": {
+     "code": 3221225477
+    }
+   },
+   "reason": {
+    "kind": "crashed",
+    "text": "The service crashed.",
+    "detail": null,
+    "file": null,
+    "line": null,
+    "exit": {
+     "code": 3221225477,
+     "name": "access violation"
+    },
+    "source": "process"
+   }
+  },
+  {
+   "name": "windows_taskkill",
+   "input": {
+    "platform": "windows",
+    "phase": "run",
+    "known_pid": 9000,
+    "process": {
+     "code": 1
+    }
+   },
+   "reason": {
+    "kind": "exited",
+    "text": "The service ended with error code 1.",
+    "detail": null,
+    "file": null,
+    "line": null,
+    "exit": {
+     "code": 1
+    },
+    "source": "process"
+   }
+  },
+  {
+   "name": "app_stop",
+   "input": {
+    "platform": "macos",
+    "phase": "run",
+    "known_pid": 51515,
+    "cause": "app_stop",
+    "exit_record": {
+     "v": 1,
+     "pid": 4246,
+     "version": "0.2.0",
+     "started_ms": 1794528614000,
+     "ended_ms": 1794535814000,
+     "code": 0,
+     "reason": "stopped",
+     "message": "stopped on request (service.stop)",
+     "file": null,
+     "line": null,
+     "holder_pid": null
+    }
+   },
+   "reason": {
+    "kind": "stopped_by_user",
+    "text": "You stopped the service.",
+    "detail": null,
+    "file": null,
+    "line": null,
+    "exit": null,
+    "source": "app"
+   }
+  },
+  {
+   "name": "not_found",
+   "input": {
+    "platform": "macos",
+    "phase": "start",
+    "m80d_found": false
+   },
+   "reason": {
+    "kind": "not_found",
+    "text": "This app’s copy of the service is missing. Reinstall MASS80 Manager.",
+    "detail": null,
+    "file": null,
+    "line": null,
+    "exit": null,
+    "source": "app"
+   }
+  },
+  {
+   "name": "spawn_permission",
+   "input": {
+    "platform": "linux",
+    "phase": "start",
+    "spawn_error": "Permission denied (os error 13)"
+   },
+   "reason": {
+    "kind": "spawn_failed",
+    "text": "The service could not be started: Permission denied (os error 13).",
+    "detail": null,
+    "file": null,
+    "line": null,
+    "exit": null,
+    "source": "app"
+   }
+  },
+  {
+   "name": "config_from_diagnose",
+   "input": {
+    "platform": "windows",
+    "phase": "start",
+    "attempt_ms": 1794528614000,
+    "config": {
+     "path": "/Users/me/Library/Application Support/dev.m80.m80d/config.toml",
+     "ok": false,
+     "error": "invalid config /Users/me/Library/Application Support/dev.m80.m80d/config.toml: TOML parse error at line 3, column 9\n  |\n3 | level = \n  |         ^\nstring values must be quoted, expected literal string",
+     "line": 3
+    }
+   },
+   "reason": {
+    "kind": "config_invalid",
+    "text": "The service’s configuration file has a mistake on line 3.",
+    "detail": "invalid config /Users/me/Library/Application Support/dev.m80.m80d/config.toml: TOML parse error at line 3, column 9\n  |\n3 | level = \n  |         ^\nstring values must be quoted, expected literal string",
+    "file": "/Users/me/Library/Application Support/dev.m80.m80d/config.toml",
+    "line": 3,
+    "exit": null,
+    "source": "diagnose"
+   }
+  },
+  {
+   "name": "no_answer_alive",
+   "input": {
+    "platform": "macos",
+    "phase": "start",
+    "attempt_ms": 1794528614000,
+    "timed_out": true,
+    "alive_pid": 4300,
+    "launchd": {
+     "loaded": true,
+     "pid": 4300,
+     "last_exit": {
+      "code": 0
+     }
+    }
+   },
+   "reason": {
+    "kind": "no_answer",
+    "text": "The service started but did not answer within 10 seconds.",
+    "detail": "It runs as process 4300 but does not answer at /Users/me/Library/Application Support/dev.m80.m80d/m80d.sock. Check [ipc] path in /Users/me/Library/Application Support/dev.m80.m80d/config.toml.",
+    "file": null,
+    "line": null,
+    "exit": null,
+    "source": "app"
+   }
+  },
+  {
+   "name": "no_answer",
+   "input": {
+    "platform": "linux",
+    "phase": "start",
+    "attempt_ms": 1794528614000,
+    "timed_out": true
+   },
+   "reason": {
+    "kind": "no_answer",
+    "text": "The service started but did not answer within 10 seconds.",
+    "detail": null,
+    "file": null,
+    "line": null,
+    "exit": null,
+    "source": "app"
+   }
+  },
+  {
+   "name": "unknown",
+   "input": {
+    "platform": "linux",
+    "phase": "run",
+    "known_pid": 7000
+   },
+   "reason": {
+    "kind": "unknown",
+    "text": "The service stopped without saying why.",
+    "detail": null,
+    "file": null,
+    "line": null,
+    "exit": null,
+    "source": "app"
+   }
+  }
+ ]
+}

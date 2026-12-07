@@ -1,0 +1,55 @@
+{
+ "params": null,
+ "result": {
+  "endpoint": "auto",
+  "usb_filter": "303a:4001",
+  "usb_product": "MASS80 Screen (m80fw)",
+  "selected": "a1b2c3d4e5f6",
+  "ports": [
+   {
+    "manufacturer": "Espressif",
+    "product": "MASS80 Screen (m80fw)",
+    "matches": true,
+    "path": "/dev/cu.usbmodem1101",
+    "vid": 12346,
+    "pid": 16385,
+    "serial_number": "M80-A1B2C3D4E5F6",
+    "device_id": "a1b2c3d4e5f6",
+    "role": "keyboard"
+   },
+   {
+    "manufacturer": "Espressif",
+    "product": "MASS80 Screen (m80fw)",
+    "matches": true,
+    "path": "/dev/cu.usbmodem2101",
+    "vid": 12346,
+    "pid": 16385,
+    "serial_number": "M80-0A0B0C0D0E0F",
+    "device_id": "0a0b0c0d0e0f",
+    "role": "keyboard"
+   },
+   {
+    "path": "/dev/cu.usbmodem3101",
+    "vid": 12346,
+    "pid": 4097,
+    "manufacturer": "Espressif",
+    "product": "USB JTAG/serial debug unit",
+    "serial_number": "60:55:F9:00:00:01",
+    "matches": false,
+    "device_id": null,
+    "role": "chip_port"
+   },
+   {
+    "path": "/dev/cu.Bluetooth-Incoming-Port",
+    "vid": null,
+    "pid": null,
+    "manufacturer": null,
+    "product": null,
+    "serial_number": null,
+    "matches": false,
+    "device_id": null,
+    "role": "other"
+   }
+  ]
+ }
+}

@@ -1,0 +1,6 @@
+{
+ "override": {
+  "mode": "awake",
+  "until_ms": 1794503600000
+ }
+}

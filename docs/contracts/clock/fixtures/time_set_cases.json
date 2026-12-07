@@ -1,0 +1,152 @@
+{
+ "constants": {
+  "floor_ms": 1767225600000,
+  "skew_min_span_s": 60
+ },
+ "steps": [
+  {
+   "name": "first_sync_after_power_on",
+   "note": "the clock was not known: no skew",
+   "restart_before": false,
+   "before_ms": 0,
+   "before_valid": false,
+   "set_ms": 1794409998750,
+   "tz": "MST7MDT,M3.2.0,M11.1.0",
+   "expect": {
+    "state": "synced",
+    "set_ms": 1794409998750,
+    "has_skew": false,
+    "skew_ms": null,
+    "span_s": null,
+    "kept": true,
+    "anchor_written": true
+   },
+   "info_clock": {
+    "state": "synced",
+    "set_ms": 1794409998750,
+    "skew_ms": null,
+    "span_s": null
+   }
+  },
+  {
+   "name": "hourly_sync",
+   "note": "the keyboard 35 ms ahead after an hour",
+   "restart_before": false,
+   "before_ms": 1794413598785,
+   "before_valid": true,
+   "set_ms": 1794413598750,
+   "tz": "MST7MDT,M3.2.0,M11.1.0",
+   "expect": {
+    "state": "synced",
+    "set_ms": 1794413598750,
+    "has_skew": true,
+    "skew_ms": 35,
+    "span_s": 3600,
+    "kept": true,
+    "anchor_written": true
+   },
+   "info_clock": {
+    "state": "synced",
+    "set_ms": 1794413598750,
+    "skew_ms": 35,
+    "span_s": 3600
+   }
+  },
+  {
+   "name": "day_alone_then_sync",
+   "note": "kept across a restart, a day alone, 1.25 s behind",
+   "restart_before": true,
+   "before_ms": 1794499998750,
+   "before_valid": true,
+   "set_ms": 1794500000000,
+   "tz": "MST7MDT,M3.2.0,M11.1.0",
+   "expect": {
+    "state": "synced",
+    "set_ms": 1794500000000,
+    "has_skew": true,
+    "skew_ms": -1250,
+    "span_s": 86400,
+    "kept": true,
+    "anchor_written": true
+   },
+   "info_clock": {
+    "state": "synced",
+    "set_ms": 1794500000000,
+    "skew_ms": -1250,
+    "span_s": 86400
+   }
+  },
+  {
+   "name": "second_sync_3_s_later",
+   "note": "a span under 60 s keeps the measurement",
+   "restart_before": false,
+   "before_ms": 1794500003002,
+   "before_valid": true,
+   "set_ms": 1794500003000,
+   "tz": "MST7MDT,M3.2.0,M11.1.0",
+   "expect": {
+    "state": "synced",
+    "set_ms": 1794500003000,
+    "has_skew": true,
+    "skew_ms": -1250,
+    "span_s": 86400,
+    "kept": true,
+    "anchor_written": true
+   },
+   "info_clock": {
+    "state": "synced",
+    "set_ms": 1794500003000,
+    "skew_ms": -1250,
+    "span_s": 86400
+   }
+  },
+  {
+   "name": "computer_clock_before_the_floor",
+   "note": "applied for this boot, not kept; the record is invalidated",
+   "restart_before": false,
+   "before_ms": 1794500123000,
+   "before_valid": true,
+   "set_ms": 1735689600000,
+   "tz": "LOC+0:00",
+   "expect": {
+    "state": "synced",
+    "set_ms": 1735689600000,
+    "has_skew": false,
+    "skew_ms": null,
+    "span_s": null,
+    "kept": false,
+    "anchor_written": false
+   },
+   "info_clock": {
+    "state": "synced",
+    "set_ms": 1735689600000,
+    "skew_ms": null,
+    "span_s": null
+   }
+  },
+  {
+   "name": "good_sync_after_that",
+   "note": "no skew against a time before the floor",
+   "restart_before": false,
+   "before_ms": 1735689660000,
+   "before_valid": true,
+   "set_ms": 1794500900000,
+   "tz": "MST7MDT,M3.2.0,M11.1.0",
+   "expect": {
+    "state": "synced",
+    "set_ms": 1794500900000,
+    "has_skew": false,
+    "skew_ms": null,
+    "span_s": null,
+    "kept": true,
+    "anchor_written": true
+   },
+   "info_clock": {
+    "state": "synced",
+    "set_ms": 1794500900000,
+    "skew_ms": null,
+    "span_s": null
+   }
+  }
+ ]
+}

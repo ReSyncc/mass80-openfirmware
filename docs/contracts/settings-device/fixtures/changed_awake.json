@@ -1,0 +1,12 @@
+{
+ "chan": 0,
+ "kind": 0,
+ "method": 8,
+ "payload": {
+  "key": "power.override",
+  "value": {
+   "mode": "awake",
+   "for_s": 3600
+  }
+ }
+}

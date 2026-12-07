@@ -1,0 +1,13 @@
+menu "Sound controls (sound)"
+
+config M80_SOUND_TEST
+    bool "Test-only further row in the sound panel"
+    default y if M80_SAFEMODE_DEBUG
+    default n
+    help
+        Compiles sound_test.c: a further row of the sound panel (seam S2, a Screen brightness slider row as drawn by
+        the design) offered while the control key dbg.sound_test says so, so the emulator tests
+        (tests/test_m80fw_sound*.py) prove the panel's 272 px form before any feature registers a row. On in the test
+        build (firmware/build.sh test, which sets CONFIG_M80_SAFEMODE_DEBUG); never in an image meant for a keyboard.
+
+endmenu

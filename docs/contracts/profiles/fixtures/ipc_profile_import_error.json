@@ -1,0 +1,13 @@
+{
+ "params": {
+  "path": "/Users/me/Downloads/Work Mac.m80profile",
+  "replace": false
+ },
+ "error": {
+  "code": -32602,
+  "message": "replace must be true",
+  "data": {
+   "key": "replace"
+  }
+ }
+}

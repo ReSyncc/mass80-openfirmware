@@ -1,0 +1,263 @@
+{
+ "states": [
+  "checking",
+  "starting",
+  "running",
+  "not_responding",
+  "stopped",
+  "failed_to_start",
+  "crashed",
+  "restarting",
+  "wrong_version"
+ ],
+ "counted_events": [
+  "confirm_timeout",
+  "ended_again",
+  "ended_again_limit",
+  "lost_own",
+  "lost_own_limit",
+  "start_failed"
+ ],
+ "resetting_events": [
+  "restart_requested",
+  "start_requested"
+ ],
+ "window_s": 60,
+ "limit": 3,
+ "transitions": [
+  {
+   "from": "checking",
+   "event": "connected_ok",
+   "to": "running",
+   "note": "the handshake passed"
+  },
+  {
+   "from": "checking",
+   "event": "connected_other_api",
+   "to": "wrong_version",
+   "note": ""
+  },
+  {
+   "from": "checking",
+   "event": "connect_failed",
+   "to": "starting",
+   "note": "the app starts the service itself"
+  },
+  {
+   "from": "checking",
+   "event": "no_m80d",
+   "to": "failed_to_start",
+   "note": "reason not_found"
+  },
+  {
+   "from": "starting",
+   "event": "connected_ok",
+   "to": "running",
+   "note": ""
+  },
+  {
+   "from": "starting",
+   "event": "connected_other_api",
+   "to": "wrong_version",
+   "note": ""
+  },
+  {
+   "from": "starting",
+   "event": "start_failed",
+   "to": "failed_to_start",
+   "note": "counted"
+  },
+  {
+   "from": "starting",
+   "event": "confirm_timeout",
+   "to": "failed_to_start",
+   "note": "no answer within 10 s; counted"
+  },
+  {
+   "from": "running",
+   "event": "probe_missed_twice",
+   "to": "not_responding",
+   "note": ""
+  },
+  {
+   "from": "not_responding",
+   "event": "probe_ok",
+   "to": "running",
+   "note": ""
+  },
+  {
+   "from": "running",
+   "event": "lost_own",
+   "to": "restarting",
+   "note": "an unexpected end of the app's own service; counted"
+  },
+  {
+   "from": "running",
+   "event": "lost_own_limit",
+   "to": "crashed",
+   "note": "the third counted end within 60 s: the app gives up"
+  },
+  {
+   "from": "running",
+   "event": "lost_elsewhere",
+   "to": "crashed",
+   "note": "a service started outside the app ended unexpectedly"
+  },
+  {
+   "from": "running",
+   "event": "lost_stopped",
+   "to": "stopped",
+   "note": "a normal stop the app did not ask for (exit 0, record \"stopped\")"
+  },
+  {
+   "from": "running",
+   "event": "stop_done",
+   "to": "stopped",
+   "note": "the app's Stop finished"
+  },
+  {
+   "from": "running",
+   "event": "restart_requested",
+   "to": "restarting",
+   "note": "resets the count"
+  },
+  {
+   "from": "not_responding",
+   "event": "lost_own",
+   "to": "restarting",
+   "note": ""
+  },
+  {
+   "from": "not_responding",
+   "event": "lost_own_limit",
+   "to": "crashed",
+   "note": ""
+  },
+  {
+   "from": "not_responding",
+   "event": "lost_elsewhere",
+   "to": "crashed",
+   "note": ""
+  },
+  {
+   "from": "not_responding",
+   "event": "lost_stopped",
+   "to": "stopped",
+   "note": ""
+  },
+  {
+   "from": "not_responding",
+   "event": "stop_done",
+   "to": "stopped",
+   "note": ""
+  },
+  {
+   "from": "not_responding",
+   "event": "restart_requested",
+   "to": "restarting",
+   "note": "resets the count"
+  },
+  {
+   "from": "restarting",
+   "event": "connected_ok",
+   "to": "running",
+   "note": ""
+  },
+  {
+   "from": "restarting",
+   "event": "connected_other_api",
+   "to": "wrong_version",
+   "note": ""
+  },
+  {
+   "from": "restarting",
+   "event": "start_failed",
+   "to": "failed_to_start",
+   "note": "counted"
+  },
+  {
+   "from": "restarting",
+   "event": "confirm_timeout",
+   "to": "failed_to_start",
+   "note": "counted"
+  },
+  {
+   "from": "wrong_version",
+   "event": "restart_requested",
+   "to": "restarting",
+   "note": "own service only; resets the count"
+  },
+  {
+   "from": "wrong_version",
+   "event": "lost_any",
+   "to": "checking",
+   "note": "the other service went away: the app starts its own"
+  },
+  {
+   "from": "stopped",
+   "event": "start_requested",
+   "to": "starting",
+   "note": ""
+  },
+  {
+   "from": "failed_to_start",
+   "event": "start_requested",
+   "to": "starting",
+   "note": "resets the count"
+  },
+  {
+   "from": "crashed",
+   "event": "start_requested",
+   "to": "starting",
+   "note": "resets the count"
+  },
+  {
+   "from": "stopped",
+   "event": "connected_ok",
+   "to": "running",
+   "note": "something else started a service"
+  },
+  {
+   "from": "failed_to_start",
+   "event": "connected_ok",
+   "to": "running",
+   "note": "launchd's own retry succeeded"
+  },
+  {
+   "from": "crashed",
+   "event": "connected_ok",
+   "to": "running",
+   "note": ""
+  },
+  {
+   "from": "stopped",
+   "event": "connected_other_api",
+   "to": "wrong_version",
+   "note": ""
+  },
+  {
+   "from": "failed_to_start",
+   "event": "connected_other_api",
+   "to": "wrong_version",
+   "note": ""
+  },
+  {
+   "from": "crashed",
+   "event": "connected_other_api",
+   "to": "wrong_version",
+   "note": ""
+  },
+  {
+   "from": "failed_to_start",
+   "event": "ended_again",
+   "to": "failed_to_start",
+   "note": "launchd retried and it failed again; counted"
+  },
+  {
+   "from": "failed_to_start",
+   "event": "ended_again_limit",
+   "to": "failed_to_start",
+   "note": "the third: the app gives up (bootout)"
+  }
+ ]
+}

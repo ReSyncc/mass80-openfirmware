@@ -1,0 +1,28 @@
+/* design/components/desktop/tooltip.md: max 260 wide, padding 8 12, `surface-2` with a `line` rim and the float shadow,
+   caption text in `text`; fades in over `motion.desktop-panel`. Tokens only. */
+.tip {
+  position: fixed;
+  z-index: 60;
+  max-width: 260px;
+  padding: var(--m80-space-2) var(--m80-space-3);
+  border-radius: var(--m80-radius-desktop-control);
+  background: var(--m80-surface-2);
+  border: 1px solid var(--m80-line);
+  box-shadow: var(--m80-shadow-desktop-float);
+  color: var(--m80-text);
+  font-size: var(--m80-type-desktop-caption-size);
+  line-height: var(--m80-type-desktop-caption-line);
+  font-weight: var(--m80-weight-regular);
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
+  overflow: hidden;
+  pointer-events: none;
+  animation: tip-in var(--m80-motion-desktop-panel) var(--m80-motion-desktop-ease-enter);
+}
+.tip[hidden] { display: none; }
+@keyframes tip-in { from { opacity: 0; } to { opacity: 1; } }

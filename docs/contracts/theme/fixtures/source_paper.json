@@ -1,0 +1,44 @@
+{
+  "format": 1,
+  "id": "paper",
+  "name": "Paper",
+  "scheme": "light",
+  "switches": {
+    "tile-style": "glyph",
+    "radius": "soft",
+    "bar-style": "segmented",
+    "typeface": "geist"
+  },
+  "neutrals": {
+    "bg": "#eceef2",
+    "bg-app": "#e6e9ee",
+    "bg-side": "#dfe3ea",
+    "surface": "#ffffff",
+    "surface-2": "#f3f5f8",
+    "raise": "#dfe4ea",
+    "line": "#cfd4dd",
+    "track": "#d9dde5",
+    "text": "#12151a",
+    "text-2": "#2c323c",
+    "muted": "#5b6473",
+    "off": "#8a93a2"
+  },
+  "accent": "#c94d0a",
+  "on-accent": "#ffffff",
+  "status": {
+    "ok": "#1f9d4d",
+    "warn": "#b26a00",
+    "error": "#c0312b"
+  },
+  "hues": {
+    "red": "#d12825",
+    "orange": "#d6630b",
+    "yellow": "#a97b00",
+    "green": "#1e974a",
+    "teal": "#0d9387",
+    "blue": "#1c6bd9",
+    "purple": "#7c4ddb",
+    "pink": "#da458a"
+  },
+  "default-wallpaper": "fold"
+}

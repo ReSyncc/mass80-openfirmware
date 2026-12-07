@@ -1,0 +1,54 @@
+{
+ "rule": "while FwStatus.job exists without a result, ServiceLifecycle.actions lacks restart and stop; restart_service and stop_service then change nothing",
+ "rows": [
+  {
+   "state": "running",
+   "managed": "login_item",
+   "fw_job": null,
+   "actions": [
+    "restart",
+    "stop",
+    "open_logs",
+    "copy_details"
+   ]
+  },
+  {
+   "state": "running",
+   "managed": "login_item",
+   "fw_job": "writing",
+   "actions": [
+    "open_logs",
+    "copy_details"
+   ]
+  },
+  {
+   "state": "running",
+   "managed": "app",
+   "fw_job": "catch",
+   "actions": [
+    "open_logs",
+    "copy_details"
+   ]
+  },
+  {
+   "state": "running",
+   "managed": "login_item",
+   "fw_job": "finished",
+   "actions": [
+    "restart",
+    "stop",
+    "open_logs",
+    "copy_details"
+   ]
+  },
+  {
+   "state": "running",
+   "managed": "elsewhere",
+   "fw_job": "writing",
+   "actions": [
+    "open_logs",
+    "copy_details"
+   ]
+  }
+ ]
+}

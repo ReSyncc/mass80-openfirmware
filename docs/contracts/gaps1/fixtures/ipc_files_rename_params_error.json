@@ -1,0 +1,13 @@
+{
+ "params": {
+  "from": "/notes.txt",
+  "to": "/notes?.txt"
+ },
+ "error": {
+  "code": -32602,
+  "message": "to: path contains a character FAT does not allow (\"?\")",
+  "data": {
+   "key": "to"
+  }
+ }
+}

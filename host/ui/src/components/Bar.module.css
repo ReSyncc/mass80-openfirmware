@@ -1,0 +1,20 @@
+/* design/components/desktop/storage-bar.md: 8 high (stat cards 6, thin 4), 24 segments with the gap `size.desktop-segment-gap`,
+   or one solid bar of the exact fraction whose ends round to the badge radius capped at half the bar height. No transitions. */
+.bar { position: relative; display: block; width: 100%; height: 8px; }
+.stat { height: 6px; }
+.thin { height: 4px; }
+.segments { display: flex; gap: var(--m80-size-desktop-segment-gap); height: 100%; }
+.seg { flex: 1 1 0; min-width: 0; background: var(--bar-track, var(--m80-track)); }
+.seg.lit { background: var(--bar-lit, var(--m80-accent)); }
+.solid { display: none; height: 100%; border-radius: min(var(--m80-radius-badge), 4px); background: var(--bar-track, var(--m80-track)); overflow: hidden; }
+.fill { display: block; height: 100%; background: var(--bar-lit, var(--m80-accent)); }
+:global([data-bar="solid"]) .segments { display: none; }
+:global([data-bar="solid"]) .solid { display: block; }
+:global([data-bar="solid"]) .thin .solid { border-radius: 2px; }
+
+/* vertical (the core strip): 20 x 48, segments 3 high with a 2 gap, filled from the bottom */
+.vertical { width: 20px; height: 48px; }
+.vertical .segments { flex-direction: column-reverse; gap: 2px; }
+.vertical .seg { flex: 1 1 0; }
+.vertical .solid { position: relative; width: 100%; }
+.vertical .fill { position: absolute; left: 0; right: 0; bottom: 0; width: auto; }

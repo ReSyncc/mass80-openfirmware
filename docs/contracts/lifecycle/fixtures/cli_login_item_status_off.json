@@ -1,0 +1,16 @@
+{
+ "argv": [
+  "login-item",
+  "status",
+  "--json"
+ ],
+ "exit_code": 0,
+ "stdout_json": {
+  "supported": true,
+  "enabled": false,
+  "path": "/Users/me/Library/LaunchAgents/dev.m80.m80d.plist",
+  "program": null,
+  "health": "off",
+  "mechanism": "launch_agent"
+ }
+}

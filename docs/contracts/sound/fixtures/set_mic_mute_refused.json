@@ -1,0 +1,9 @@
+{
+  "chan": 9,
+  "kind": 1,
+  "method": 4,
+  "payload": {
+    "ok": false,
+    "reason": "no microphone"
+  }
+}

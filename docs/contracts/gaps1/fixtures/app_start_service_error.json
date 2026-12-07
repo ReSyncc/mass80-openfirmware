@@ -1,0 +1,7 @@
+{
+ "args": null,
+ "error": {
+  "kind": "internal",
+  "message": "m80d was not found next to the app or on PATH"
+ }
+}

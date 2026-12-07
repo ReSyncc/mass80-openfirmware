@@ -1,0 +1,20 @@
+{
+  "chan": 8,
+  "kind": 0,
+  "method": 1,
+  "payload": {
+    "form": "full",
+    "track": 4294967295,
+    "playing": true,
+    "title": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+    "artist": "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+    "source": "SSSSSSSSSSSSSSSSSSSSSSSS",
+    "app": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+    "dur_ms": 359999999,
+    "pos_ms": 359999999,
+    "ts_ms": 4102444800000,
+    "rate": 8000,
+    "cover": "6ed0b01113e12d70378743fc2717867da1e7e76171f284bc1c57b303b1581ff2",
+    "bg": "bfd8a2c7df18090648abed0d320f2c595b5f2510a4805e2f416e3ff5591f42a5"
+  }
+}

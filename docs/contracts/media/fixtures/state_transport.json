@@ -1,0 +1,10 @@
+{
+  "chan": 8,
+  "kind": 0,
+  "method": 1,
+  "payload": {
+    "form": "transport",
+    "track": 9,
+    "app": "Spotify"
+  }
+}

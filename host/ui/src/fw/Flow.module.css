@@ -1,0 +1,127 @@
+/* The firmware update's dialog, kind Flow (design/components/desktop/dialog.md, design/screens/desktop/firmware-update.md,
+   components/desktop/progress-bar.md). Tokens only. */
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: var(--m80-desktop-scrim);
+  animation: enter var(--m80-motion-desktop-panel) var(--m80-motion-desktop-ease-enter);
+}
+@keyframes enter { from { opacity: 0; } to { opacity: 1; } }
+
+/* 520 wide, padding 24 (the 1 px rim is inside it: an inset shadow), anchored by its top edge. Its height and top come
+   from the content (UpdateFlow measures them) and change over the panel motion. */
+.box {
+  position: absolute;
+  left: 50%;
+  width: min(520px, calc(100vw - 32px));
+  transform: translateX(-50%);
+  max-height: calc(100vh - 96px);
+  overflow-y: auto;
+  background: var(--m80-surface);
+  color: var(--m80-text);
+  border-radius: var(--m80-radius-desktop-panel);
+  padding: var(--m80-space-6);
+  box-shadow: inset 0 0 0 1px var(--m80-line), var(--m80-shadow-desktop-float);
+}
+.box.animate {
+  transition: height var(--m80-motion-desktop-panel) var(--m80-motion-desktop-ease-enter), top var(--m80-motion-desktop-panel) var(--m80-motion-desktop-ease-enter);
+}
+.box:focus { outline: none; }
+.inner { display: flex; flex-direction: column; min-height: 216px; }
+
+.head { display: flex; gap: var(--m80-space-3); align-items: center; }
+.tile {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--m80-radius-desktop-control);
+  background: var(--m80-hue-neutral-fill);
+  color: var(--m80-text-2);
+}
+.tile.ok { color: var(--m80-ok); }
+.tile.off { color: var(--m80-off); }
+.tile.error { color: var(--m80-error); }
+.tile.warn { color: var(--m80-warn); }
+.title { margin: 0; color: var(--m80-text); min-width: 0; }
+/* a two-line title aligns to the tile's top */
+.head.two { align-items: flex-start; }
+
+.body { margin-top: var(--m80-space-4); color: var(--m80-text-2); }
+.body p { margin: 0; }
+.body p + p { margin-top: var(--m80-space-2); }
+.mono { font-family: var(--m80-font-mono); color: var(--m80-text); }
+.refusals { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--m80-space-2); }
+
+/* the facts: three items in a row, 32 apart */
+.facts { display: flex; gap: var(--m80-space-8); margin: 0; }
+.fact { min-width: 0; }
+.fact dt {
+  margin: 0;
+  font-family: var(--m80-font-mono);
+  font-size: var(--m80-type-desktop-caption-size);
+  line-height: var(--m80-type-desktop-caption-line);
+  font-weight: var(--m80-weight-medium);
+  letter-spacing: var(--m80-type-mono-s-tracking);
+  text-transform: uppercase;
+  color: var(--m80-muted);
+}
+.fact dd { margin: var(--m80-space-1) 0 0; font-family: var(--m80-font-mono); color: var(--m80-text); white-space: nowrap; }
+.fact dd.absent { color: var(--m80-muted); }
+.fact .sub {
+  display: block;
+  font-size: var(--m80-type-desktop-caption-size);
+  line-height: var(--m80-type-desktop-caption-line);
+  color: var(--m80-muted);
+}
+.fileName {
+  margin: var(--m80-space-2) 0 0;
+  font-family: var(--m80-font-mono);
+  font-size: var(--m80-type-desktop-caption-size);
+  line-height: var(--m80-type-desktop-caption-line);
+  color: var(--m80-muted);
+}
+
+.notes { margin: var(--m80-space-5) 0 0; padding: 0; list-style: none; display: grid; gap: var(--m80-space-2); }
+.note { display: flex; gap: var(--m80-space-2); color: var(--m80-text-2); }
+.note > svg { flex: none; margin-top: 2px; }
+.note.caution { color: var(--m80-text); }
+.note.caution > svg { color: var(--m80-warn); }
+
+/* the catch's pictures: 472 x 120 on surface-2 with a rim, then 16, then the paragraph */
+.picture {
+  display: block;
+  width: 100%;
+  height: 120px;
+  margin-bottom: var(--m80-space-4);
+  border-radius: var(--m80-radius-desktop-control);
+  background: var(--m80-surface-2);
+  box-shadow: inset 0 0 0 1px var(--m80-line);
+}
+.illBody { fill: var(--m80-raise); }
+.illLine { stroke: var(--m80-text-2); }
+.illAccent { stroke: var(--m80-accent); }
+.pictureBody { margin-top: 0; }
+
+/* pinned to the bottom of the box: the progress, then the buttons 24 below it */
+.bottom { margin-top: auto; padding-top: var(--m80-space-6); }
+.progress { margin-bottom: 0; }
+.bottom .progress + .actions { margin-top: var(--m80-space-6); }
+.progressLine { display: flex; justify-content: space-between; align-items: baseline; min-height: 20px; margin-bottom: var(--m80-space-2); }
+.amount { font-family: var(--m80-font-mono); font-size: var(--m80-type-desktop-caption-size); line-height: var(--m80-type-desktop-caption-line); color: var(--m80-muted); }
+.percent { font-family: var(--m80-font-mono); color: var(--m80-text); }
+.bar { position: relative; height: 6px; }
+.segments { display: flex; gap: var(--m80-size-desktop-segment-gap); height: 6px; }
+.segments i { flex: 1; background: var(--m80-track); }
+.segments i.lit { background: var(--m80-accent); }
+.solid { display: none; height: 6px; background: var(--m80-track); border-radius: min(var(--m80-radius-badge), 3px); overflow: hidden; }
+.solid b { display: block; height: 100%; background: var(--m80-accent); }
+:global([data-bar="solid"]) .segments { display: none; }
+:global([data-bar="solid"]) .solid { display: block; }
+
+.actions { display: flex; align-items: center; justify-content: flex-end; gap: var(--m80-space-3); min-height: 32px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.copy { margin-right: auto; }

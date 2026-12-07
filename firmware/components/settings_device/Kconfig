@@ -1,0 +1,14 @@
+menu "Settings page (settings_device)"
+
+config M80_SD_TEST_ROWS
+    bool "Test-only rows and report keys on the Settings page"
+    default y if M80_SAFEMODE_DEBUG
+    default n
+    help
+        Compiles sd_test_rows.c: a contributed row of every kind (button, switch, link with a sub-page, action) and
+        two report keys ("tst.key" with a toast label, "tst.quiet" without), plus the control key dbg.sd_test, so the
+        emulator tests (tests/test_m80fw_settings_device_rows.py) can prove contributed rows, sub-pages and
+        reporting before other features contribute theirs. On in the test build (firmware/build.sh test, which sets
+        CONFIG_M80_SAFEMODE_DEBUG); never in an image meant for a keyboard.
+
+endmenu

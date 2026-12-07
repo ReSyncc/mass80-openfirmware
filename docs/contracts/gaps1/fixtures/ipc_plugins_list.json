@@ -1,0 +1,29 @@
+{
+ "params": null,
+ "result": {
+  "plugins": [
+   {
+    "id": "dev.example.clock",
+    "name": "Big Clock",
+    "version": "1.2.0",
+    "enabled": true,
+    "running": true,
+    "has_device": true,
+    "has_host": true,
+    "host_loaded": false,
+    "description": "A large clock with the date, for across the room."
+   },
+   {
+    "id": "dev.example.weather",
+    "name": "Weather",
+    "version": "0.3.1",
+    "enabled": false,
+    "running": false,
+    "has_device": true,
+    "has_host": false,
+    "host_loaded": false,
+    "description": null
+   }
+  ]
+ }
+}

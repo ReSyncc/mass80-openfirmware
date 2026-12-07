@@ -1,0 +1,13 @@
+{
+ "argv": [
+  "start",
+  "--json"
+ ],
+ "exit_code": 1,
+ "stdout_json": {
+  "error": {
+   "kind": "not_answering",
+   "message": "the service runs (pid 4300) but does not answer at /Users/me/Library/Application Support/dev.m80.m80d/m80d.sock"
+  }
+ }
+}

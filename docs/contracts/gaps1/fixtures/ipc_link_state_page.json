@@ -1,0 +1,41 @@
+{
+ "state": "linked",
+ "endpoint": "auto (usb 303a:4001)",
+ "generation": 1,
+ "device": {
+  "fw": "m80fw",
+  "fw_ver": "0.1.0",
+  "device_id": "a1b2c3d4e5f6",
+  "proto": 1,
+  "max_frame": 4096,
+  "caps": [
+   "stats",
+   "files",
+   "power",
+   "profile"
+  ],
+  "linked_at_ms": 1794528614558,
+  "boot_id": 2876449633,
+  "status": {
+   "uptime_ms": 836835,
+   "heap_free": 312000,
+   "psram_free": 29360128,
+   "sd_total": 31914983424,
+   "sd_free": 18253611008,
+   "brightness": 55,
+   "boot_count": 0,
+   "reset_reason": "poweron",
+   "panel": {
+    "early": 255,
+    "late": 255,
+    "seen": null,
+    "armed": false
+   },
+   "pogo": 255,
+   "extra": {
+    "fw_ver": "0.1.0"
+   }
+  },
+  "page": "settings"
+ }
+}

@@ -1,0 +1,8 @@
+[
+  {"id": "contour", "name": "Contour", "file": "contour.svg", "suits": ["graphite"]},
+  {"id": "phase", "name": "Phase", "file": "phase.svg", "suits": ["slate", "graphite"]},
+  {"id": "orbit", "name": "Orbit", "file": "orbit.svg", "suits": ["midnight"]},
+  {"id": "tide", "name": "Tide", "file": "tide.svg", "suits": ["ember"]},
+  {"id": "fold", "name": "Fold", "file": "fold.svg", "suits": ["paper"]},
+  {"id": "lanes", "name": "Lanes", "file": "lanes.svg", "suits": ["graphite", "midnight", "slate", "ember"]}
+]

@@ -1,0 +1,11 @@
+{
+ "chan": 5,
+ "kind": 2,
+ "method": 5,
+ "payload": {
+  "button": "term",
+  "press": 15,
+  "ok": false,
+  "reason": "computer locked"
+ }
+}

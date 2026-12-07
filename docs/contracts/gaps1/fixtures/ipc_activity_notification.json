@@ -1,0 +1,13 @@
+{
+ "id": 57,
+ "t_ms": 1794528700000,
+ "kind": "keyboard_setting",
+ "title": "Brightness set on the keyboard",
+ "detail": "55%",
+ "data": {
+  "key": "brightness",
+  "value": 55,
+  "outcome": "ok",
+  "reason": null
+ }
+}

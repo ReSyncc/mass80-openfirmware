@@ -1,0 +1,8 @@
+{
+ "params": null,
+ "result": {
+  "supported": true,
+  "enabled": false,
+  "path": "/Users/me/Library/LaunchAgents/dev.m80.m80d.plist"
+ }
+}

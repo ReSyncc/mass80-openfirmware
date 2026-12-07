@@ -1,0 +1,13 @@
+{
+ "args": {
+  "enabled": false
+ },
+ "result": {
+  "supported": true,
+  "enabled": false,
+  "path": "/Users/me/Library/LaunchAgents/dev.m80.m80d.plist",
+  "program": null,
+  "health": "off",
+  "mechanism": "launch_agent"
+ }
+}

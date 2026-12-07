@@ -1,0 +1,35 @@
+{
+  "params": null,
+  "result": {
+    "enabled": true,
+    "capability": {
+      "level": "full",
+      "reason": null,
+      "message": null,
+      "source": "windows"
+    },
+    "form": "no_artwork",
+    "why": "no_artwork",
+    "now": {
+      "app_id": "Chrome",
+      "app": "Chrome",
+      "source": "CHROME",
+      "title": "Night radio – live",
+      "artist": "Radio Café",
+      "album": null,
+      "playing": true,
+      "duration_ms": null,
+      "position_ms": null,
+      "at_ms": null,
+      "rate": null,
+      "artwork": null,
+      "can": [
+        "play_pause"
+      ]
+    },
+    "device": {
+      "form": "no_artwork",
+      "track": 8
+    }
+  }
+}

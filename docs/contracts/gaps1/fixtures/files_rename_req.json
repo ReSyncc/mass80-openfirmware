@@ -1,0 +1,9 @@
+{
+ "chan": 2,
+ "kind": 0,
+ "method": 9,
+ "payload": {
+  "from": "/pictures/desk.jpg",
+  "to": "/wallpapers/desk.jpg"
+ }
+}

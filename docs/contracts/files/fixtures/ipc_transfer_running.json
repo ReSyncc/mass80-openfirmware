@@ -1,0 +1,9 @@
+{
+ "xfer_id": 7,
+ "dir": "push",
+ "local": "/Users/me/Pictures/cat.png",
+ "remote": "/wallpapers/cat.png",
+ "bytes": 15360,
+ "total": 48213,
+ "state": "running"
+}

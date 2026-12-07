@@ -1,0 +1,13 @@
+{
+  "params": {
+    "cmd": "play_pause"
+  },
+  "error": {
+    "code": -32602,
+    "message": "nothing is playing",
+    "data": {
+      "key": "cmd",
+      "reason": "nothing_playing"
+    }
+  }
+}

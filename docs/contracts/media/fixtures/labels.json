@@ -1,0 +1,104 @@
+{
+  "labels": [
+    {
+      "app_id": "com.apple.Music",
+      "source": "MUSIC",
+      "app": "Music"
+    },
+    {
+      "app_id": "com.apple.podcasts",
+      "source": "PODCASTS",
+      "app": "Podcasts"
+    },
+    {
+      "app_id": "com.apple.TV",
+      "source": "TV",
+      "app": "TV"
+    },
+    {
+      "app_id": "com.spotify.client",
+      "source": "SPOTIFY",
+      "app": "Spotify"
+    },
+    {
+      "app_id": "com.google.Chrome",
+      "source": "CHROME",
+      "app": "Chrome"
+    },
+    {
+      "app_id": "com.apple.Safari",
+      "source": "SAFARI",
+      "app": "Safari"
+    },
+    {
+      "app_id": "com.apple.WebKit.GPU",
+      "source": "SAFARI",
+      "app": "Safari"
+    },
+    {
+      "app_id": "org.mozilla.firefox",
+      "source": "FIREFOX",
+      "app": "Firefox"
+    },
+    {
+      "app_id": "com.brave.Browser",
+      "source": "BRAVE",
+      "app": "Brave"
+    },
+    {
+      "app_id": "com.microsoft.edgemac",
+      "source": "EDGE",
+      "app": "Edge"
+    },
+    {
+      "app_id": "Spotify.exe",
+      "source": "SPOTIFY",
+      "app": "Spotify"
+    },
+    {
+      "app_id": "Chrome",
+      "source": "CHROME",
+      "app": "Chrome"
+    },
+    {
+      "app_id": "MSEdge",
+      "source": "EDGE",
+      "app": "Edge"
+    },
+    {
+      "app_id": "AppleInc.AppleMusicWin_nzyj5cx40ttqa!App",
+      "source": "MUSIC",
+      "app": "Music"
+    },
+    {
+      "app_id": "308046B0AF4A39CB",
+      "source": "FIREFOX",
+      "app": "Firefox"
+    },
+    {
+      "app_id": "org.videolan.vlc",
+      "source": "VLC",
+      "app": "vlc"
+    },
+    {
+      "app_id": "Microsoft.ZuneMusic_8wekyb3d8bbwe!Microsoft.ZuneMusic",
+      "source": "ZUNEMUSIC",
+      "app": "ZuneMusic"
+    },
+    {
+      "app_id": "C:\\Program Files\\Foo\\FooPlayer.exe",
+      "source": "FOOPLAYER",
+      "app": "FooPlayer"
+    },
+    {
+      "app_id": "com.example.CaféPlayer",
+      "source": "CAFPLAYER",
+      "app": "CaféPlayer"
+    },
+    {
+      "app_id": null,
+      "source": null,
+      "app": null
+    }
+  ]
+}

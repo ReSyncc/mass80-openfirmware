@@ -1,0 +1,11 @@
+[package]
+name = "m80-np-helper"
+description = "The macOS now-playing read helper (np_helper.dylib), built and embedded for m80d's media feature (docs/contracts/media/)."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true

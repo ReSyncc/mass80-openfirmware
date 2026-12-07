@@ -1,0 +1,8 @@
+{
+ "state": {
+  "button": "lights",
+  "state": {
+   "on": false
+  }
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "chan": 5,
+ "kind": 2,
+ "method": 5,
+ "payload": {
+  "button": "deploy",
+  "press": 14,
+  "ok": true,
+  "running": true
+ }
+}

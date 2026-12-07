@@ -1,0 +1,41 @@
+{
+ "params": null,
+ "result": {
+  "host_id": "000102030405060708090a0b0c0d0e0f",
+  "name": "Work Mac",
+  "rev": "ba334df4ccf02199",
+  "synced": true,
+  "syncing": false,
+  "last_sync_ms": 1794500012000,
+  "error": null,
+  "sections": [
+   {
+    "name": "theme",
+    "bytes": 131,
+    "sha256": "a12c37c2c7b0b265451b9570445f79382d2497c647b546f8b67a9ec1189bf9dc",
+    "error": null
+   }
+  ],
+  "active_on_device": {
+   "host_id": "000102030405060708090a0b0c0d0e0f",
+   "rev": "ba334df4ccf02199",
+   "source": "sync"
+  },
+  "device_profiles": [
+   {
+    "host_id": "000102030405060708090a0b0c0d0e0f",
+    "name": "Work Mac",
+    "rev": "ba334df4ccf02199",
+    "bytes": 131,
+    "last_used": 1794500000
+   },
+   {
+    "host_id": "a0a1a2a3a4a5a6a7a8a9aaabacadaeaf",
+    "name": "Studio Mac",
+    "rev": "afeb709bae33cfc5",
+    "bytes": 131,
+    "last_used": 1794413600
+   }
+  ]
+ }
+}

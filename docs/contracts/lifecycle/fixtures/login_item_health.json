@@ -1,0 +1,158 @@
+{
+ "cases": [
+  {
+   "name": "off",
+   "input": {
+    "platform": "macos",
+    "item": false
+   },
+   "health": "off",
+   "login_item": {
+    "supported": true,
+    "enabled": false,
+    "path": "/Users/me/Library/LaunchAgents/dev.m80.m80d.plist",
+    "program": null,
+    "health": "off",
+    "mechanism": "launch_agent"
+   }
+  },
+  {
+   "name": "ok",
+   "input": {
+    "platform": "macos",
+    "item": true,
+    "program": "/Applications/MASS80 Manager.app/Contents/MacOS/m80d",
+    "program_exists": true,
+    "exe": "/Applications/MASS80 Manager.app/Contents/MacOS/m80d",
+    "disabled": false
+   },
+   "health": "ok",
+   "login_item": {
+    "supported": true,
+    "enabled": true,
+    "path": "/Users/me/Library/LaunchAgents/dev.m80.m80d.plist",
+    "program": "/Applications/MASS80 Manager.app/Contents/MacOS/m80d",
+    "health": "ok",
+    "mechanism": "launch_agent"
+   }
+  },
+  {
+   "name": "other_program",
+   "input": {
+    "platform": "macos",
+    "item": true,
+    "program": "/Users/me/.cargo/bin/m80d",
+    "program_exists": true,
+    "exe": "/Applications/MASS80 Manager.app/Contents/MacOS/m80d",
+    "disabled": false
+   },
+   "health": "other_program",
+   "login_item": {
+    "supported": true,
+    "enabled": true,
+    "path": "/Users/me/Library/LaunchAgents/dev.m80.m80d.plist",
+    "program": "/Users/me/.cargo/bin/m80d",
+    "health": "other_program",
+    "mechanism": "launch_agent"
+   }
+  },
+  {
+   "name": "missing_program",
+   "input": {
+    "platform": "macos",
+    "item": true,
+    "program": "/Applications/MASS80 Manager.app/Contents/MacOS/m80d",
+    "program_exists": false,
+    "exe": "/Users/me/Apps/MASS80 Manager.app/Contents/MacOS/m80d",
+    "disabled": true
+   },
+   "health": "missing_program",
+   "login_item": {
+    "supported": true,
+    "enabled": true,
+    "path": "/Users/me/Library/LaunchAgents/dev.m80.m80d.plist",
+    "program": "/Applications/MASS80 Manager.app/Contents/MacOS/m80d",
+    "health": "missing_program",
+    "mechanism": "launch_agent"
+   }
+  },
+  {
+   "name": "blocked",
+   "input": {
+    "platform": "macos",
+    "item": true,
+    "program": "/Applications/MASS80 Manager.app/Contents/MacOS/m80d",
+    "program_exists": true,
+    "exe": "/Applications/MASS80 Manager.app/Contents/MacOS/m80d",
+    "disabled": true
+   },
+   "health": "blocked",
+   "login_item": {
+    "supported": true,
+    "enabled": true,
+    "path": "/Users/me/Library/LaunchAgents/dev.m80.m80d.plist",
+    "program": "/Applications/MASS80 Manager.app/Contents/MacOS/m80d",
+    "health": "blocked",
+    "mechanism": "launch_agent"
+   }
+  },
+  {
+   "name": "windows_blocked",
+   "input": {
+    "platform": "windows",
+    "item": true,
+    "program": "C:\\Users\\me\\AppData\\Local\\MASS80 Manager\\m80d.exe",
+    "program_exists": true,
+    "exe": "C:\\Users\\me\\AppData\\Local\\MASS80 Manager\\m80d.exe",
+    "disabled": true,
+    "startup_approved_hex": "030000000000000000000000"
+   },
+   "health": "blocked",
+   "login_item": {
+    "supported": true,
+    "enabled": true,
+    "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\m80d",
+    "program": "C:\\Users\\me\\AppData\\Local\\MASS80 Manager\\m80d.exe",
+    "health": "blocked",
+    "mechanism": "run_key"
+   }
+  },
+  {
+   "name": "windows_ok",
+   "input": {
+    "platform": "windows",
+    "item": true,
+    "program": "C:\\Users\\me\\AppData\\Local\\MASS80 Manager\\m80d.exe",
+    "program_exists": true,
+    "exe": "C:\\Users\\me\\AppData\\Local\\MASS80 Manager\\m80d.exe",
+    "disabled": false,
+    "startup_approved_hex": "020000000000000000000000"
+   },
+   "health": "ok",
+   "login_item": {
+    "supported": true,
+    "enabled": true,
+    "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\m80d",
+    "program": "C:\\Users\\me\\AppData\\Local\\MASS80 Manager\\m80d.exe",
+    "health": "ok",
+    "mechanism": "run_key"
+   }
+  },
+  {
+   "name": "linux",
+   "input": {
+    "platform": "linux",
+    "item": false
+   },
+   "health": "unsupported",
+   "login_item": {
+    "supported": false,
+    "enabled": false,
+    "path": null,
+    "program": null,
+    "health": "unsupported",
+    "mechanism": null
+   }
+  }
+ ]
+}

@@ -1,0 +1,115 @@
+{
+ "params": {
+  "source": {
+   "format": 1,
+   "id": "dusk",
+   "name": "Dusk",
+   "scheme": "dark",
+   "switches": {
+    "tile-style": "tinted",
+    "radius": "round",
+    "bar-style": "solid",
+    "typeface": "geist"
+   },
+   "neutrals": {
+    "bg": "#050812",
+    "bg-app": "#080c18",
+    "bg-side": "#0a0f1e",
+    "surface": "#0f1628",
+    "surface-2": "#172038",
+    "raise": "#26335a",
+    "line": "#232e4d",
+    "track": "#1c2742",
+    "text": "#eef2ff",
+    "text-2": "#c3cbe6",
+    "muted": "#8693b8",
+    "off": "#5e6b91"
+   },
+   "accent": "#36d6c3",
+   "on-accent": "#061412",
+   "status": {
+    "ok": "#3ddc84",
+    "warn": "#ffb02e",
+    "error": "#ff5f57"
+   },
+   "hues": {
+    "red": "#ff5f57",
+    "orange": "#ff9a3c",
+    "yellow": "#ffd23f",
+    "green": "#4cd97b",
+    "teal": "#36d6c3",
+    "blue": "#58a6ff",
+    "purple": "#b08cff",
+    "pink": "#ff76b4"
+   }
+  }
+ },
+ "result": {
+  "valid": true,
+  "errors": [],
+  "theme": {
+   "format": 1,
+   "id": "dusk",
+   "name": "Dusk",
+   "scheme": "dark",
+   "switches": {
+    "tile-style": "tinted",
+    "radius": "round",
+    "bar-style": "solid",
+    "typeface": "geist"
+   },
+   "colors": {
+    "bg": "#080810",
+    "bg-app": "#080c18",
+    "bg-side": "#081021",
+    "surface": "#101429",
+    "surface-2": "#182039",
+    "raise": "#29345a",
+    "line": "#212c4a",
+    "track": "#182842",
+    "text": "#eff3ff",
+    "text-2": "#c6cbe7",
+    "muted": "#8492b5",
+    "off": "#5a6994",
+    "accent": "#39d7c6",
+    "on-accent": "#081410",
+    "ok": "#39db84",
+    "warn": "#ffae31",
+    "error": "#ff5d5a",
+    "hue-red": "#ff5d5a",
+    "hue-red-fill": "#392431",
+    "hue-red-edge": "#633039",
+    "hue-red-on": "#080810",
+    "hue-orange": "#ff9a39",
+    "hue-orange-fill": "#393029",
+    "hue-orange-edge": "#634531",
+    "hue-orange-on": "#080810",
+    "hue-yellow": "#ffd342",
+    "hue-yellow-fill": "#393829",
+    "hue-yellow-edge": "#635931",
+    "hue-yellow-on": "#080810",
+    "hue-green": "#4adb7b",
+    "hue-green-fill": "#183c39",
+    "hue-green-edge": "#215d4a",
+    "hue-green-on": "#080810",
+    "hue-teal": "#39d7c6",
+    "hue-teal-fill": "#183842",
+    "hue-teal-edge": "#215963",
+    "hue-teal-on": "#080810",
+    "hue-blue": "#5aa6ff",
+    "hue-blue-fill": "#213052",
+    "hue-blue-edge": "#294973",
+    "hue-blue-on": "#080810",
+    "hue-purple": "#ad8eff",
+    "hue-purple-fill": "#312c52",
+    "hue-purple-edge": "#4a4173",
+    "hue-purple-on": "#080810",
+    "hue-pink": "#ff75b5",
+    "hue-pink-fill": "#392842",
+    "hue-pink-edge": "#63385a",
+    "hue-pink-on": "#080810"
+   },
+   "default-wallpaper": null
+  }
+ }
+}

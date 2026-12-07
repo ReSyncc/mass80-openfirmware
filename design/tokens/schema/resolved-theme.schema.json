@@ -1,0 +1,295 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MASS80 resolved theme",
+  "description": "What both surfaces consume: 49 final, RGB565-snapped colours in token order plus the switches. Consumers ignore unknown keys; the colour list is append-only (hard cap 64).",
+  "type": "object",
+  "properties": {
+    "format": {
+      "const": 1
+    },
+    "id": {
+      "$ref": "#/$defs/id"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "scheme": {
+      "enum": [
+        "dark",
+        "light"
+      ]
+    },
+    "switches": {
+      "$ref": "#/$defs/switches"
+    },
+    "colors": {
+      "type": "object",
+      "properties": {
+        "bg": {
+          "$ref": "#/$defs/color"
+        },
+        "bg-app": {
+          "$ref": "#/$defs/color"
+        },
+        "bg-side": {
+          "$ref": "#/$defs/color"
+        },
+        "surface": {
+          "$ref": "#/$defs/color"
+        },
+        "surface-2": {
+          "$ref": "#/$defs/color"
+        },
+        "raise": {
+          "$ref": "#/$defs/color"
+        },
+        "line": {
+          "$ref": "#/$defs/color"
+        },
+        "track": {
+          "$ref": "#/$defs/color"
+        },
+        "text": {
+          "$ref": "#/$defs/color"
+        },
+        "text-2": {
+          "$ref": "#/$defs/color"
+        },
+        "muted": {
+          "$ref": "#/$defs/color"
+        },
+        "off": {
+          "$ref": "#/$defs/color"
+        },
+        "accent": {
+          "$ref": "#/$defs/color"
+        },
+        "on-accent": {
+          "$ref": "#/$defs/color"
+        },
+        "ok": {
+          "$ref": "#/$defs/color"
+        },
+        "warn": {
+          "$ref": "#/$defs/color"
+        },
+        "error": {
+          "$ref": "#/$defs/color"
+        },
+        "hue-red": {
+          "$ref": "#/$defs/color"
+        },
+        "hue-red-fill": {
+          "$ref": "#/$defs/color"
+        },
+        "hue-red-edge": {
+          "$ref": "#/$defs/color"
+        },
+        "hue-red-on": {
+          "$ref": "#/$defs/color"
+        },
+        "hue-orange": {
+          "$ref": "#/$defs/color"
+        },
+        "hue-orange-fill": {
+          "$ref": "#/$defs/color"
+        },
+        "hue-orange-edge": {
+          "$ref": "#/$defs/color"
+        },
+        "hue-orange-on": {
+          "$ref": "#/$defs/color"
+        },
+        "hue-yellow": {
+          "$ref": "#/$defs/color"
+        },
+        "hue-yellow-fill": {
+          "$ref": "#/$defs/color"
+        },
+        "hue-yellow-edge": {
+          "$ref": "#/$defs/color"
+        },
+        "hue-yellow-on": {
+          "$ref": "#/$defs/color"
+        },
+        "hue-green": {
+          "$ref": "#/$defs/color"
+        },
+        "hue-green-fill": {
+          "$ref": "#/$defs/color"
+        },
+        "hue-green-edge": {
+          "$ref": "#/$defs/color"
+        },
+        "hue-green-on": {
+          "$ref": "#/$defs/color"
+        },
+        "hue-teal": {
+          "$ref": "#/$defs/color"
+        },
+        "hue-teal-fill": {
+          "$ref": "#/$defs/color"
+        },
+        "hue-teal-edge": {
+          "$ref": "#/$defs/color"
+        },
+        "hue-teal-on": {
+          "$ref": "#/$defs/color"
+        },
+        "hue-blue": {
+          "$ref": "#/$defs/color"
+        },
+        "hue-blue-fill": {
+          "$ref": "#/$defs/color"
+        },
+        "hue-blue-edge": {
+          "$ref": "#/$defs/color"
+        },
+        "hue-blue-on": {
+          "$ref": "#/$defs/color"
+        },
+        "hue-purple": {
+          "$ref": "#/$defs/color"
+        },
+        "hue-purple-fill": {
+          "$ref": "#/$defs/color"
+        },
+        "hue-purple-edge": {
+          "$ref": "#/$defs/color"
+        },
+        "hue-purple-on": {
+          "$ref": "#/$defs/color"
+        },
+        "hue-pink": {
+          "$ref": "#/$defs/color"
+        },
+        "hue-pink-fill": {
+          "$ref": "#/$defs/color"
+        },
+        "hue-pink-edge": {
+          "$ref": "#/$defs/color"
+        },
+        "hue-pink-on": {
+          "$ref": "#/$defs/color"
+        }
+      },
+      "required": [
+        "bg",
+        "bg-app",
+        "bg-side",
+        "surface",
+        "surface-2",
+        "raise",
+        "line",
+        "track",
+        "text",
+        "text-2",
+        "muted",
+        "off",
+        "accent",
+        "on-accent",
+        "ok",
+        "warn",
+        "error",
+        "hue-red",
+        "hue-red-fill",
+        "hue-red-edge",
+        "hue-red-on",
+        "hue-orange",
+        "hue-orange-fill",
+        "hue-orange-edge",
+        "hue-orange-on",
+        "hue-yellow",
+        "hue-yellow-fill",
+        "hue-yellow-edge",
+        "hue-yellow-on",
+        "hue-green",
+        "hue-green-fill",
+        "hue-green-edge",
+        "hue-green-on",
+        "hue-teal",
+        "hue-teal-fill",
+        "hue-teal-edge",
+        "hue-teal-on",
+        "hue-blue",
+        "hue-blue-fill",
+        "hue-blue-edge",
+        "hue-blue-on",
+        "hue-purple",
+        "hue-purple-fill",
+        "hue-purple-edge",
+        "hue-purple-on",
+        "hue-pink",
+        "hue-pink-fill",
+        "hue-pink-edge",
+        "hue-pink-on"
+      ],
+      "description": "Token order is the order listed here (UI_TK_* in firmware, byte offset 2*i in the theme section)."
+    },
+    "default-wallpaper": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "format",
+    "id",
+    "name",
+    "scheme",
+    "switches",
+    "colors",
+    "default-wallpaper"
+  ],
+  "$defs": {
+    "color": {
+      "type": "string",
+      "pattern": "^#[0-9a-f]{6}$",
+      "description": "Lowercase #rrggbb, 8-bit sRGB."
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{0,31}$"
+    },
+    "switches": {
+      "type": "object",
+      "description": "Character switches (SPEC 6.8). A value's position in its enum is its index in the theme section \"sw\" array.",
+      "properties": {
+        "tile-style": {
+          "enum": [
+            "glyph",
+            "tinted"
+          ]
+        },
+        "radius": {
+          "enum": [
+            "sharp",
+            "soft",
+            "round"
+          ]
+        },
+        "bar-style": {
+          "enum": [
+            "segmented",
+            "solid"
+          ]
+        },
+        "typeface": {
+          "enum": [
+            "geist",
+            "alexandria"
+          ]
+        }
+      },
+      "required": [
+        "tile-style",
+        "radius",
+        "bar-style",
+        "typeface"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

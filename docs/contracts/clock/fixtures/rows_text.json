@@ -1,0 +1,354 @@
+{
+ "note": "local times are the struct tm the firmware gets from localtime_r() (wday 0 = Sunday); offset_min is the local offset east of UTC; name is tzname[isdst]",
+ "format_hm": [
+  {
+   "hour": 9,
+   "minute": 41,
+   "h12": false,
+   "text": "09:41"
+  },
+  {
+   "hour": 9,
+   "minute": 41,
+   "h12": true,
+   "text": "9:41"
+  },
+  {
+   "hour": 0,
+   "minute": 5,
+   "h12": false,
+   "text": "00:05"
+  },
+  {
+   "hour": 0,
+   "minute": 5,
+   "h12": true,
+   "text": "12:05"
+  },
+  {
+   "hour": 12,
+   "minute": 0,
+   "h12": true,
+   "text": "12:00"
+  },
+  {
+   "hour": 13,
+   "minute": 7,
+   "h12": true,
+   "text": "1:07"
+  },
+  {
+   "hour": 23,
+   "minute": 59,
+   "h12": false,
+   "text": "23:59"
+  },
+  {
+   "hour": 23,
+   "minute": 59,
+   "h12": true,
+   "text": "11:59"
+  },
+  {
+   "hour": 0,
+   "minute": 0,
+   "h12": false,
+   "text": "00:00"
+  },
+  {
+   "hour": 10,
+   "minute": 41,
+   "h12": true,
+   "text": "10:41"
+  }
+ ],
+ "time": [
+  {
+   "state": "synced",
+   "local": {
+    "year": 2026,
+    "month": 11,
+    "day": 14,
+    "wday": 6,
+    "hour": 10,
+    "minute": 41
+   },
+   "h12": false,
+   "text": "10:41 · SAT 14 NOV"
+  },
+  {
+   "state": "synced",
+   "local": {
+    "year": 2026,
+    "month": 11,
+    "day": 14,
+    "wday": 6,
+    "hour": 10,
+    "minute": 41
+   },
+   "h12": true,
+   "text": "10:41 AM · SAT 14 NOV"
+  },
+  {
+   "state": "kept",
+   "local": {
+    "year": 2026,
+    "month": 11,
+    "day": 14,
+    "wday": 6,
+    "hour": 9,
+    "minute": 41
+   },
+   "h12": true,
+   "text": "9:41 AM · SAT 14 NOV"
+  },
+  {
+   "state": "kept",
+   "local": {
+    "year": 2026,
+    "month": 11,
+    "day": 14,
+    "wday": 6,
+    "hour": 13,
+    "minute": 7
+   },
+   "h12": true,
+   "text": "1:07 PM · SAT 14 NOV"
+  },
+  {
+   "state": "synced",
+   "local": {
+    "year": 2026,
+    "month": 1,
+    "day": 1,
+    "wday": 4,
+    "hour": 0,
+    "minute": 0
+   },
+   "h12": false,
+   "text": "00:00 · THU 1 JAN"
+  },
+  {
+   "state": "synced",
+   "local": {
+    "year": 2026,
+    "month": 1,
+    "day": 1,
+    "wday": 4,
+    "hour": 0,
+    "minute": 0
+   },
+   "h12": true,
+   "text": "12:00 AM · THU 1 JAN"
+  },
+  {
+   "state": "none",
+   "local": {
+    "year": 2026,
+    "month": 11,
+    "day": 14,
+    "wday": 6,
+    "hour": 10,
+    "minute": 41
+   },
+   "h12": false,
+   "text": "—"
+  }
+ ],
+ "clock": [
+  {
+   "state": "synced",
+   "now_local": {
+    "year": 2026,
+    "month": 11,
+    "day": 14,
+    "wday": 6,
+    "hour": 10,
+    "minute": 41
+   },
+   "synced_local": {
+    "year": 2026,
+    "month": 11,
+    "day": 14,
+    "wday": 6,
+    "hour": 10,
+    "minute": 12
+   },
+   "h12": false,
+   "text": "SYNCED 10:12"
+  },
+  {
+   "state": "synced",
+   "now_local": {
+    "year": 2026,
+    "month": 11,
+    "day": 14,
+    "wday": 6,
+    "hour": 10,
+    "minute": 41
+   },
+   "synced_local": {
+    "year": 2026,
+    "month": 11,
+    "day": 14,
+    "wday": 6,
+    "hour": 9,
+    "minute": 12
+   },
+   "h12": true,
+   "text": "SYNCED 9:12 AM"
+  },
+  {
+   "state": "synced",
+   "now_local": {
+    "year": 2026,
+    "month": 11,
+    "day": 14,
+    "wday": 6,
+    "hour": 10,
+    "minute": 41
+   },
+   "synced_local": {
+    "year": 2026,
+    "month": 11,
+    "day": 12,
+    "wday": 4,
+    "hour": 22,
+    "minute": 5
+   },
+   "h12": false,
+   "text": "SYNCED 12 NOV"
+  },
+  {
+   "state": "kept",
+   "now_local": {
+    "year": 2026,
+    "month": 11,
+    "day": 14,
+    "wday": 6,
+    "hour": 10,
+    "minute": 41
+   },
+   "synced_local": {
+    "year": 2026,
+    "month": 11,
+    "day": 12,
+    "wday": 4,
+    "hour": 22,
+    "minute": 5
+   },
+   "h12": false,
+   "text": "KEPT SINCE RESTART"
+  },
+  {
+   "state": "none",
+   "now_local": {
+    "year": 2026,
+    "month": 11,
+    "day": 14,
+    "wday": 6,
+    "hour": 10,
+    "minute": 41
+   },
+   "synced_local": null,
+   "h12": false,
+   "text": "NOT SET"
+  }
+ ],
+ "tz": [
+  {
+   "state": "synced",
+   "offset_min": -420,
+   "name": "MST",
+   "text": "MST · UTC-07:00"
+  },
+  {
+   "state": "synced",
+   "offset_min": -360,
+   "name": "MDT",
+   "text": "MDT · UTC-06:00"
+  },
+  {
+   "state": "kept",
+   "offset_min": 60,
+   "name": "CET",
+   "text": "CET · UTC+01:00"
+  },
+  {
+   "state": "synced",
+   "offset_min": 120,
+   "name": "CEST",
+   "text": "CEST · UTC+02:00"
+  },
+  {
+   "state": "synced",
+   "offset_min": 0,
+   "name": "GMT",
+   "text": "GMT · UTC"
+  },
+  {
+   "state": "synced",
+   "offset_min": 60,
+   "name": "BST",
+   "text": "BST · UTC+01:00"
+  },
+  {
+   "state": "synced",
+   "offset_min": 0,
+   "name": "UTC",
+   "text": "UTC"
+  },
+  {
+   "state": "synced",
+   "offset_min": 330,
+   "name": "+0530",
+   "text": "UTC+05:30"
+  },
+  {
+   "state": "synced",
+   "offset_min": 345,
+   "name": "+0545",
+   "text": "UTC+05:45"
+  },
+  {
+   "state": "synced",
+   "offset_min": -210,
+   "name": "NST",
+   "text": "NST · UTC-03:30"
+  },
+  {
+   "state": "synced",
+   "offset_min": 420,
+   "name": "LOC",
+   "text": "UTC+07:00"
+  },
+  {
+   "state": "synced",
+   "offset_min": -180,
+   "name": "-03",
+   "text": "UTC-03:00"
+  },
+  {
+   "state": "synced",
+   "offset_min": 600,
+   "name": "AEST",
+   "text": "AEST · UTC+10:00"
+  },
+  {
+   "state": "none",
+   "offset_min": 0,
+   "name": null,
+   "text": "—"
+  }
+ ],
+ "h12_switch": [
+  {
+   "h12": false,
+   "level": 1
+  },
+  {
+   "h12": true,
+   "level": 0
+  }
+ ]
+}

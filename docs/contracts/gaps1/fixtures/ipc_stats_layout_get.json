@@ -1,0 +1,12 @@
+{
+ "params": null,
+ "result": {
+  "shown": [
+   "cpu",
+   "gpu",
+   "mem",
+   "net"
+  ],
+  "interval_ms": 1000
+ }
+}

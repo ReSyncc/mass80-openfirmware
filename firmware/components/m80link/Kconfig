@@ -1,0 +1,98 @@
+menu "M80 Link (host protocol)"
+
+    choice M80_LINK_TRANSPORT
+        prompt "Host link transport"
+        default M80_LINK_TRANSPORT_UART
+        help
+            Byte stream the M80 Link protocol (docs/PROTOCOL.md) runs over.
+
+        config M80_LINK_TRANSPORT_UART
+            bool "UART (emulator / debug)"
+            help
+                Used by emu/ (UART1 model, bridged to the tests or a TCP port). On real hardware the pins
+                below are unverified and probably not wired anywhere useful.
+
+        config M80_LINK_TRANSPORT_USB_CDC
+            bool "USB CDC-ACM (TinyUSB, real hardware)"
+            select TINYUSB_CDC_ENABLED
+            help
+                The keyboard's USB connection: TinyUSB CDC-ACM on the full-speed USB_OTG11 core, routed to the
+                connector's PHY by the board component (M80_BOARD_USB_PHY). Runs in the emulator's USB OTG model
+                (tests/test_usb_*.py); not yet verified on hardware. firmware/sdkconfig.hw selects it.
+    endchoice
+
+    menu "USB CDC transport"
+        visible if M80_LINK_TRANSPORT_USB_CDC
+
+        config M80_LINK_USB_TX_TIMEOUT_MS
+            int "Longest wait for TX FIFO space per frame (ms)"
+            range 0 5000
+            default 500
+            help
+                Frames are queued into TinyUSB's CDC TX FIFO whole (CONFIG_TINYUSB_CDC_TX_BUFSIZE must hold the
+                largest frame). When the host stops reading, a frame that does not fit waits at most this long and
+                is then dropped whole (counted); later frames are dropped without waiting until the host takes
+                data again, so the link task keeps serving received data. Never a partial frame.
+
+        config M80_LINK_USB_MANUFACTURER
+            string "USB manufacturer string"
+            default "m80 open firmware"
+            help
+                iManufacturer (at most 31 characters). VID/PID stay esp_tinyusb's defaults (0x303A / 0x4001,
+                shared by every esp_tinyusb CDC device), so hosts identify this firmware by the product string.
+
+        config M80_LINK_USB_PRODUCT
+            string "USB product string"
+            default "MASS80 Screen (m80fw)"
+            help
+                iProduct (at most 31 characters). What the host service matches on, together with VID/PID.
+
+        config M80_LINK_USB_INTERFACE
+            string "CDC-ACM interface string"
+            default "M80 Link"
+            help
+                iInterface of the CDC communication interface (at most 31 characters).
+
+        config M80_LINK_USB_SERIAL_FROM_MAC
+            bool "Serial number from the chip's factory MAC (eFuse)"
+            default y
+            help
+                iSerialNumber = prefix + the 12 hex digits of the factory MAC in eFuse BLK1, so every keyboard
+                has its own serial and a host can tell two of them apart.
+
+        config M80_LINK_USB_SERIAL_PREFIX
+            string "Serial number prefix"
+            depends on M80_LINK_USB_SERIAL_FROM_MAC
+            default "M80-"
+            help
+                At most 19 characters (the serial descriptor is limited to 31).
+
+        config M80_LINK_USB_SERIAL
+            string "Fixed serial number"
+            depends on !M80_LINK_USB_SERIAL_FROM_MAC
+            default "0"
+    endmenu
+
+    config M80_LINK_UART_PORT
+        int "UART port"
+        range 1 4
+        default 1
+
+    config M80_LINK_UART_BAUD
+        int "UART baud rate"
+        default 921600
+
+    config M80_LINK_UART_TX_GPIO
+        int "UART TX GPIO (-1 = not routed to a pin)"
+        range -1 54
+        default 32
+        help
+            GPIO32/33 are not used by the stock firmware. GPIO37/38 are the UART0 console and GPIO34-38 are
+            strapping pins, so they are avoided.
+
+    config M80_LINK_UART_RX_GPIO
+        int "UART RX GPIO (-1 = not routed to a pin)"
+        range -1 54
+        default 33
+
+endmenu

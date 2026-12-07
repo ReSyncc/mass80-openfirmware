@@ -1,0 +1,39 @@
+{
+ "args": null,
+ "result": {
+  "state": "failed_to_start",
+  "since_ms": 1794528614050,
+  "managed": null,
+  "service": null,
+  "app": {
+   "version": "0.2.0",
+   "api_major": 1,
+   "m80d": null,
+   "m80d_version": null,
+   "platform": "macos"
+  },
+  "update": false,
+  "reason": {
+   "kind": "not_found",
+   "text": "This app’s copy of the service is missing. Reinstall MASS80 Manager.",
+   "detail": null,
+   "file": null,
+   "line": null,
+   "exit": null,
+   "source": "app"
+  },
+  "incident": null,
+  "restarts": {
+   "recent": 0,
+   "limit": 3,
+   "window_s": 60,
+   "gave_up": false
+  },
+  "notice": null,
+  "stopping": false,
+  "actions": [
+   "start",
+   "copy_details"
+  ]
+ }
+}

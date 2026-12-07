@@ -1,0 +1,14 @@
+{
+  "params": {
+    "slot": "global",
+    "scope": "this_computer",
+    "rotate_s": 0
+  },
+  "error": {
+    "code": -32602,
+    "message": "slot and scope cannot be given together",
+    "data": {
+      "key": "slot"
+    }
+  }
+}

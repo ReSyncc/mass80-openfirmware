@@ -1,0 +1,12 @@
+{
+  "params": {
+    "volume": 50
+  },
+  "error": {
+    "code": -32003,
+    "message": "sound controls are not available on this system",
+    "data": {
+      "reason": "not_supported"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+"_comment": "Hand-verified names for smartKeyboard 0.13.4 (sha256 a2005a2d...333a14), merged by tools/symport.py --manual. Vendor functions carry descriptive names (no symbols exist).",
+"0x4000d6da": {"name": "app_main"},
+"0x400853c2": {"name": "gpio_config", "note": "takes gpio_config_t* {u64 mask, mode, pull_up, pull_down, intr, hys}"},
+"0x4008517c": {"name": "gpio_get_level"},
+"0x4ff22d4a": {"name": "esp_log_write"},
+"0x4ff22e26": {"name": "esp_log_timestamp"},
+"0x40016bf8": {"name": "vendor_pogopin_start", "note": "gpio_config(46-48 out; 45 in + pull-down) then task pogopin_read; no-op if running"},
+"0x40015916": {"name": "vendor_pogopin_read_task"},
+"0x4001c8dc": {"name": "vendor_sd_card_init", "note": "LDO4 3300 mV, esp_vfs_fat_sdmmc_mount('/sdcard')"},
+"0x4001ed72": {"name": "vendor_nvs_get_startmode"},
+"0x4001ee58": {"name": "vendor_nvs_set_startmode"}
+}

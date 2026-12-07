@@ -1,0 +1,13 @@
+{
+ "params": {
+  "host_id": "000102030405060708090a0b0c0d0e0f"
+ },
+ "error": {
+  "code": -32602,
+  "message": "this computer's own profile cannot be forgotten",
+  "data": {
+   "key": "host_id",
+   "reason": "own"
+  }
+ }
+}

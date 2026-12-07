@@ -1,0 +1,1362 @@
+{
+ "order": "params (-32602, data.key: route, hold_s, sha256, device_id, path), then unavailable, busy, locked (-32010 with that data.kind), then the check's refusals, then confirm_mismatch, then older (without allow_older), all as one -32010 \"refused\" listing them; else the job (route \"catch\" when the rehearsal asks for it)",
+ "cases": [
+  {
+   "name": "ok",
+   "what": "the bundled update, confirmed",
+   "params": {
+    "source": {
+     "kind": "bundled"
+    },
+    "confirm": {
+     "sha256": "04dacefa1bff0d84289c49e2a12d75640bc65964e9b320cbbd0de33654f2a060",
+     "device_id": "a1b2c3d4e5f6"
+    }
+   },
+   "env": {
+    "unavailable": false,
+    "busy": false,
+    "locked": false
+   },
+   "check": {
+    "source": {
+     "kind": "bundled"
+    },
+    "image": {
+     "version": "0.3.0",
+     "build": "1a2b3c4d5e6f7a8b-hw",
+     "rev_min": 0,
+     "rev_max": 199,
+     "refusals": []
+    },
+    "link": {
+     "fw": "m80fw",
+     "fw_ver": "0.2.0",
+     "build": "e82efec393f8f089-hw",
+     "device_id": "a1b2c3d4e5f6"
+    },
+    "ports": [
+     {
+      "path": "/dev/cu.usbmodem21401",
+      "vid": 12346,
+      "pid": 16385,
+      "serial": "M80-A1B2C3D4E5F6",
+      "product": "MASS80 Screen (m80fw)"
+     },
+     {
+      "path": null,
+      "vid": 19799,
+      "pid": 128,
+      "serial": null,
+      "product": "Mass 80"
+     }
+    ],
+    "records": {
+     "a1b2c3d4e5f6": {
+      "fw_ver": "0.2.0",
+      "build": "e82efec393f8f089-hw",
+      "revision": 103
+     }
+    },
+    "recovery": null
+   },
+   "confirm_matches": {
+    "sha256": true
+   },
+   "expected": {
+    "job": {
+     "route": "command",
+     "dry_run": false
+    }
+   }
+  },
+  {
+   "name": "rehearsal_catch",
+   "what": "a rehearsal forced through the catch, holding 30 s",
+   "params": {
+    "source": {
+     "kind": "bundled"
+    },
+    "confirm": {
+     "sha256": "04dacefa1bff0d84289c49e2a12d75640bc65964e9b320cbbd0de33654f2a060",
+     "device_id": "a1b2c3d4e5f6"
+    },
+    "dry_run": true,
+    "route": "catch",
+    "hold_s": 30
+   },
+   "env": {
+    "unavailable": false,
+    "busy": false,
+    "locked": false
+   },
+   "check": {
+    "source": {
+     "kind": "bundled"
+    },
+    "image": {
+     "version": "0.3.0",
+     "build": "1a2b3c4d5e6f7a8b-hw",
+     "rev_min": 0,
+     "rev_max": 199,
+     "refusals": []
+    },
+    "link": {
+     "fw": "m80fw",
+     "fw_ver": "0.2.0",
+     "build": "e82efec393f8f089-hw",
+     "device_id": "a1b2c3d4e5f6"
+    },
+    "ports": [
+     {
+      "path": "/dev/cu.usbmodem21401",
+      "vid": 12346,
+      "pid": 16385,
+      "serial": "M80-A1B2C3D4E5F6",
+      "product": "MASS80 Screen (m80fw)"
+     },
+     {
+      "path": null,
+      "vid": 19799,
+      "pid": 128,
+      "serial": null,
+      "product": "Mass 80"
+     }
+    ],
+    "records": {
+     "a1b2c3d4e5f6": {
+      "fw_ver": "0.2.0",
+      "build": "e82efec393f8f089-hw",
+      "revision": 103
+     }
+    },
+    "recovery": null
+   },
+   "confirm_matches": {
+    "sha256": true
+   },
+   "expected": {
+    "job": {
+     "route": "catch",
+     "dry_run": true
+    }
+   }
+  },
+  {
+   "name": "hold_without_dry_run",
+   "what": "hold_s is only for a rehearsal",
+   "params": {
+    "source": {
+     "kind": "bundled"
+    },
+    "confirm": {
+     "sha256": "04dacefa1bff0d84289c49e2a12d75640bc65964e9b320cbbd0de33654f2a060",
+     "device_id": "a1b2c3d4e5f6"
+    },
+    "hold_s": 30
+   },
+   "env": {
+    "unavailable": false,
+    "busy": false,
+    "locked": false
+   },
+   "check": {
+    "source": {
+     "kind": "bundled"
+    },
+    "image": {
+     "version": "0.3.0",
+     "build": "1a2b3c4d5e6f7a8b-hw",
+     "rev_min": 0,
+     "rev_max": 199,
+     "refusals": []
+    },
+    "link": {
+     "fw": "m80fw",
+     "fw_ver": "0.2.0",
+     "build": "e82efec393f8f089-hw",
+     "device_id": "a1b2c3d4e5f6"
+    },
+    "ports": [
+     {
+      "path": "/dev/cu.usbmodem21401",
+      "vid": 12346,
+      "pid": 16385,
+      "serial": "M80-A1B2C3D4E5F6",
+      "product": "MASS80 Screen (m80fw)"
+     },
+     {
+      "path": null,
+      "vid": 19799,
+      "pid": 128,
+      "serial": null,
+      "product": "Mass 80"
+     }
+    ],
+    "records": {
+     "a1b2c3d4e5f6": {
+      "fw_ver": "0.2.0",
+      "build": "e82efec393f8f089-hw",
+      "revision": 103
+     }
+    },
+    "recovery": null
+   },
+   "confirm_matches": {
+    "sha256": true
+   },
+   "expected": {
+    "error": {
+     "code": -32602,
+     "message": "invalid params: hold_s",
+     "data": {
+      "key": "hold_s"
+     }
+    }
+   }
+  },
+  {
+   "name": "route_without_dry_run",
+   "what": "route is only for a rehearsal",
+   "params": {
+    "source": {
+     "kind": "bundled"
+    },
+    "confirm": {
+     "sha256": "04dacefa1bff0d84289c49e2a12d75640bc65964e9b320cbbd0de33654f2a060",
+     "device_id": "a1b2c3d4e5f6"
+    },
+    "route": "catch"
+   },
+   "env": {
+    "unavailable": false,
+    "busy": false,
+    "locked": false
+   },
+   "check": {
+    "source": {
+     "kind": "bundled"
+    },
+    "image": {
+     "version": "0.3.0",
+     "build": "1a2b3c4d5e6f7a8b-hw",
+     "rev_min": 0,
+     "rev_max": 199,
+     "refusals": []
+    },
+    "link": {
+     "fw": "m80fw",
+     "fw_ver": "0.2.0",
+     "build": "e82efec393f8f089-hw",
+     "device_id": "a1b2c3d4e5f6"
+    },
+    "ports": [
+     {
+      "path": "/dev/cu.usbmodem21401",
+      "vid": 12346,
+      "pid": 16385,
+      "serial": "M80-A1B2C3D4E5F6",
+      "product": "MASS80 Screen (m80fw)"
+     },
+     {
+      "path": null,
+      "vid": 19799,
+      "pid": 128,
+      "serial": null,
+      "product": "Mass 80"
+     }
+    ],
+    "records": {
+     "a1b2c3d4e5f6": {
+      "fw_ver": "0.2.0",
+      "build": "e82efec393f8f089-hw",
+      "revision": 103
+     }
+    },
+    "recovery": null
+   },
+   "confirm_matches": {
+    "sha256": true
+   },
+   "expected": {
+    "error": {
+     "code": -32602,
+     "message": "invalid params: route",
+     "data": {
+      "key": "route"
+     }
+    }
+   }
+  },
+  {
+   "name": "hold_too_long",
+   "what": "hold_s above 120",
+   "params": {
+    "source": {
+     "kind": "bundled"
+    },
+    "confirm": {
+     "sha256": "04dacefa1bff0d84289c49e2a12d75640bc65964e9b320cbbd0de33654f2a060",
+     "device_id": "a1b2c3d4e5f6"
+    },
+    "dry_run": true,
+    "hold_s": 121
+   },
+   "env": {
+    "unavailable": false,
+    "busy": false,
+    "locked": false
+   },
+   "check": {
+    "source": {
+     "kind": "bundled"
+    },
+    "image": {
+     "version": "0.3.0",
+     "build": "1a2b3c4d5e6f7a8b-hw",
+     "rev_min": 0,
+     "rev_max": 199,
+     "refusals": []
+    },
+    "link": {
+     "fw": "m80fw",
+     "fw_ver": "0.2.0",
+     "build": "e82efec393f8f089-hw",
+     "device_id": "a1b2c3d4e5f6"
+    },
+    "ports": [
+     {
+      "path": "/dev/cu.usbmodem21401",
+      "vid": 12346,
+      "pid": 16385,
+      "serial": "M80-A1B2C3D4E5F6",
+      "product": "MASS80 Screen (m80fw)"
+     },
+     {
+      "path": null,
+      "vid": 19799,
+      "pid": 128,
+      "serial": null,
+      "product": "Mass 80"
+     }
+    ],
+    "records": {
+     "a1b2c3d4e5f6": {
+      "fw_ver": "0.2.0",
+      "build": "e82efec393f8f089-hw",
+      "revision": 103
+     }
+    },
+    "recovery": null
+   },
+   "confirm_matches": {
+    "sha256": true
+   },
+   "expected": {
+    "error": {
+     "code": -32602,
+     "message": "invalid params: hold_s",
+     "data": {
+      "key": "hold_s"
+     }
+    }
+   }
+  },
+  {
+   "name": "sha_prefix_only",
+   "what": "an 8-digit SHA-256 prefix is not a confirmation",
+   "params": {
+    "source": {
+     "kind": "bundled"
+    },
+    "confirm": {
+     "sha256": "04dacefa",
+     "device_id": "a1b2c3d4e5f6"
+    }
+   },
+   "env": {
+    "unavailable": false,
+    "busy": false,
+    "locked": false
+   },
+   "check": {
+    "source": {
+     "kind": "bundled"
+    },
+    "image": {
+     "version": "0.3.0",
+     "build": "1a2b3c4d5e6f7a8b-hw",
+     "rev_min": 0,
+     "rev_max": 199,
+     "refusals": []
+    },
+    "link": {
+     "fw": "m80fw",
+     "fw_ver": "0.2.0",
+     "build": "e82efec393f8f089-hw",
+     "device_id": "a1b2c3d4e5f6"
+    },
+    "ports": [
+     {
+      "path": "/dev/cu.usbmodem21401",
+      "vid": 12346,
+      "pid": 16385,
+      "serial": "M80-A1B2C3D4E5F6",
+      "product": "MASS80 Screen (m80fw)"
+     },
+     {
+      "path": null,
+      "vid": 19799,
+      "pid": 128,
+      "serial": null,
+      "product": "Mass 80"
+     }
+    ],
+    "records": {
+     "a1b2c3d4e5f6": {
+      "fw_ver": "0.2.0",
+      "build": "e82efec393f8f089-hw",
+      "revision": 103
+     }
+    },
+    "recovery": null
+   },
+   "confirm_matches": {
+    "sha256": true
+   },
+   "expected": {
+    "error": {
+     "code": -32602,
+     "message": "invalid params: sha256",
+     "data": {
+      "key": "sha256"
+     }
+    }
+   }
+  },
+  {
+   "name": "device_id_with_colons",
+   "what": "the device id in another form",
+   "params": {
+    "source": {
+     "kind": "bundled"
+    },
+    "confirm": {
+     "sha256": "04dacefa1bff0d84289c49e2a12d75640bc65964e9b320cbbd0de33654f2a060",
+     "device_id": "A1:B2:C3:D4:E5:F6"
+    }
+   },
+   "env": {
+    "unavailable": false,
+    "busy": false,
+    "locked": false
+   },
+   "check": {
+    "source": {
+     "kind": "bundled"
+    },
+    "image": {
+     "version": "0.3.0",
+     "build": "1a2b3c4d5e6f7a8b-hw",
+     "rev_min": 0,
+     "rev_max": 199,
+     "refusals": []
+    },
+    "link": {
+     "fw": "m80fw",
+     "fw_ver": "0.2.0",
+     "build": "e82efec393f8f089-hw",
+     "device_id": "a1b2c3d4e5f6"
+    },
+    "ports": [
+     {
+      "path": "/dev/cu.usbmodem21401",
+      "vid": 12346,
+      "pid": 16385,
+      "serial": "M80-A1B2C3D4E5F6",
+      "product": "MASS80 Screen (m80fw)"
+     },
+     {
+      "path": null,
+      "vid": 19799,
+      "pid": 128,
+      "serial": null,
+      "product": "Mass 80"
+     }
+    ],
+    "records": {
+     "a1b2c3d4e5f6": {
+      "fw_ver": "0.2.0",
+      "build": "e82efec393f8f089-hw",
+      "revision": 103
+     }
+    },
+    "recovery": null
+   },
+   "confirm_matches": {
+    "sha256": true
+   },
+   "expected": {
+    "error": {
+     "code": -32602,
+     "message": "invalid params: device_id",
+     "data": {
+      "key": "device_id"
+     }
+    }
+   }
+  },
+  {
+   "name": "relative_path",
+   "what": "a relative file path",
+   "params": {
+    "source": {
+     "kind": "file",
+     "path": "m80fw.bin"
+    },
+    "confirm": {
+     "sha256": "04dacefa1bff0d84289c49e2a12d75640bc65964e9b320cbbd0de33654f2a060",
+     "device_id": "a1b2c3d4e5f6"
+    }
+   },
+   "env": {
+    "unavailable": false,
+    "busy": false,
+    "locked": false
+   },
+   "check": {
+    "source": {
+     "kind": "bundled"
+    },
+    "image": {
+     "version": "0.3.0",
+     "build": "1a2b3c4d5e6f7a8b-hw",
+     "rev_min": 0,
+     "rev_max": 199,
+     "refusals": []
+    },
+    "link": {
+     "fw": "m80fw",
+     "fw_ver": "0.2.0",
+     "build": "e82efec393f8f089-hw",
+     "device_id": "a1b2c3d4e5f6"
+    },
+    "ports": [
+     {
+      "path": "/dev/cu.usbmodem21401",
+      "vid": 12346,
+      "pid": 16385,
+      "serial": "M80-A1B2C3D4E5F6",
+      "product": "MASS80 Screen (m80fw)"
+     },
+     {
+      "path": null,
+      "vid": 19799,
+      "pid": 128,
+      "serial": null,
+      "product": "Mass 80"
+     }
+    ],
+    "records": {
+     "a1b2c3d4e5f6": {
+      "fw_ver": "0.2.0",
+      "build": "e82efec393f8f089-hw",
+      "revision": 103
+     }
+    },
+    "recovery": null
+   },
+   "confirm_matches": {
+    "sha256": true
+   },
+   "expected": {
+    "error": {
+     "code": -32602,
+     "message": "invalid params: path",
+     "data": {
+      "key": "path"
+     }
+    }
+   }
+  },
+  {
+   "name": "unavailable",
+   "what": "a service without FwEnv (inert)",
+   "params": {
+    "source": {
+     "kind": "bundled"
+    },
+    "confirm": {
+     "sha256": "04dacefa1bff0d84289c49e2a12d75640bc65964e9b320cbbd0de33654f2a060",
+     "device_id": "a1b2c3d4e5f6"
+    }
+   },
+   "env": {
+    "unavailable": true,
+    "busy": false,
+    "locked": false
+   },
+   "check": {
+    "source": {
+     "kind": "bundled"
+    },
+    "image": {
+     "version": "0.3.0",
+     "build": "1a2b3c4d5e6f7a8b-hw",
+     "rev_min": 0,
+     "rev_max": 199,
+     "refusals": []
+    },
+    "link": {
+     "fw": "m80fw",
+     "fw_ver": "0.2.0",
+     "build": "e82efec393f8f089-hw",
+     "device_id": "a1b2c3d4e5f6"
+    },
+    "ports": [
+     {
+      "path": "/dev/cu.usbmodem21401",
+      "vid": 12346,
+      "pid": 16385,
+      "serial": "M80-A1B2C3D4E5F6",
+      "product": "MASS80 Screen (m80fw)"
+     },
+     {
+      "path": null,
+      "vid": 19799,
+      "pid": 128,
+      "serial": null,
+      "product": "Mass 80"
+     }
+    ],
+    "records": {
+     "a1b2c3d4e5f6": {
+      "fw_ver": "0.2.0",
+      "build": "e82efec393f8f089-hw",
+      "revision": 103
+     }
+    },
+    "recovery": null
+   },
+   "confirm_matches": {
+    "sha256": true
+   },
+   "expected": {
+    "error": {
+     "code": -32010,
+     "message": "This copy of the service cannot update firmware.",
+     "data": {
+      "kind": "unavailable"
+     }
+    }
+   }
+  },
+  {
+   "name": "busy",
+   "what": "a job runs",
+   "params": {
+    "source": {
+     "kind": "bundled"
+    },
+    "confirm": {
+     "sha256": "04dacefa1bff0d84289c49e2a12d75640bc65964e9b320cbbd0de33654f2a060",
+     "device_id": "a1b2c3d4e5f6"
+    }
+   },
+   "env": {
+    "unavailable": false,
+    "busy": true,
+    "locked": false
+   },
+   "check": {
+    "source": {
+     "kind": "bundled"
+    },
+    "image": {
+     "version": "0.3.0",
+     "build": "1a2b3c4d5e6f7a8b-hw",
+     "rev_min": 0,
+     "rev_max": 199,
+     "refusals": []
+    },
+    "link": {
+     "fw": "m80fw",
+     "fw_ver": "0.2.0",
+     "build": "e82efec393f8f089-hw",
+     "device_id": "a1b2c3d4e5f6"
+    },
+    "ports": [
+     {
+      "path": "/dev/cu.usbmodem21401",
+      "vid": 12346,
+      "pid": 16385,
+      "serial": "M80-A1B2C3D4E5F6",
+      "product": "MASS80 Screen (m80fw)"
+     },
+     {
+      "path": null,
+      "vid": 19799,
+      "pid": 128,
+      "serial": null,
+      "product": "Mass 80"
+     }
+    ],
+    "records": {
+     "a1b2c3d4e5f6": {
+      "fw_ver": "0.2.0",
+      "build": "e82efec393f8f089-hw",
+      "revision": 103
+     }
+    },
+    "recovery": null
+   },
+   "confirm_matches": {
+    "sha256": true
+   },
+   "expected": {
+    "error": {
+     "code": -32010,
+     "message": "An update is already running.",
+     "data": {
+      "kind": "busy"
+     }
+    }
+   }
+  },
+  {
+   "name": "locked",
+   "what": "the computer is locked",
+   "params": {
+    "source": {
+     "kind": "bundled"
+    },
+    "confirm": {
+     "sha256": "04dacefa1bff0d84289c49e2a12d75640bc65964e9b320cbbd0de33654f2a060",
+     "device_id": "a1b2c3d4e5f6"
+    }
+   },
+   "env": {
+    "unavailable": false,
+    "busy": false,
+    "locked": true
+   },
+   "check": {
+    "source": {
+     "kind": "bundled"
+    },
+    "image": {
+     "version": "0.3.0",
+     "build": "1a2b3c4d5e6f7a8b-hw",
+     "rev_min": 0,
+     "rev_max": 199,
+     "refusals": []
+    },
+    "link": {
+     "fw": "m80fw",
+     "fw_ver": "0.2.0",
+     "build": "e82efec393f8f089-hw",
+     "device_id": "a1b2c3d4e5f6"
+    },
+    "ports": [
+     {
+      "path": "/dev/cu.usbmodem21401",
+      "vid": 12346,
+      "pid": 16385,
+      "serial": "M80-A1B2C3D4E5F6",
+      "product": "MASS80 Screen (m80fw)"
+     },
+     {
+      "path": null,
+      "vid": 19799,
+      "pid": 128,
+      "serial": null,
+      "product": "Mass 80"
+     }
+    ],
+    "records": {
+     "a1b2c3d4e5f6": {
+      "fw_ver": "0.2.0",
+      "build": "e82efec393f8f089-hw",
+      "revision": 103
+     }
+    },
+    "recovery": null
+   },
+   "confirm_matches": {
+    "sha256": true
+   },
+   "expected": {
+    "error": {
+     "code": -32010,
+     "message": "The computer is locked.",
+     "data": {
+      "kind": "locked"
+     }
+    }
+   }
+  },
+  {
+   "name": "busy_and_locked",
+   "what": "busy wins over locked",
+   "params": {
+    "source": {
+     "kind": "bundled"
+    },
+    "confirm": {
+     "sha256": "04dacefa1bff0d84289c49e2a12d75640bc65964e9b320cbbd0de33654f2a060",
+     "device_id": "a1b2c3d4e5f6"
+    }
+   },
+   "env": {
+    "unavailable": false,
+    "busy": true,
+    "locked": true
+   },
+   "check": {
+    "source": {
+     "kind": "bundled"
+    },
+    "image": {
+     "version": "0.3.0",
+     "build": "1a2b3c4d5e6f7a8b-hw",
+     "rev_min": 0,
+     "rev_max": 199,
+     "refusals": []
+    },
+    "link": {
+     "fw": "m80fw",
+     "fw_ver": "0.2.0",
+     "build": "e82efec393f8f089-hw",
+     "device_id": "a1b2c3d4e5f6"
+    },
+    "ports": [
+     {
+      "path": "/dev/cu.usbmodem21401",
+      "vid": 12346,
+      "pid": 16385,
+      "serial": "M80-A1B2C3D4E5F6",
+      "product": "MASS80 Screen (m80fw)"
+     },
+     {
+      "path": null,
+      "vid": 19799,
+      "pid": 128,
+      "serial": null,
+      "product": "Mass 80"
+     }
+    ],
+    "records": {
+     "a1b2c3d4e5f6": {
+      "fw_ver": "0.2.0",
+      "build": "e82efec393f8f089-hw",
+      "revision": 103
+     }
+    },
+    "recovery": null
+   },
+   "confirm_matches": {
+    "sha256": true
+   },
+   "expected": {
+    "error": {
+     "code": -32010,
+     "message": "An update is already running.",
+     "data": {
+      "kind": "busy"
+     }
+    }
+   }
+  },
+  {
+   "name": "refused_by_check",
+   "what": "the check refuses (same build)",
+   "params": {
+    "source": {
+     "kind": "bundled"
+    },
+    "confirm": {
+     "sha256": "04dacefa1bff0d84289c49e2a12d75640bc65964e9b320cbbd0de33654f2a060",
+     "device_id": "a1b2c3d4e5f6"
+    }
+   },
+   "env": {
+    "unavailable": false,
+    "busy": false,
+    "locked": false
+   },
+   "check": {
+    "source": {
+     "kind": "bundled"
+    },
+    "image": {
+     "version": "0.3.0",
+     "build": "1a2b3c4d5e6f7a8b-hw",
+     "rev_min": 0,
+     "rev_max": 199,
+     "refusals": []
+    },
+    "link": {
+     "fw": "m80fw",
+     "fw_ver": "0.3.0",
+     "build": "1a2b3c4d5e6f7a8b-hw",
+     "device_id": "a1b2c3d4e5f6"
+    },
+    "ports": [
+     {
+      "path": "/dev/cu.usbmodem21401",
+      "vid": 12346,
+      "pid": 16385,
+      "serial": "M80-A1B2C3D4E5F6",
+      "product": "MASS80 Screen (m80fw)"
+     },
+     {
+      "path": null,
+      "vid": 19799,
+      "pid": 128,
+      "serial": null,
+      "product": "Mass 80"
+     }
+    ],
+    "records": {
+     "a1b2c3d4e5f6": {
+      "fw_ver": "0.3.0",
+      "build": "1a2b3c4d5e6f7a8b-hw",
+      "revision": 103
+     }
+    },
+    "recovery": null
+   },
+   "confirm_matches": {
+    "sha256": true
+   },
+   "expected": {
+    "error": {
+     "code": -32010,
+     "data": {
+      "kind": "refused",
+      "refusals": [
+       "same_build"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "name": "sha_mismatch",
+   "what": "the image changed since the check",
+   "params": {
+    "source": {
+     "kind": "bundled"
+    },
+    "confirm": {
+     "sha256": "04dacefa1bff0d84289c49e2a12d75640bc65964e9b320cbbd0de33654f2a060",
+     "device_id": "a1b2c3d4e5f6"
+    }
+   },
+   "env": {
+    "unavailable": false,
+    "busy": false,
+    "locked": false
+   },
+   "check": {
+    "source": {
+     "kind": "bundled"
+    },
+    "image": {
+     "version": "0.3.0",
+     "build": "1a2b3c4d5e6f7a8b-hw",
+     "rev_min": 0,
+     "rev_max": 199,
+     "refusals": []
+    },
+    "link": {
+     "fw": "m80fw",
+     "fw_ver": "0.2.0",
+     "build": "e82efec393f8f089-hw",
+     "device_id": "a1b2c3d4e5f6"
+    },
+    "ports": [
+     {
+      "path": "/dev/cu.usbmodem21401",
+      "vid": 12346,
+      "pid": 16385,
+      "serial": "M80-A1B2C3D4E5F6",
+      "product": "MASS80 Screen (m80fw)"
+     },
+     {
+      "path": null,
+      "vid": 19799,
+      "pid": 128,
+      "serial": null,
+      "product": "Mass 80"
+     }
+    ],
+    "records": {
+     "a1b2c3d4e5f6": {
+      "fw_ver": "0.2.0",
+      "build": "e82efec393f8f089-hw",
+      "revision": 103
+     }
+    },
+    "recovery": null
+   },
+   "confirm_matches": {
+    "sha256": false
+   },
+   "expected": {
+    "error": {
+     "code": -32010,
+     "data": {
+      "kind": "refused",
+      "refusals": [
+       "confirm_mismatch"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "name": "device_mismatch",
+   "what": "another keyboard is linked now",
+   "params": {
+    "source": {
+     "kind": "bundled"
+    },
+    "confirm": {
+     "sha256": "04dacefa1bff0d84289c49e2a12d75640bc65964e9b320cbbd0de33654f2a060",
+     "device_id": "0a1b2c3d4e5f"
+    }
+   },
+   "env": {
+    "unavailable": false,
+    "busy": false,
+    "locked": false
+   },
+   "check": {
+    "source": {
+     "kind": "bundled"
+    },
+    "image": {
+     "version": "0.3.0",
+     "build": "1a2b3c4d5e6f7a8b-hw",
+     "rev_min": 0,
+     "rev_max": 199,
+     "refusals": []
+    },
+    "link": {
+     "fw": "m80fw",
+     "fw_ver": "0.2.0",
+     "build": "e82efec393f8f089-hw",
+     "device_id": "a1b2c3d4e5f6"
+    },
+    "ports": [
+     {
+      "path": "/dev/cu.usbmodem21401",
+      "vid": 12346,
+      "pid": 16385,
+      "serial": "M80-A1B2C3D4E5F6",
+      "product": "MASS80 Screen (m80fw)"
+     },
+     {
+      "path": null,
+      "vid": 19799,
+      "pid": 128,
+      "serial": null,
+      "product": "Mass 80"
+     }
+    ],
+    "records": {
+     "a1b2c3d4e5f6": {
+      "fw_ver": "0.2.0",
+      "build": "e82efec393f8f089-hw",
+      "revision": 103
+     }
+    },
+    "recovery": null
+   },
+   "confirm_matches": {
+    "sha256": true
+   },
+   "expected": {
+    "error": {
+     "code": -32010,
+     "data": {
+      "kind": "refused",
+      "refusals": [
+       "confirm_mismatch"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "name": "older_without_consent",
+   "what": "an older file without allow_older",
+   "params": {
+    "source": {
+     "kind": "file",
+     "path": "/Users/me/m80/firmware/build-hw/m80fw.bin"
+    },
+    "confirm": {
+     "sha256": "04dacefa1bff0d84289c49e2a12d75640bc65964e9b320cbbd0de33654f2a060",
+     "device_id": "a1b2c3d4e5f6"
+    }
+   },
+   "env": {
+    "unavailable": false,
+    "busy": false,
+    "locked": false
+   },
+   "check": {
+    "source": {
+     "kind": "file",
+     "path": "/Users/me/m80/firmware/build-hw/m80fw.bin"
+    },
+    "image": {
+     "version": "0.2.0",
+     "build": "e82efec393f8f089-hw",
+     "rev_min": 0,
+     "rev_max": 199,
+     "refusals": []
+    },
+    "link": {
+     "fw": "m80fw",
+     "fw_ver": "0.3.0",
+     "build": "1a2b3c4d5e6f7a8b-hw",
+     "device_id": "a1b2c3d4e5f6"
+    },
+    "ports": [
+     {
+      "path": "/dev/cu.usbmodem21401",
+      "vid": 12346,
+      "pid": 16385,
+      "serial": "M80-A1B2C3D4E5F6",
+      "product": "MASS80 Screen (m80fw)"
+     },
+     {
+      "path": null,
+      "vid": 19799,
+      "pid": 128,
+      "serial": null,
+      "product": "Mass 80"
+     }
+    ],
+    "records": {
+     "a1b2c3d4e5f6": {
+      "fw_ver": "0.3.0",
+      "build": "1a2b3c4d5e6f7a8b-hw",
+      "revision": 103
+     }
+    },
+    "recovery": null
+   },
+   "confirm_matches": {
+    "sha256": true
+   },
+   "expected": {
+    "error": {
+     "code": -32010,
+     "data": {
+      "kind": "refused",
+      "refusals": [
+       "older"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "name": "older_with_consent",
+   "what": "the same with allow_older",
+   "params": {
+    "source": {
+     "kind": "file",
+     "path": "/Users/me/m80/firmware/build-hw/m80fw.bin"
+    },
+    "confirm": {
+     "sha256": "04dacefa1bff0d84289c49e2a12d75640bc65964e9b320cbbd0de33654f2a060",
+     "device_id": "a1b2c3d4e5f6",
+     "allow_older": true
+    }
+   },
+   "env": {
+    "unavailable": false,
+    "busy": false,
+    "locked": false
+   },
+   "check": {
+    "source": {
+     "kind": "file",
+     "path": "/Users/me/m80/firmware/build-hw/m80fw.bin"
+    },
+    "image": {
+     "version": "0.2.0",
+     "build": "e82efec393f8f089-hw",
+     "rev_min": 0,
+     "rev_max": 199,
+     "refusals": []
+    },
+    "link": {
+     "fw": "m80fw",
+     "fw_ver": "0.3.0",
+     "build": "1a2b3c4d5e6f7a8b-hw",
+     "device_id": "a1b2c3d4e5f6"
+    },
+    "ports": [
+     {
+      "path": "/dev/cu.usbmodem21401",
+      "vid": 12346,
+      "pid": 16385,
+      "serial": "M80-A1B2C3D4E5F6",
+      "product": "MASS80 Screen (m80fw)"
+     },
+     {
+      "path": null,
+      "vid": 19799,
+      "pid": 128,
+      "serial": null,
+      "product": "Mass 80"
+     }
+    ],
+    "records": {
+     "a1b2c3d4e5f6": {
+      "fw_ver": "0.3.0",
+      "build": "1a2b3c4d5e6f7a8b-hw",
+      "revision": 103
+     }
+    },
+    "recovery": null
+   },
+   "confirm_matches": {
+    "sha256": true
+   },
+   "expected": {
+    "job": {
+     "route": "command",
+     "dry_run": false
+    }
+   }
+  },
+  {
+   "name": "safe_mode_same_build",
+   "what": "safe mode, the keyboard's recorded build is the bundled one (FU-DC5)",
+   "params": {
+    "source": {
+     "kind": "bundled"
+    },
+    "confirm": {
+     "sha256": "04dacefa1bff0d84289c49e2a12d75640bc65964e9b320cbbd0de33654f2a060",
+     "device_id": "a1b2c3d4e5f6"
+    }
+   },
+   "env": {
+    "unavailable": false,
+    "busy": false,
+    "locked": false
+   },
+   "check": {
+    "source": {
+     "kind": "bundled"
+    },
+    "image": {
+     "version": "0.3.0",
+     "build": "1a2b3c4d5e6f7a8b-hw",
+     "rev_min": 0,
+     "rev_max": 199,
+     "refusals": []
+    },
+    "link": null,
+    "ports": [
+     {
+      "path": "/dev/cu.usbmodem21401",
+      "vid": 12346,
+      "pid": 4097,
+      "serial": "A1:B2:C3:D4:E5:F6",
+      "product": "USB JTAG/serial debug unit"
+     },
+     {
+      "path": null,
+      "vid": 19799,
+      "pid": 128,
+      "serial": null,
+      "product": "Mass 80"
+     }
+    ],
+    "records": {
+     "a1b2c3d4e5f6": {
+      "fw_ver": "0.3.0",
+      "build": "1a2b3c4d5e6f7a8b-hw",
+      "revision": 103
+     }
+    },
+    "recovery": null
+   },
+   "confirm_matches": {
+    "sha256": true
+   },
+   "expected": {
+    "job": {
+     "route": "console",
+     "dry_run": false
+    }
+   }
+  },
+  {
+   "name": "recovery_catch",
+   "what": "the recovery of an interrupted write, no console now",
+   "params": {
+    "source": {
+     "kind": "recovery"
+    },
+    "confirm": {
+     "sha256": "04dacefa1bff0d84289c49e2a12d75640bc65964e9b320cbbd0de33654f2a060",
+     "device_id": "a1b2c3d4e5f6"
+    }
+   },
+   "env": {
+    "unavailable": false,
+    "busy": false,
+    "locked": false
+   },
+   "check": {
+    "source": {
+     "kind": "recovery"
+    },
+    "image": {
+     "version": "0.3.0",
+     "build": "1a2b3c4d5e6f7a8b-hw",
+     "rev_min": 0,
+     "rev_max": 199,
+     "refusals": []
+    },
+    "link": null,
+    "ports": [
+     {
+      "path": null,
+      "vid": 19799,
+      "pid": 128,
+      "serial": null,
+      "product": "Mass 80"
+     }
+    ],
+    "records": {
+     "a1b2c3d4e5f6": {
+      "fw_ver": "0.2.0",
+      "build": "e82efec393f8f089-hw",
+      "revision": 103
+     }
+    },
+    "recovery": "a1b2c3d4e5f6"
+   },
+   "confirm_matches": {
+    "sha256": true
+   },
+   "expected": {
+    "job": {
+     "route": "catch",
+     "dry_run": false
+    }
+   }
+  }
+ ]
+}

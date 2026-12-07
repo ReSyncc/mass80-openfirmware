@@ -1,0 +1,15 @@
+{
+ "args": {
+  "lines": 20
+ },
+ "result": {
+  "path": "/Users/me/Library/Logs/m80d.log",
+  "exists": true,
+  "lines": [
+   "2026-11-14T10:01:00.112Z  INFO m80d: m80d starting version=\"0.2.0\"",
+   "2026-11-14T10:01:00.420Z  INFO m80_link::supervisor: linked generation=1",
+   "2026-11-14T10:02:00.010Z ERROR m80d::features::lifecycle: panic: index out of bounds"
+  ],
+  "truncated": false
+ }
+}

@@ -1,0 +1,13 @@
+{
+  "chan": 9,
+  "kind": 0,
+  "method": 1,
+  "payload": {
+    "on": true,
+    "hud": true,
+    "name": "LG HDR 4K",
+    "mic": true,
+    "mic_muted": false,
+    "mic_use": false
+  }
+}

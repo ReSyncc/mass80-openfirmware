@@ -1,0 +1,9 @@
+{
+ "params": {
+  "path": "/home/me/themes/dusk.json",
+  "replace": true
+ },
+ "result": {
+  "id": "dusk"
+ }
+}

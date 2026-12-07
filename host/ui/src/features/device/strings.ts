@@ -1,0 +1,28 @@
+// The words of the Device page (design/screens/desktop/device.md "Copy"). Apostrophes are typographic (U+2019). The
+// firmware status words are fw/strings.ts, the service panel's lifecycle/strings.ts.
+export const T = {
+  notConnected: "Not connected",
+  connectToRestart: "Connect the keyboard to restart it",
+  notInSafeMode: "Not available in safe mode",
+  restarting: "Restarting",
+  restartCaption: "Dark for a few seconds. Settings are kept.",
+  safeCaption: "Only the basics run. Or plug the keyboard in, then hold a finger on the screen.",
+  restartSafe: "Restart in safe mode",
+  flashCaption: "For writing firmware with a flashing tool.",
+  restartFlash: "Restart in flash mode",
+  flashWarning: "In flash mode the keyboard does nothing else until you leave it on its screen, write new firmware or unplug it.",
+  flashTitle: "Restart in flash mode?",
+  flashBody: "In flash mode the keyboard does nothing else until you leave it on its screen, write new firmware or unplug it.",
+  couldNotRestart: (reason: string) => `Could not restart the keyboard: ${reason}`,
+  unconfirmed: "The last start has not finished yet. After 3 starts that do not finish, the keyboard starts in safe mode.",
+  restoreTitle: "Restore the original firmware",
+  restoreCaption: "Step by step: back up the keyboard, then write the stock image.",
+  portInUse: "Port in use",
+  keyboardClock: "Keyboard clock",
+  clockCaption: "Set when the keyboard connects and every hour",
+  clockEvery: "every hour",
+  syncNow: "Sync time now",
+  syncing: "Syncing…",
+  timeSent: "Time sent to the keyboard",
+  couldNotSync: (reason: string) => `Time sync failed: ${reason}`,
+} as const;

@@ -1,0 +1,315 @@
+{
+ "params": {
+  "pages": [
+   {
+    "id": "main",
+    "name": "Main",
+    "cols": 4,
+    "rows": 4,
+    "buttons": [
+     {
+      "id": "mute",
+      "x": 0,
+      "y": 0,
+      "w": 1,
+      "h": 1,
+      "label": "Mute",
+      "hue": 1,
+      "bg": null,
+      "fg": null,
+      "kind": "push",
+      "target": null,
+      "action": {
+       "type": "hotkey",
+       "params": {
+        "keys": [
+         "shift",
+         "meta",
+         "m"
+        ]
+       }
+      },
+      "icon_src": "lib:lucide/mic-off",
+      "icon_fill": false
+     },
+     {
+      "id": "term",
+      "x": 1,
+      "y": 0,
+      "w": 1,
+      "h": 1,
+      "label": "Terminal",
+      "hue": 6,
+      "bg": null,
+      "fg": null,
+      "kind": "push",
+      "target": null,
+      "action": {
+       "type": "command",
+       "params": {
+        "program": "/usr/bin/open",
+        "args": [
+         "-a",
+         "Terminal"
+        ]
+       }
+      },
+      "icon_src": "lib:lucide/square-terminal",
+      "icon_fill": false
+     },
+     {
+      "id": "lights",
+      "x": 2,
+      "y": 0,
+      "w": 1,
+      "h": 1,
+      "label": "Lights",
+      "hue": 3,
+      "bg": null,
+      "fg": null,
+      "kind": "toggle",
+      "target": null,
+      "action": {
+       "type": "command",
+       "params": {
+        "program": "/usr/local/bin/hue",
+        "args": [
+         "toggle",
+         "desk"
+        ]
+       }
+      },
+      "icon_src": "lib:lucide/lightbulb",
+      "icon_fill": false
+     },
+     {
+      "id": "lock",
+      "x": 3,
+      "y": 0,
+      "w": 1,
+      "h": 1,
+      "label": "Lock",
+      "hue": 0,
+      "bg": 2042423,
+      "fg": 16111470,
+      "kind": "push",
+      "target": null,
+      "action": {
+       "type": "hotkey",
+       "params": {
+        "keys": [
+         "ctrl",
+         "meta",
+         "q"
+        ]
+       }
+      },
+      "icon_src": "lib:lucide/lock",
+      "icon_fill": false
+     },
+     {
+      "id": "deploy",
+      "x": 0,
+      "y": 1,
+      "w": 2,
+      "h": 1,
+      "label": "Deploy",
+      "hue": 2,
+      "bg": null,
+      "fg": null,
+      "kind": "push",
+      "target": null,
+      "action": {
+       "type": "command",
+       "params": {
+        "program": "/Users/studio/bin/deploy.sh",
+        "args": [
+         "--prod"
+        ],
+        "cwd": "/Users/studio/site"
+       }
+      },
+      "icon_src": "lib:lucide/rocket",
+      "icon_fill": false
+     },
+     {
+      "id": "cover",
+      "x": 2,
+      "y": 1,
+      "w": 1,
+      "h": 1,
+      "label": "Site",
+      "hue": 0,
+      "bg": null,
+      "fg": null,
+      "kind": "push",
+      "target": null,
+      "action": {
+       "type": "open",
+       "params": {
+        "target": "https://studio.example"
+       }
+      },
+      "icon_src": "img:f495cc463dd0782339519816fe25eb0cd5e53fdddb865c676917ae14be96e783",
+      "icon_fill": false
+     },
+     {
+      "id": "more",
+      "x": 3,
+      "y": 3,
+      "w": 1,
+      "h": 1,
+      "label": "More",
+      "hue": 0,
+      "bg": null,
+      "fg": null,
+      "kind": "folder",
+      "target": "media",
+      "action": null,
+      "icon_src": "lib:lucide/folder",
+      "icon_fill": false
+     }
+    ]
+   },
+   {
+    "id": "media",
+    "name": "Media",
+    "cols": 4,
+    "rows": 4,
+    "buttons": [
+     {
+      "id": "play",
+      "x": 0,
+      "y": 0,
+      "w": 1,
+      "h": 1,
+      "label": "Play",
+      "hue": 5,
+      "bg": null,
+      "fg": null,
+      "kind": "push",
+      "target": null,
+      "action": {
+       "type": "media",
+       "params": {
+        "key": "play_pause"
+       }
+      },
+      "icon_src": "lib:lucide/play",
+      "icon_fill": false
+     },
+     {
+      "id": "louder",
+      "x": 2,
+      "y": 0,
+      "w": 1,
+      "h": 1,
+      "label": "",
+      "hue": 5,
+      "bg": null,
+      "fg": null,
+      "kind": "push",
+      "target": null,
+      "action": {
+       "type": "media",
+       "params": {
+        "key": "volume_up"
+       }
+      },
+      "icon_src": "lib:lucide/volume-2",
+      "icon_fill": false
+     },
+     {
+      "id": "signoff",
+      "x": 0,
+      "y": 1,
+      "w": 1,
+      "h": 1,
+      "label": "Sign-off",
+      "hue": 7,
+      "bg": null,
+      "fg": null,
+      "kind": "push",
+      "target": null,
+      "action": {
+       "type": "text",
+       "params": {
+        "text": "Best,\nSam"
+       }
+      },
+      "icon_src": null,
+      "icon_fill": false
+     },
+     {
+      "id": "standup",
+      "x": 1,
+      "y": 1,
+      "w": 1,
+      "h": 1,
+      "label": "Standup",
+      "hue": 4,
+      "bg": null,
+      "fg": null,
+      "kind": "push",
+      "target": null,
+      "action": {
+       "type": "multi",
+       "params": {
+        "steps": [
+         {
+          "type": "open",
+          "params": {
+           "target": "https://meet.example/standup"
+          }
+         },
+         {
+          "type": "hotkey",
+          "params": {
+           "keys": [
+            "meta",
+            "shift",
+            "a"
+           ]
+          }
+         }
+        ],
+        "delay_ms": 500
+       }
+      },
+      "icon_src": "lib:lucide/clock",
+      "icon_fill": false
+     },
+     {
+      "id": "main",
+      "x": 3,
+      "y": 3,
+      "w": 1,
+      "h": 1,
+      "label": "Main",
+      "hue": 0,
+      "bg": null,
+      "fg": null,
+      "kind": "push",
+      "target": null,
+      "action": {
+       "type": "page",
+       "params": {
+        "page": "main"
+       }
+      },
+      "icon_src": "lib:lucide/house",
+      "icon_fill": false
+     }
+    ]
+   }
+  ]
+ },
+ "error": {
+  "code": -32602,
+  "message": "the first cell of this page is the Back tile",
+  "data": {
+   "key": "pages[1].buttons[0].x",
+   "reason": "back"
+  }
+ }
+}
